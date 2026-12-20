@@ -5564,6 +5564,139 @@ html.v8-enter #menu #evPill { animation: v8fromT .7s .5s var(--ease-out) both; }
 
 @media (prefers-reduced-motion: reduce) { #menu .m-badges .badge .art, #menu .playrow .cta::after, .v8-em { animation: none !important; } }
 </style>
+<style id="nf-v9-css">
+/* ============================================================================
+   v9.0 — opening and menu after nico's nextbots: black, quiet, a text menu, a bit of VHS
+   ============================================================================ */
+/* ---------- opening ---------- */
+#loading.v8 { background: #000 !important; }
+.v9-ld { display: flex; align-items: center; gap: 10px; opacity: 0; animation: v9fadein .5s .15s ease-out forwards; }
+@keyframes v9fadein { to { opacity: 1; } }
+.v9-tile { width: 26px; height: 26px; display: block; transform-origin: 50% 50%; }
+.v9-tile svg, .m9-tile svg { width: 100%; height: 100%; display: block; }
+.v9-lt { font: 500 11.5px/1 var(--f); color: #b9bfca; letter-spacing: .01em; font-variant-numeric: tabular-nums; min-width: 110px; transition: opacity .3s ease-out; }
+.v9-lt.out { opacity: 0; }
+.v9-tile.tilt { animation: v9tilt .42s cubic-bezier(.3, 0, .2, 1) forwards; }
+@keyframes v9tilt { to { transform: rotate(45deg) scale(.78); } }
+.v9-tile.fly { animation: v9fly .72s cubic-bezier(.55, 0, .25, 1) forwards; }
+@keyframes v9fly {
+  0% { transform: rotate(45deg) scale(.78); }
+  35% { transform: translate(calc(var(--dx) * .18), calc(var(--dy) * .3)) rotate(-25deg) scale(calc(var(--sc) * .45)); }
+  82% { transform: translate(var(--dx), var(--dy)) rotate(-9deg) scale(calc(var(--sc) * 1.06)); }
+  100% { transform: translate(var(--dx), var(--dy)) rotate(0deg) scale(var(--sc)); }
+}
+#loading.v9-bg-out { background: transparent !important; transition: background .35s ease-out; }
+#loading.v9-bg-out .v9-ld { animation: none; opacity: 1; }
+
+/* ---------- the menu: the old one stays in the page, hidden ---------- */
+html.v9 #menu .m-logo, html.v9 #menu .m-tools, html.v9 #menu .m-corner, html.v9 #menu .m-main, html.v9 #menu #nfCreatorBadge, html.v9 #menu .credit, html.v9 #menu .m-veil, html.v9 #evPill { display: none !important; }
+html.v9.inmenu #ov { opacity: 0; }
+html.v9.inmenu #gl { filter: grayscale(.55) brightness(.5) contrast(1.08); }
+html.v9 #gl, html.v9 #ov { transition: filter .6s, opacity .4s; }
+
+#m9 { position: fixed; inset: 0; pointer-events: none; color: #c9ced8; font-family: var(--f); }
+#m9 > * { pointer-events: auto; }
+#m9 .m9-shade, #m9 .m9-vhs, #m9Static { pointer-events: none; }
+.m9-shade { position: fixed; inset: 0; z-index: -2; background: radial-gradient(120% 100% at 30% 45%, transparent 30%, rgba(0,0,0,.55) 100%), linear-gradient(90deg, rgba(0,0,0,.55), rgba(0,0,0,.1) 55%, rgba(0,0,0,.3)); }
+/* VHS: fine scanlines and a few slow bands of distortion */
+.m9-vhs { position: fixed; inset: 0; z-index: -1; opacity: .5; background: repeating-linear-gradient(0deg, rgba(0,0,0,.28) 0 1px, transparent 1px 3px); }
+.m9-vhs::before, .m9-vhs::after { content: ''; position: absolute; left: 0; right: 0; height: 18px; background: linear-gradient(180deg, transparent, rgba(255,255,255,.06) 40%, rgba(255,255,255,.1) 50%, rgba(255,255,255,.06) 60%, transparent); filter: blur(.5px); animation: v9band 7s linear infinite; }
+.m9-vhs::after { height: 6px; animation-duration: 11s; animation-delay: -4s; opacity: .7; }
+@keyframes v9band { from { top: -20px; } to { top: 100%; } }
+#m9Static { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 30; image-rendering: pixelated; opacity: 0; mix-blend-mode: screen; }
+#m9Static.on { opacity: .32; }
+
+.m9-head { position: absolute; left: calc(44px + var(--safe-l, 0px)); top: calc(40px + var(--safe-t, 0px)); display: flex; align-items: center; gap: 2px; }
+.m9-tile { width: 70px; height: 70px; display: block; filter: drop-shadow(0 6px 14px rgba(0,0,0,.5)); }
+.m9-title { margin: 0 0 0 3px; font: 800 50px/1 var(--f); letter-spacing: -.02em; color: #fff; text-shadow: 0 3px 12px rgba(0,0,0,.45); display: flex; }
+.m9-title span { display: inline-block; }
+
+.m9-list { position: absolute; left: calc(48px + var(--safe-l, 0px)); top: calc(142px + var(--safe-t, 0px)); display: flex; flex-direction: column; gap: 20px; }
+.m9-g { display: flex; flex-direction: column; gap: 2px; }
+.m9-it { display: flex; flex-direction: column; align-items: flex-start; padding: 1px 0; text-align: left; background: none; border: 0; color: #aeb4bf; cursor: pointer; }
+.m9-l { position: relative; font: 600 22px/1.18 var(--f); letter-spacing: -.005em; color: #b4b9c3; transition: color .18s, transform .22s cubic-bezier(.16, 1, .3, 1); display: inline-flex; align-items: center; gap: 8px; }
+.m9-l::before { content: '›'; position: absolute; left: -16px; opacity: 0; transform: translateX(-6px); transition: opacity .18s, transform .22s cubic-bezier(.16, 1, .3, 1); color: #fff; }
+.m9-it small { font: 500 12.5px/1.35 var(--f); color: #8d939e; margin-top: 1px; }
+.m9-it small u { text-decoration: none; color: #c6cbd4; border-bottom: 1px dotted rgba(198,203,212,.45); cursor: pointer; transition: color .15s; }
+.m9-it small u:hover { color: #fff; border-bottom-color: #fff; }
+@media (hover: hover) { .m9-it:hover .m9-l { color: #fff; transform: translateX(6px); } .m9-it:hover .m9-l::before { opacity: 1; transform: none; } }
+.m9-it:active .m9-l { color: #fff; transform: translateX(6px) scale(.98); }
+.m9-g:first-child .m9-it:first-child .m9-l { color: #fff; font-size: 26px; }
+.m9-dot { width: 7px; height: 7px; border-radius: 50%; background: #ff4d4f; display: inline-block; box-shadow: 0 0 0 2px rgba(0,0,0,.4); }
+
+.m9-top { position: absolute; right: calc(28px + var(--safe-r, 0px)); top: calc(28px + var(--safe-t, 0px)); display: flex; align-items: center; gap: 16px; }
+.m9-top button { background: none; border: 0; color: #c9ced8; font: 600 14px/1 var(--f); display: inline-flex; align-items: center; gap: 7px; cursor: pointer; transition: color .15s; }
+.m9-top button:hover { color: #fff; }
+.m9-top .m9-coins svg { width: 18px; height: 18px; }
+.m9-top .m9-coins b { color: #f3c35a; font-variant-numeric: tabular-nums; }
+.m9-top .m9-ic { text-transform: lowercase; } .m9-top .m9-ic .ic { width: 18px; height: 18px; }
+
+.m9-promo { position: absolute; right: calc(28px + var(--safe-r, 0px)); bottom: calc(30px + var(--safe-b, 0px)); width: 172px; display: flex; flex-direction: column; text-align: left; padding: 0; border: 0; background: #0c0f15; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 14px 34px rgba(0,0,0,.55); cursor: pointer; transition: transform .25s cubic-bezier(.16, 1, .3, 1); }
+.m9-promo:hover { transform: translateY(-3px); } .m9-promo:active { transform: scale(.97); }
+.m9-pr-img { height: 112px; display: grid; place-items: center; background: linear-gradient(160deg, color-mix(in srgb, var(--ev-a, #556) 45%, #0c0f15), color-mix(in srgb, var(--ev-b, #334) 35%, #0c0f15)); }
+.m9-pr-img canvas { width: 84px !important; height: 84px !important; border-radius: 8px; box-shadow: 0 8px 20px rgba(0,0,0,.45); image-rendering: pixelated; }
+.m9-pr-t { display: flex; flex-direction: column; gap: 2px; padding: 9px 10px 10px; }
+.m9-pr-t b { font: 900 17px/1 var(--f); color: #fff; letter-spacing: .01em; }
+.m9-pr-t em { font-style: normal; font: 800 9.5px/1 var(--f); letter-spacing: .1em; color: var(--ev-a, #f3c35a); }
+.m9-promo .m9-pr-t em { color: #ffb4b4; }
+.m9-pr-t small { font-size: 10.5px; color: #9aa1ad; line-height: 1.3; }
+.m9-clock { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; margin-top: 5px; }
+.m9-clock b { font: 700 10.5px/1 var(--f); color: #0c0f15; background: #8df0a8; padding: 4px 0; text-align: center; border-radius: 3px; font-variant-numeric: tabular-nums; }
+.m9-promo > .m9-dot { position: absolute; top: 8px; right: 8px; }
+.m9-foot { position: absolute; left: calc(48px + var(--safe-l, 0px)); bottom: calc(18px + var(--safe-b, 0px)); font-size: 11px; color: #6e7480; }
+.m9-foot a { color: #8d939e; text-decoration: none; } .m9-foot b { color: #c9ced8; }
+
+/* ---------- entrance: the title types in, the list slides in line by line ---------- */
+html.v9-in .m9-title span { animation: v9char .32s cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc(.05s + var(--i) * .035s); }
+@keyframes v9char { from { opacity: 0; transform: translateY(6px); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+html.v9-in .m9-it { animation: v9item .5s cubic-bezier(.16, 1, .3, 1) both; }
+html.v9-in .m9-g:nth-child(1) .m9-it:nth-child(1) { animation-delay: .25s; } html.v9-in .m9-g:nth-child(1) .m9-it:nth-child(2) { animation-delay: .29s; }
+html.v9-in .m9-g:nth-child(1) .m9-it:nth-child(3) { animation-delay: .33s; } html.v9-in .m9-g:nth-child(1) .m9-it:nth-child(4) { animation-delay: .37s; }
+html.v9-in .m9-g:nth-child(2) .m9-it:nth-child(1) { animation-delay: .43s; } html.v9-in .m9-g:nth-child(2) .m9-it:nth-child(2) { animation-delay: .46s; }
+html.v9-in .m9-g:nth-child(2) .m9-it:nth-child(3) { animation-delay: .49s; } html.v9-in .m9-g:nth-child(2) .m9-it:nth-child(4) { animation-delay: .52s; }
+html.v9-in .m9-g:nth-child(2) .m9-it:nth-child(5) { animation-delay: .55s; } html.v9-in .m9-g:nth-child(2) .m9-it:nth-child(6) { animation-delay: .58s; }
+html.v9-in .m9-g:nth-child(3) .m9-it:nth-child(1) { animation-delay: .64s; } html.v9-in .m9-g:nth-child(3) .m9-it:nth-child(2) { animation-delay: .67s; }
+html.v9-in .m9-g:nth-child(3) .m9-it:nth-child(3) { animation-delay: .7s; } html.v9-in .m9-g:nth-child(3) .m9-it:nth-child(4) { animation-delay: .73s; }
+@keyframes v9item { from { opacity: 0; transform: translateX(-18px); } to { opacity: 1; transform: none; } }
+html.v9-in .m9-top { animation: v9fromT .6s .4s cubic-bezier(.16, 1, .3, 1) both; }
+html.v9-in .m9-promo { animation: v9promo .7s .55s cubic-bezier(.16, 1, .3, 1) both; }
+html.v9-in .m9-foot { animation: v9fadein2 .8s .8s ease-out both; }
+@keyframes v9fromT { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+@keyframes v9promo { from { opacity: 0; transform: translateY(20px) rotate(2deg); } to { opacity: 1; transform: none; } }
+@keyframes v9fadein2 { from { opacity: 0; } to { opacity: 1; } }
+/* the tile in the corner arrives with the opening: hide it until the flying one has landed */
+html.v9:not(.v9-in) .m9-tile { opacity: 0; }
+
+/* in a window the menu steps back */
+html.nf-modal #m9 .m9-list, html.nf-modal #m9 .m9-promo, html.nf-modal #m9 .m9-top { opacity: .2; transition: opacity .2s; }
+
+/* windows: dark header instead of the blue bar */
+.mh { background: #151a24 !important; border-bottom: 1px solid rgba(255,255,255,.07) !important; box-shadow: none !important; }
+.mh::before { display: none !important; }
+.mh h2 { text-shadow: none !important; }
+
+/* ---------- small screens ---------- */
+@media (max-height: 600px) {
+  .m9-head { top: calc(14px + var(--safe-t, 0px)); left: calc(20px + var(--safe-l, 0px)); }
+  .m9-tile { width: 44px; height: 44px; } .m9-title { font-size: 32px; }
+  .m9-list { top: calc(72px + var(--safe-t, 0px)); left: calc(24px + var(--safe-l, 0px)); flex-direction: row; gap: 34px; }
+  .m9-l { font-size: 17px; } .m9-g:first-child .m9-it:first-child .m9-l { font-size: 20px; }
+  .m9-it small { font-size: 11px; max-width: 230px; }
+  .m9-top { top: calc(16px + var(--safe-t, 0px)); right: calc(16px + var(--safe-r, 0px)); gap: 12px; }
+  .m9-promo { width: 150px; right: calc(16px + var(--safe-r, 0px)); bottom: calc(14px + var(--safe-b, 0px)); } .m9-pr-img { height: 58px; } .m9-pr-img canvas { width: 44px !important; height: 44px !important; }
+  .m9-pr-t { padding: 6px 8px 8px; } .m9-pr-t b { font-size: 13px; } .m9-pr-t em { font-size: 8.5px; } .m9-pr-t small { display: none; } .m9-clock b { font-size: 9.5px; padding: 3px 0; }
+  .m9-foot { display: none; }
+}
+@media (max-width: 640px) and (min-height: 601px) {
+  .m9-head { left: 22px; top: calc(26px + var(--safe-t, 0px)); } .m9-tile { width: 50px; height: 50px; } .m9-title { font-size: 34px; }
+  .m9-list { left: 26px; top: calc(100px + var(--safe-t, 0px)); gap: 16px; }
+  .m9-l { font-size: 19px; }
+  .m9-top { top: auto; right: auto; left: 26px; bottom: calc(22px + var(--safe-b, 0px)); flex-direction: column; align-items: flex-start; gap: 10px; }
+  .m9-promo { width: 150px; right: 18px; bottom: calc(20px + var(--safe-b, 0px)); } .m9-pr-img { height: 74px; }
+  .m9-foot { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .m9-vhs::before, .m9-vhs::after { animation: none; } }
+</style>
 </head>
 <body>
 <canvas id="gl"></canvas>
@@ -5572,7 +5705,7 @@ html.v8-enter #menu #evPill { animation: v8fromT .7s .5s var(--ease-out) both; }
 
 <!-- loading -->
 <div id="loading" class="v8">
-  <div class="v8-ld"><span class="v8-em" id="v8Em"><b>N</b></span><span class="v8-lt" id="v8Lt">… 0/100</span></div>
+  <div class="v9-ld"><span class="v9-tile" id="v9T"><svg class="nf-tile" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="nfv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient><clipPath id="nfc"><rect width="64" height="64" rx="11"/></clipPath></defs><g clip-path="url(#nfc)"><rect width="64" height="64" fill="#0d1118"/><rect x="0" y="0" width="8" height="8" fill="#d9962f"/><rect x="8" y="0" width="8" height="8" fill="#d9962f"/><rect x="16" y="0" width="8" height="8" fill="#d9962f"/><rect x="24" y="0" width="8" height="8" fill="#2c9c8f"/><rect x="32" y="0" width="8" height="8" fill="#2c9c8f"/><rect x="40" y="0" width="8" height="8" fill="#2c9c8f"/><rect x="48" y="0" width="8" height="8" fill="#2c9c8f"/><rect x="56" y="0" width="8" height="8" fill="#2c9c8f"/><rect x="0" y="8" width="8" height="8" fill="#d9962f"/><rect x="8" y="8" width="8" height="8" fill="#d9962f"/><rect x="16" y="8" width="8" height="8" fill="#d9962f"/><rect x="24" y="8" width="8" height="8" fill="#2c9c8f"/><rect x="32" y="8" width="8" height="8" fill="#2c9c8f"/><rect x="40" y="8" width="8" height="8" fill="#2c9c8f"/><rect x="48" y="8" width="8" height="8" fill="#c4473d"/><rect x="56" y="8" width="8" height="8" fill="#c4473d"/><rect x="0" y="16" width="8" height="8" fill="#d9962f"/><rect x="8" y="16" width="8" height="8" fill="#d9962f"/><rect x="16" y="16" width="8" height="8" fill="#d9962f"/><rect x="24" y="16" width="8" height="8" fill="#d9962f"/><rect x="32" y="16" width="8" height="8" fill="#2c9c8f"/><rect x="40" y="16" width="8" height="8" fill="#2c9c8f"/><rect x="48" y="16" width="8" height="8" fill="#c4473d"/><rect x="56" y="16" width="8" height="8" fill="#c4473d"/><rect x="0" y="24" width="8" height="8" fill="#3b5aa0"/><rect x="8" y="24" width="8" height="8" fill="#d9962f"/><rect x="16" y="24" width="8" height="8" fill="#d9962f"/><rect x="24" y="24" width="8" height="8" fill="#d9962f"/><rect x="32" y="24" width="8" height="8" fill="#2c9c8f"/><rect x="40" y="24" width="8" height="8" fill="#c4473d"/><rect x="48" y="24" width="8" height="8" fill="#c4473d"/><rect x="56" y="24" width="8" height="8" fill="#c4473d"/><rect x="0" y="32" width="8" height="8" fill="#3b5aa0"/><rect x="8" y="32" width="8" height="8" fill="#3b5aa0"/><rect x="16" y="32" width="8" height="8" fill="#d9962f"/><rect x="24" y="32" width="8" height="8" fill="#d9962f"/><rect x="32" y="32" width="8" height="8" fill="#c4473d"/><rect x="40" y="32" width="8" height="8" fill="#c4473d"/><rect x="48" y="32" width="8" height="8" fill="#c4473d"/><rect x="56" y="32" width="8" height="8" fill="#c4473d"/><rect x="0" y="40" width="8" height="8" fill="#3b5aa0"/><rect x="8" y="40" width="8" height="8" fill="#3b5aa0"/><rect x="16" y="40" width="8" height="8" fill="#3b5aa0"/><rect x="24" y="40" width="8" height="8" fill="#3b5aa0"/><rect x="32" y="40" width="8" height="8" fill="#c4473d"/><rect x="40" y="40" width="8" height="8" fill="#c4473d"/><rect x="48" y="40" width="8" height="8" fill="#c4473d"/><rect x="56" y="40" width="8" height="8" fill="#c4473d"/><rect x="0" y="48" width="8" height="8" fill="#3b5aa0"/><rect x="8" y="48" width="8" height="8" fill="#3b5aa0"/><rect x="16" y="48" width="8" height="8" fill="#3b5aa0"/><rect x="24" y="48" width="8" height="8" fill="#3b5aa0"/><rect x="32" y="48" width="8" height="8" fill="#3b5aa0"/><rect x="40" y="48" width="8" height="8" fill="#c4473d"/><rect x="48" y="48" width="8" height="8" fill="#c4473d"/><rect x="56" y="48" width="8" height="8" fill="#c4473d"/><rect x="0" y="56" width="8" height="8" fill="#3b5aa0"/><rect x="8" y="56" width="8" height="8" fill="#3b5aa0"/><rect x="16" y="56" width="8" height="8" fill="#3b5aa0"/><rect x="24" y="56" width="8" height="8" fill="#3b5aa0"/><rect x="32" y="56" width="8" height="8" fill="#3b5aa0"/><rect x="40" y="56" width="8" height="8" fill="#3b5aa0"/><rect x="48" y="56" width="8" height="8" fill="#c4473d"/><rect x="56" y="56" width="8" height="8" fill="#c4473d"/><path d="M24 0v8M48 8h8M56 8h8M24 8v8M24 16h8M48 8v8M0 24h8M32 16v8M48 16v8M40 24h8M8 24v8M8 32h8M32 24v8M40 24v8M32 32h8M16 32v8M16 40h8M32 32v8M24 40h8M32 40v8M32 48h8M40 48v8M40 56h8M48 56v8" stroke="#0b0f16" stroke-width="1.6" fill="none" opacity=".75"/><path d="M8 0v64M0 8h64M16 0v64M0 16h64M24 0v64M0 24h64M32 0v64M0 32h64M40 0v64M0 40h64M48 0v64M0 48h64M56 0v64M0 56h64" stroke="#000" stroke-width=".5" opacity=".18"/><rect width="64" height="64" fill="url(#nfv)"/><text x="32" y="47.5" text-anchor="middle" font-family="Montserrat, Arial Black, sans-serif" font-weight="900" font-size="44" fill="#000" opacity=".35">N</text><text x="32" y="46" text-anchor="middle" font-family="Montserrat, Arial Black, sans-serif" font-weight="900" font-size="44" fill="#fff">N</text></g><rect x=".75" y=".75" width="62.5" height="62.5" rx="10.5" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="1.5"/></svg></span><span class="v9-lt" id="v9Lt">loading… 0/173</span></div>
   <div class="logo big"><span class="lw" data-t="NATIONFALL">NATIONFALL</span></div>
   <div class="loadbar"><i id="loadfill"></i></div>
   <div id="loadtxt">Loading the world map…</div>
@@ -5745,7 +5878,7 @@ const MAPS=[{"id":"world","name":"World","desc":"The classic. 72 nations fight f
 //  only + - * / Math.sqrt Math.floor Math.imul and integer ops. No Math.random,
 //  no Math.pow/sin/cos/exp/log/hypot inside the simulation.
 // ============================================================================
-const VERSION = 'sf-8.0.0';
+const VERSION = 'sf-9.0.0';
 // pacing: shorter matches run a faster economy so a 10-minute game still feels complete
 const TIME_LIMITS = [300, 600, 900, 1200, 1800, 2700];
 const PACE = (sec) => 1;   // normal speed for every match length (short matches used to run faster: too hectic)
@@ -20074,7 +20207,7 @@ const Intro = {
   const dr0 = Menus.dailyRewards;
   Menus.dailyRewards = function () {
     const args = arguments, L = document.getElementById('loading');
-    if (L && !L.classList.contains('hidden') && !Intro.reduce()) { setTimeout(() => { if (App.mode === 'menu' && $('#modalWrap').classList.contains('hidden')) dr0.apply(this, args); }, 2200); return; }
+    if (L && !L.classList.contains('hidden')) return;   // v9: no window over the menu at start; the red dot at 'täglich' shows the reward
     return dr0.apply(this, args);
   };
 }
@@ -20098,6 +20231,159 @@ const Intro = {
     } catch (e) { }
     return out;
   };
+}
+
+// ============================================================================
+//  v9.0 — opening and menu after nico's nextbots: black screen, a small tile with "loading… 151/173",
+//  "complete", the tile tilts, tumbles into the corner and becomes the logo; the menu is a quiet text
+//  list over the darkened, living map with a little VHS static. New logo: a piece of the game's own map.
+// ============================================================================
+const NF_TILE = `<svg class="nf-tile" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="nfv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient><clipPath id="nfc"><rect width="64" height="64" rx="11"/></clipPath></defs><g clip-path="url(#nfc)"><rect width="64" height="64" fill="#0d1118"/><rect x="0" y="0" width="8" height="8" fill="#d9962f"/><rect x="8" y="0" width="8" height="8" fill="#d9962f"/><rect x="16" y="0" width="8" height="8" fill="#d9962f"/><rect x="24" y="0" width="8" height="8" fill="#2c9c8f"/><rect x="32" y="0" width="8" height="8" fill="#2c9c8f"/><rect x="40" y="0" width="8" height="8" fill="#2c9c8f"/><rect x="48" y="0" width="8" height="8" fill="#2c9c8f"/><rect x="56" y="0" width="8" height="8" fill="#2c9c8f"/><rect x="0" y="8" width="8" height="8" fill="#d9962f"/><rect x="8" y="8" width="8" height="8" fill="#d9962f"/><rect x="16" y="8" width="8" height="8" fill="#d9962f"/><rect x="24" y="8" width="8" height="8" fill="#2c9c8f"/><rect x="32" y="8" width="8" height="8" fill="#2c9c8f"/><rect x="40" y="8" width="8" height="8" fill="#2c9c8f"/><rect x="48" y="8" width="8" height="8" fill="#c4473d"/><rect x="56" y="8" width="8" height="8" fill="#c4473d"/><rect x="0" y="16" width="8" height="8" fill="#d9962f"/><rect x="8" y="16" width="8" height="8" fill="#d9962f"/><rect x="16" y="16" width="8" height="8" fill="#d9962f"/><rect x="24" y="16" width="8" height="8" fill="#d9962f"/><rect x="32" y="16" width="8" height="8" fill="#2c9c8f"/><rect x="40" y="16" width="8" height="8" fill="#2c9c8f"/><rect x="48" y="16" width="8" height="8" fill="#c4473d"/><rect x="56" y="16" width="8" height="8" fill="#c4473d"/><rect x="0" y="24" width="8" height="8" fill="#3b5aa0"/><rect x="8" y="24" width="8" height="8" fill="#d9962f"/><rect x="16" y="24" width="8" height="8" fill="#d9962f"/><rect x="24" y="24" width="8" height="8" fill="#d9962f"/><rect x="32" y="24" width="8" height="8" fill="#2c9c8f"/><rect x="40" y="24" width="8" height="8" fill="#c4473d"/><rect x="48" y="24" width="8" height="8" fill="#c4473d"/><rect x="56" y="24" width="8" height="8" fill="#c4473d"/><rect x="0" y="32" width="8" height="8" fill="#3b5aa0"/><rect x="8" y="32" width="8" height="8" fill="#3b5aa0"/><rect x="16" y="32" width="8" height="8" fill="#d9962f"/><rect x="24" y="32" width="8" height="8" fill="#d9962f"/><rect x="32" y="32" width="8" height="8" fill="#c4473d"/><rect x="40" y="32" width="8" height="8" fill="#c4473d"/><rect x="48" y="32" width="8" height="8" fill="#c4473d"/><rect x="56" y="32" width="8" height="8" fill="#c4473d"/><rect x="0" y="40" width="8" height="8" fill="#3b5aa0"/><rect x="8" y="40" width="8" height="8" fill="#3b5aa0"/><rect x="16" y="40" width="8" height="8" fill="#3b5aa0"/><rect x="24" y="40" width="8" height="8" fill="#3b5aa0"/><rect x="32" y="40" width="8" height="8" fill="#c4473d"/><rect x="40" y="40" width="8" height="8" fill="#c4473d"/><rect x="48" y="40" width="8" height="8" fill="#c4473d"/><rect x="56" y="40" width="8" height="8" fill="#c4473d"/><rect x="0" y="48" width="8" height="8" fill="#3b5aa0"/><rect x="8" y="48" width="8" height="8" fill="#3b5aa0"/><rect x="16" y="48" width="8" height="8" fill="#3b5aa0"/><rect x="24" y="48" width="8" height="8" fill="#3b5aa0"/><rect x="32" y="48" width="8" height="8" fill="#3b5aa0"/><rect x="40" y="48" width="8" height="8" fill="#c4473d"/><rect x="48" y="48" width="8" height="8" fill="#c4473d"/><rect x="56" y="48" width="8" height="8" fill="#c4473d"/><rect x="0" y="56" width="8" height="8" fill="#3b5aa0"/><rect x="8" y="56" width="8" height="8" fill="#3b5aa0"/><rect x="16" y="56" width="8" height="8" fill="#3b5aa0"/><rect x="24" y="56" width="8" height="8" fill="#3b5aa0"/><rect x="32" y="56" width="8" height="8" fill="#3b5aa0"/><rect x="40" y="56" width="8" height="8" fill="#3b5aa0"/><rect x="48" y="56" width="8" height="8" fill="#c4473d"/><rect x="56" y="56" width="8" height="8" fill="#c4473d"/><path d="M24 0v8M48 8h8M56 8h8M24 8v8M24 16h8M48 8v8M0 24h8M32 16v8M48 16v8M40 24h8M8 24v8M8 32h8M32 24v8M40 24v8M32 32h8M16 32v8M16 40h8M32 32v8M24 40h8M32 40v8M32 48h8M40 48v8M40 56h8M48 56v8" stroke="#0b0f16" stroke-width="1.6" fill="none" opacity=".75"/><path d="M8 0v64M0 8h64M16 0v64M0 16h64M24 0v64M0 24h64M32 0v64M0 32h64M40 0v64M0 40h64M48 0v64M0 48h64M56 0v64M0 56h64" stroke="#000" stroke-width=".5" opacity=".18"/><rect width="64" height="64" fill="url(#nfv)"/><text x="32" y="47.5" text-anchor="middle" font-family="Montserrat, Arial Black, sans-serif" font-weight="900" font-size="44" fill="#000" opacity=".35">N</text><text x="32" y="46" text-anchor="middle" font-family="Montserrat, Arial Black, sans-serif" font-weight="900" font-size="44" fill="#fff">N</text></g><rect x=".75" y=".75" width="62.5" height="62.5" rx="10.5" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="1.5"/></svg>`;
+const V9 = {
+  el: null,
+  T(en, de) { return T6(en, de); },
+  // ---------------------------------------------------------------- the opening
+  introProgress(p) {
+    const t = document.getElementById('v9Lt'); if (!t || Intro.ran) return;
+    t.textContent = `${this.T('loading', 'lädt')}… ${Math.round(clamp(p, 0, 100) / 100 * 173)}/173`;
+  },
+  introOutro() {
+    Intro.ran = true;
+    const L = document.getElementById('loading'), tile = document.getElementById('v9T'), lt = document.getElementById('v9Lt'), h = document.documentElement;
+    this.render();
+    if (!L || !tile || Intro.reduce()) { if (L) { L.classList.add('v8-done'); setTimeout(() => L.classList.add('hidden'), 400); } h.classList.add('v9-in'); return; }
+    L.classList.add('v8-run');
+    lt.textContent = this.T('complete', 'fertig');
+    const tgt = document.getElementById('m9Tile'), z = UIS.z || 1;
+    const a = tile.getBoundingClientRect();
+    let dx = 0, dy = -200, sc = 3;
+    if (tgt) { const b = tgt.getBoundingClientRect(); if (b.width > 4) { dx = (b.left + b.width / 2) - (a.left + a.width / 2); dy = (b.top + b.height / 2) - (a.top + a.height / 2); sc = b.width / a.width; } }
+    tile.style.setProperty('--dx', dx / z + 'px'); tile.style.setProperty('--dy', dy / z + 'px'); tile.style.setProperty('--sc', sc);
+    setTimeout(() => lt.classList.add('out'), 650);
+    setTimeout(() => tile.classList.add('tilt'), 800);
+    setTimeout(() => { tile.classList.add('fly'); try { Audio2.play('whoosh'); } catch (e) { } }, 1250);
+    setTimeout(() => { h.classList.add('v9-in'); this.static(380); L.classList.add('v9-bg-out'); }, 1960);
+    setTimeout(() => { L.classList.remove('v8-run'); L.classList.add('hidden'); }, 2500);
+  },
+  // ---------------------------------------------------------------- TV static: a short burst over everything
+  static(ms) {
+    const c = document.getElementById('m9Static'); if (!c || Intro.reduce()) return;
+    const x = c.getContext('2d'), W = c.width, H = c.height, img = x.createImageData(W, H);
+    const end = performance.now() + ms; c.classList.add('on');
+    const draw = () => {
+      const d = img.data; for (let i = 0; i < d.length; i += 4) { const v = Math.random() * 255 | 0; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; }
+      x.putImageData(img, 0, 0);
+      if (performance.now() < end) requestAnimationFrame(draw); else c.classList.remove('on');
+    };
+    draw();
+  },
+  // ---------------------------------------------------------------- the menu
+  build() {
+    const menu = $('#menu'); if (!menu || this.el) return;
+    const el = document.createElement('div'); el.id = 'm9';
+    el.innerHTML = `<i class="m9-shade"></i><i class="m9-vhs"></i><canvas id="m9Static" width="160" height="90"></canvas>
+      <header class="m9-head"><span class="m9-tile" id="m9Tile">${NF_TILE}</span><h1 class="m9-title notr" id="m9Title"></h1></header>
+      <nav class="m9-list notr" id="m9List"></nav>
+      <div class="m9-top notr" id="m9Top"></div>
+      <button class="m9-promo notr" id="m9Promo"></button>
+      <footer class="m9-foot" id="m9Foot"></footer>`;
+    menu.appendChild(el); this.el = el;
+    const title = 'ationfall';
+    el.querySelector('#m9Title').innerHTML = [...title].map((ch, i) => `<span style="--i:${i}">${ch}</span>`).join('');
+    el.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-m9]'); if (!b || b.dataset.act) return;
+      e.stopPropagation(); Audio2.init(); Audio2.play('click');
+      const k = b.dataset.m9, S = Store.d.solo;
+      if (k === 'play') { if (Home.mode().key === 'ranked') Store.d.rkWhere = 'solo'; Home.play(); }
+      else if (k === 'ranked') Ranked.screen();
+      else if (k === 'online') Home.pubPop();
+      else if (k === 'friends') Friends.open();
+      else if (k === 'pass') Pass.open();
+      else if (k === 'modes') Home.modes();
+      else if (k === 'map') V6.mapPick();
+      else if (k === 'diff') { S.difficulty = ((S.difficulty | 0) + 1) % 7; Store.save(); this.render(); }
+      else if (k === 'more') Home.modeSettings();
+      else if (k === 'event') Season.open();
+    });
+    // a burst of static now and then, like an old screen
+    const tick = () => { if (App.mode === 'menu' && !document.hidden && $('#modalWrap').classList.contains('hidden')) this.static(160 + Math.random() * 120); this._st = setTimeout(tick, 9000 + Math.random() * 9000); };
+    this._st = setTimeout(tick, 7000);
+    setInterval(() => { if (App.mode === 'menu' && !document.hidden) this.promoClock(); }, 1000);
+  },
+  dot(id) { const d = document.getElementById(id); return !!(d && !d.classList.contains('hidden')); },
+  promoClock() {
+    const c = document.getElementById('m9Clock'); if (!c) return;
+    const s = Season._cur; if (!s) return;
+    const ms = Math.max(0, s.end - Date.now()), d = Math.floor(ms / 864e5), hh = Math.floor(ms % 864e5 / 36e5), mm = Math.floor(ms % 36e5 / 6e4), ss = Math.floor(ms % 6e4 / 1e3);
+    const p = (n) => String(n).padStart(2, '0');
+    c.innerHTML = `<b>${p(d)}${this.T('d', 't')}</b><b>${p(hh)}h</b><b>${p(mm)}m</b><b>${p(ss)}s</b>`;
+  },
+  render() {
+    try {
+      this.build(); if (!this.el) return;
+      const h = document.documentElement; h.classList.add('v9'); h.classList.toggle('inmenu', App.mode === 'menu');
+      const d = Store.d, md = Home.mode() || HOME_MODES[0], key = md.key, S = d.solo, df = clamp(S.difficulty | 0, 0, 6);
+      const map = MAPS.find(m => m.id === S.mapId) || MAPS[0];
+      const plain = ['classic', 'teams', 'chaos', 'nukes', 'blitz'].includes(key);
+      const lc = (s) => String(s).toLowerCase();
+      const modeName = key === 'classic' ? this.T('classic', 'klassisch') : lc(tr(md.name));
+      const set = (id, v) => { const e = document.getElementById(id); if (e && e._h !== v) { e._h = v; e.innerHTML = v; } };
+      const it = (k, label, sub, dot, act) => `<button class="m9-it" ${act ? `data-act="${act}"` : `data-m9="${k}"`}><span class="m9-l">${esc(label)}${dot ? '<i class="m9-dot"></i>' : ''}</span>${sub ? `<small>${sub}</small>` : ''}</button>`;
+      const link = (k, txt) => `<u data-m9="${k}">${esc(txt)}</u>`;
+      let playSub;
+      if (plain) playSub = `${link('modes', modeName)} · ${link('map', lc(tr(map.name)))} · ${link('diff', lc(tr(DIFF[df].name)))} · ${link('more', this.T('more', 'mehr'))}`;
+      else if (key === 'real') playSub = `${link('modes', modeName)} · ${link('diff', lc(tr(DIFF[df].name)))} · ${link('more', this.T('more', 'mehr'))}`;
+      else playSub = `${link('modes', key === 'ranked' ? 'ranked' : modeName)}`;
+      const r = Ranked.d(), pass = (() => { try { return Pass.claimable().length > 0; } catch (e) { return false; } })();
+      set('m9List',
+        `<div class="m9-g">${it('play', this.T('play', 'spielen'), playSub)}${it('ranked', 'ranked', esc(lc(Ranked.label())))}${it('online', 'online', esc(this.T('public matches', 'öffentliche matches')))}${it('friends', this.T('friends', 'freunde'), `<u data-act="createParty">${esc(this.T('create party', 'party erstellen'))}</u> · <u data-act="joinParty">${esc(this.T('join with code', 'mit code'))}</u>`)}</div>`
+        + `<div class="m9-g">${it('', 'shop', '', this.dot('shopDot'), 'shop')}${it('', this.T('inventory', 'inventar'), '', false, 'inventory')}${it('', this.T('crates', 'kisten'), '', this.dot('crateDot'), 'crates')}${it('', 'arsenal', '', false, 'arsenal')}${it('', this.T('daily', 'täglich'), '', this.dot('dailyDot'), 'daily')}${it('pass', 'battle pass', '', pass)}</div>`
+        + `<div class="m9-g">${it('', 'arcade', '', false, 'arcade')}${it('', this.T('settings', 'einstellungen'), '', false, 'settings')}${it('', this.T('how to play', 'anleitung'), '', false, 'help')}${it('', this.T('stats', 'statistik'), '', false, 'stats')}</div>`);
+      const mm = $('#menuMusic');
+      set('m9Top', `<button data-act="shop" class="m9-coins">${COIN}<b>${fmtInt(d.coins)}</b></button><button data-act="editName" class="m9-name notr">${esc(lc(d.name || 'player'))}</button><button data-act="lang" class="m9-ic notr">${esc(String(I18N.lang || 'en'))}</button><button data-act="music" class="m9-ic">${mm ? mm.innerHTML : ''}</button>`);
+      // the promo card: the running event, otherwise your rank
+      const s = Season._cur;
+      let promo;
+      if (s) {
+        const sk = Season.skins(s)[0];
+        promo = `<span class="m9-pr-img" style="--ev-a:${s.a};--ev-b:${s.b}"><span data-skin9="${sk ? sk.key : ''}"></span></span><span class="m9-pr-t"><b class="notr">${esc((I18N.lang === 'de' ? s.de : tr(s.en)).toUpperCase())}</b><em class="notr">${esc(this.T('LIMITED EVENT', 'NUR FÜR KURZE ZEIT'))}</em><small class="notr">${esc(sk ? Season.skinName(sk) + ' · ' + this.T('free after 3 matches', 'gratis nach 3 matches') : '')}</small><span class="m9-clock" id="m9Clock"></span></span>${Season.claimable() ? '<i class="m9-dot"></i>' : ''}`;
+        this.el.querySelector('#m9Promo').dataset.m9 = 'event';
+      } else {
+        promo = `<span class="m9-pr-img rk">${Ranked.emblem(Ranked.league(Ranked.tierOf(r.pts)), 70)}</span><span class="m9-pr-t"><b>RANKED</b><small class="notr">${esc(lc(Ranked.label()))}</small></span>`;
+        this.el.querySelector('#m9Promo').dataset.m9 = 'ranked';
+      }
+      const pe = document.getElementById('m9Promo');
+      if (pe._h !== promo) {
+        pe._h = promo; pe.innerHTML = promo;
+        const sp = pe.querySelector('[data-skin9]'); if (sp && sp.dataset.skin9) { const cv = Menus.skinCanvas(sp.dataset.skin9, 96); sp.replaceWith(cv); }
+      }
+      this.promoClock();
+      set('m9Foot', `<a href="https://www.tiktok.com/@mrsunshine_original" target="_blank" rel="noopener noreferrer">made by <b>MrSunshine</b></a> · ${esc(this.T('maps & nations', 'karten & nationen'))}: <a href="https://openfront.io" target="_blank" rel="noopener noreferrer">OpenFront</a> (CC BY-SA 4.0) · v9.0.0`);
+    } catch (e) { console.warn('v9', e); }
+  },
+};
+Intro.progress = function (p) { V9.introProgress(p); };
+Intro.outro = function () { V9.introOutro(); };
+{
+  const r0 = Home.render;
+  Home.render = function () { const out = r0.apply(this, arguments); V9.render(); return out; };
+  const f0 = OG.fill;
+  OG.fill = function () { const out = f0.apply(this, arguments); V9.render(); return out; };
+  const c0 = Menus.refreshCoins;
+  Menus.refreshCoins = function () { const out = c0.apply(this, arguments); V9.render(); return out; };
+  const sg = App.setGame;
+  App.setGame = function () { const out = sg.apply(this, arguments); document.documentElement.classList.toggle('inmenu', App.mode === 'menu'); return out; };
+  const tm = App.toMenu;
+  App.toMenu = function () {
+    const out = tm.apply(this, arguments);
+    const h = document.documentElement; h.classList.toggle('inmenu', App.mode === 'menu'); V9.render();
+    if (Intro.ran && !Intro.reduce()) { h.classList.remove('v9-in'); void h.offsetWidth; h.classList.add('v9-in'); V9.static(260); }
+    return out;
+  };
+  setInterval(() => { if (App.mode === 'menu' && !document.hidden) V9.render(); }, 2500);
+  document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('#m9 [data-act="music"]')) setTimeout(() => V9.render(), 60); });
+  // a window opens with a short flicker, like switching channels
+  new MutationObserver(() => { const w = $('#modalWrap'); if (w && !w.classList.contains('hidden') && App.mode === 'menu') V9.static(110); }).observe($('#modalWrap'), { attributes: true, attributeFilter: ['class'] });
 }
 
 // start right away (the script sits at the end of <body>, the DOM is ready) — don't wait for fonts
