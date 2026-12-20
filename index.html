@@ -5259,6 +5259,204 @@ html.nf-modal #menu .m-corner .m-badges, html.nf-modal #menu .m-tools { opacity:
   #menu.og #recCard { display: none; }
 }
 </style>
+<style id="nf-v6-css">
+/* ============================================================================
+   v6.0: calm ranked screen, seasonal events, one clear Play button, calmer motion
+   ============================================================================ */
+
+/* ---------- motion: no more bobbing, wiggling, pulsing or shining loops; entrances are short fades ---------- */
+@keyframes bob { from { transform: none; } to { transform: none; } }
+@keyframes hmWiggle { from { transform: none; } to { transform: none; } }
+@keyframes hmFloat { from { transform: none; } to { transform: none; } }
+@keyframes hmBreathe { from { transform: none; } to { transform: none; } }
+@keyframes hmNudge { from { transform: none; } to { transform: none; } }
+@keyframes hmPulse { from { transform: none; } to { transform: none; } }
+@keyframes soFloat { from { transform: none; } to { transform: none; } }
+@keyframes shakeIdle { from { transform: none; } to { transform: none; } }
+@keyframes bpWiggle { from { transform: none; } to { transform: none; } }
+@keyframes bpBob { from { transform: none; } to { transform: none; } }
+@keyframes hdrBob { from { transform: none; } to { transform: none; } }
+@keyframes mgWob { from { transform: none; } to { transform: none; } }
+@keyframes sndBob { from { margin-bottom: 0; } to { margin-bottom: 0; } }
+@keyframes rwBreath { from { transform: none; } to { transform: none; } }
+@keyframes pulseBtn { from { transform: none; } to { transform: none; } }
+@keyframes wobble { from { transform: none; } to { transform: none; } }
+@keyframes tickPulse { from { transform: none; } to { transform: none; } }
+@keyframes rkFloat { from { transform: none; } to { transform: none; } }
+@keyframes hmGlow { from { opacity: 1; } to { opacity: 1; } }
+@keyframes ctaShine { from { left: -60%; } to { left: -60%; } }
+@keyframes esShine { from { left: -40%; } to { left: -40%; } }
+@keyframes bpShine { from { background-position: 130% 0; } to { background-position: 130% 0; } }
+@keyframes clothShine { from { transform: translateX(-120%); } to { transform: translateX(-120%); } }
+@keyframes grain { from { transform: none; } to { transform: none; } }
+@keyframes fxHue { from { filter: none; } to { filter: none; } }
+@keyframes popIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes iconPop { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes statIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes tileIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes hmPop { from { opacity: 0; transform: scale(.96); } }
+@keyframes hmDockPop { from { transform: none; } to { transform: none; } }
+@keyframes winPop { to { transform: scale(1.02); } }
+@keyframes bump { 40% { filter: brightness(1.18); } }
+@keyframes coinBump { 40% { transform: scale(1.04); } }
+@keyframes mgPop { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
+@keyframes esPop { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
+@keyframes ecUp { 30% { filter: brightness(1.15); } }
+@keyframes segOn { from { transform: none; } to { transform: none; } }
+@keyframes rdPop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes hmFromL { from { opacity: 0; transform: translateX(-12px); } }
+@keyframes hmFromB { from { opacity: 0; transform: translateY(12px); } }
+@keyframes hmDrop { from { opacity: 0; transform: translateY(-8px); } }
+@keyframes pageIn { from { opacity: 0; transform: translateX(14px); } }
+@keyframes slideL { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: none; } }
+@keyframes sheetUp { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes logoIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes pkIn { from { transform: translate(-50%, -50%) scale(.96); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+
+/* ---------- menu: one Play button that says what it starts ---------- */
+#menu.og .playrow .cta.v6 { display: flex; align-items: center; justify-content: center; gap: 12px; }
+#menu.og .playrow .cta.v6 > .ic { width: 22px; height: 22px; flex: none; }
+.cta6 { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.05; min-width: 0; }
+.cta6 b { font: 700 22px/1 var(--disp, var(--f)); letter-spacing: .08em; }
+.cta6 small { margin-top: 4px; font: 600 12.5px/1.1 var(--f); letter-spacing: .01em; opacity: .78; max-width: 46vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-transform: none; }
+#menu.og .og-row.three { grid-template-columns: 1.3fr 1fr auto; }
+
+/* map picker */
+.mp6g { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 10px; padding: 2px 2px 6px; }
+.mp6 { position: relative; display: flex; flex-direction: column; text-align: left; border-radius: 12px; overflow: hidden; background: var(--s2, #1b2233); box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); transition: box-shadow .15s, transform .15s; }
+.mp6:hover { transform: translateY(-1px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
+.mp6.on { box-shadow: inset 0 0 0 2px var(--gold, #f6b13c); }
+.mp6 img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; display: block; }
+.mp6 span { display: flex; flex-direction: column; padding: 8px 10px 10px; gap: 2px; }
+.mp6 b { font: 600 14px/1.1 var(--disp, var(--f)); color: #fff; }
+.mp6 small { font-size: 11.5px; color: var(--text-2); }
+.mp6 i { position: absolute; top: 8px; right: 8px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--gold, #f6b13c); color: #221405; }
+.mp6 i .ic { width: 14px; height: 14px; }
+
+/* the long setup window: maps in one scrolling row instead of a tall grid */
+#modal .maps { display: flex !important; grid-template-columns: none !important; overflow-x: auto !important; overflow-y: hidden !important; max-height: none !important; gap: 8px; padding-bottom: 6px; scroll-snap-type: x proximity; }
+#modal .maps .mapc { flex: 0 0 132px; scroll-snap-align: start; }
+
+/* ---------- seasonal look ---------- */
+#evFxC { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+#evPill { pointer-events: auto; position: relative; display: inline-flex; align-items: center; gap: 8px; margin: 10px auto 0; padding: 7px 14px 7px 10px; border-radius: 999px; background: rgba(10, 14, 24, .78); color: #fff; font: 600 13px/1 var(--f); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ev-a) 55%, transparent), 0 6px 20px rgba(0,0,0,.35); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+#evPill .ic { width: 18px; height: 18px; color: var(--ev-a); fill: var(--ev-a); }
+#evPill b { color: var(--ev-a); font-weight: 700; }
+#evPill .ev-dot { position: absolute; top: -2px; right: -2px; width: 10px; height: 10px; border-radius: 50%; background: #ff4d4f; box-shadow: 0 0 0 2px #0b1020; }
+#menu.og .m-logo { display: flex; flex-direction: column; align-items: center; }
+.ev-greet { color: var(--ev-a); }
+html[data-season] #menu.og .m-dock { box-shadow: inset 0 2px 0 color-mix(in srgb, var(--ev-a) 70%, transparent), 0 18px 40px rgba(0,0,0,.35); }
+
+@media (max-height: 560px) { #evPill { position: fixed; top: calc(12px + var(--safe-t, 0px)); left: calc(50% + 44px); transform: translateX(-50%); margin: 0; z-index: 12; font-size: 12px; padding: 6px 12px 6px 9px; white-space: nowrap; } }
+@media (max-width: 560px) and (min-height: 561px) { #evPill { font-size: 12px; } }
+/* the event window */
+.ev-win { display: flex; flex-direction: column; gap: 12px; }
+.ev-hero { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 14px; background: linear-gradient(120deg, color-mix(in srgb, var(--ev-a) 28%, #121828), color-mix(in srgb, var(--ev-b) 22%, #121828)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); }
+.ev-ic { width: 52px; height: 52px; flex: none; border-radius: 14px; display: grid; place-items: center; background: rgba(0,0,0,.28); }
+.ev-ic .ic { width: 30px; height: 30px; color: var(--ev-a); fill: var(--ev-a); }
+.ev-hero b { display: block; font: 700 20px/1.1 var(--disp, var(--f)); color: #fff; }
+.ev-hero small { display: block; margin-top: 4px; color: rgba(255,255,255,.75); font-size: 13px; }
+.ev-note { margin: 0; color: var(--text-2); font-size: 13px; line-height: 1.45; }
+.ev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.ev-tile { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 12px 12px; border-radius: 14px; background: var(--s2, #1b2233); box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); text-align: center; }
+.ev-tile.own { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ev-a) 70%, transparent); }
+.ev-tile > b { font: 600 15px/1.15 var(--disp, var(--f)); color: #fff; }
+.ev-tile .rar { font-style: normal; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--rc); font-weight: 700; }
+.ev-tile .sk-motion { display: none; }
+.ev-act { width: 100%; display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+.ev-act .btn { width: 100%; justify-content: center; }
+.ev-prog > div { height: 6px; border-radius: 3px; background: rgba(255,255,255,.08); overflow: hidden; }
+.ev-prog i { display: block; height: 100%; background: linear-gradient(90deg, var(--ev-a), var(--ev-b)); }
+.ev-prog small { display: block; margin-top: 4px; font-size: 11.5px; color: var(--text-2); }
+.ev-tg { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-2); }
+
+/* ---------- ranked screen v6: two calm cards, a league strip and your numbers ---------- */
+#rkScr.v6 { background: radial-gradient(120% 90% at 25% 30%, color-mix(in srgb, var(--c2, #6a7fa6) 22%, #0c1120) 0%, #0a0e19 60%, #080b13 100%); overflow-y: auto; }
+#rkScr.v6 .r6-top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 12px; padding: calc(14px + var(--safe-t, 0px)) calc(18px + var(--safe-r, 0px)) 12px calc(18px + var(--safe-l, 0px)); background: linear-gradient(180deg, rgba(8,11,19,.92), rgba(8,11,19,0)); }
+.r6-ib { width: 42px; height: 42px; flex: none; border-radius: 12px; display: grid; place-items: center; background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); color: #fff; }
+.r6-ib .ic { width: 18px; height: 18px; }
+.r6-top > .r6-ib:first-child .ic { transform: scaleX(-1); }
+.r6-ib.on { background: var(--gold, #f6b13c); color: #221405; }
+.r6-tt { flex: 1; min-width: 0; }
+.r6-tt b { display: block; font: 700 24px/1.05 var(--disp, var(--f)); color: #fff; }
+.r6-tt small { display: block; margin-top: 3px; font-size: 12.5px; color: var(--text-2); }
+.r6-tb { display: flex; gap: 8px; align-items: center; }
+.r6-pill { height: 42px; padding: 0 14px; border-radius: 12px; display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); color: #e9edf5; font: 600 13px/1 var(--f); }
+.r6-pill .ic { width: 17px; height: 17px; }
+.r6-pill.on { background: var(--gold, #f6b13c); color: #221405; }
+.r6-body { padding: 4px calc(18px + var(--safe-r, 0px)) calc(18px + var(--safe-b, 0px)) calc(18px + var(--safe-l, 0px)); max-width: 1100px; margin: 0 auto; animation: r6in .28s ease-out both; }
+@keyframes r6in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.r6-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+.r6-card { border-radius: 18px; background: rgba(16, 21, 34, .86); box-shadow: inset 0 0 0 1px rgba(255,255,255,.07), 0 16px 40px rgba(0,0,0,.3); padding: 18px; }
+.r6-me { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; }
+.r6-em { width: 140px; height: 140px; display: grid; place-items: center; filter: drop-shadow(0 10px 24px rgba(0,0,0,.45)); }
+.r6-nm { font: 800 30px/1 var(--disp, var(--f)); letter-spacing: .04em; color: #fff; text-transform: uppercase; }
+.r6-elo { display: flex; align-items: baseline; gap: 8px; }
+.r6-elo b { font: 800 40px/1 var(--disp, var(--f)); color: var(--ec); }
+.r6-elo span { font: 700 16px/1 var(--f); color: var(--text-2); }
+.r6-elo em { font-style: normal; font: 700 11px/1 var(--f); letter-spacing: .1em; text-transform: uppercase; color: #0b1020; background: var(--ec); padding: 4px 7px; border-radius: 6px; align-self: center; }
+.r6-bar { width: min(380px, 100%); height: 10px; border-radius: 5px; background: rgba(255,255,255,.08); overflow: hidden; }
+.r6-bar i { display: block; height: 100%; border-radius: 5px; background: linear-gradient(90deg, var(--c2, #8fa3c7), var(--c1, #dfe8ff)); transition: width .6s ease-out; }
+.r6-steps { width: min(380px, 100%); display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.r6-steps span { display: flex; justify-content: space-between; align-items: center; padding: 6px 9px; border-radius: 8px; background: rgba(255,255,255,.04); font-size: 12px; color: var(--text-2); }
+.r6-steps span b { color: #fff; font-weight: 700; }
+.r6-steps span.got { background: color-mix(in srgb, var(--c2, #8fa3c7) 22%, transparent); }
+.r6-steps span.cur { box-shadow: inset 0 0 0 1.5px var(--c1, #dfe8ff); }
+.r6-sub { font-size: 13.5px; color: var(--text-2); }
+.r6-sub b { color: #fff; }
+.r6-sub .ic { width: 14px; height: 14px; vertical-align: -2px; color: #4ade80; }
+.r6-next { display: flex; flex-direction: column; gap: 12px; }
+.r6-h { font: 700 11px/1 var(--f); letter-spacing: .12em; text-transform: uppercase; color: var(--text-2); }
+.r6-map { position: relative; border-radius: 12px; overflow: hidden; }
+.r6-map img { display: block; width: 100%; aspect-ratio: 2.1 / 1; object-fit: cover; }
+.r6-map > div { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 12px 10px; background: linear-gradient(180deg, transparent, rgba(5,8,15,.88)); display: flex; align-items: baseline; gap: 10px; }
+.r6-map b { font: 700 20px/1 var(--disp, var(--f)); color: #fff; }
+.r6-map small { font-size: 12px; color: rgba(255,255,255,.75); }
+.r6-facts { display: flex; flex-wrap: wrap; gap: 6px; }
+.r6-facts span { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 8px; background: rgba(255,255,255,.05); font-size: 12.5px; color: #dfe5f0; }
+.r6-facts .ic { width: 14px; height: 14px; opacity: .8; }
+.r6-pool small { display: block; font-size: 11px; color: var(--text-2); margin-bottom: 6px; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; }
+.r6-pool div { display: flex; flex-wrap: wrap; gap: 5px; }
+.r6-pool span { font-size: 11.5px; padding: 4px 8px; border-radius: 6px; background: rgba(255,255,255,.04); color: var(--text-2); }
+.r6-pool span.on { background: rgba(255,255,255,.14); color: #fff; }
+.r6-play { margin-top: auto; height: 58px; border-radius: 14px; display: flex; align-items: center; justify-content: center; gap: 10px; background: linear-gradient(180deg, #ffc560, #f6a62d); color: #221405; font: 800 18px/1 var(--disp, var(--f)); letter-spacing: .08em; box-shadow: inset 0 -3px 0 #c27512, 0 10px 24px rgba(246,166,45,.25); transition: transform .12s, filter .12s; }
+.r6-play:hover { filter: brightness(1.05); } .r6-play:active { transform: translateY(1px); }
+.r6-play .ic { width: 18px; height: 18px; }
+.r6-leagues { margin-top: 14px; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
+.r6-leagues button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px 7px; border-radius: 12px; background: rgba(16,21,34,.7); box-shadow: inset 0 0 0 1px rgba(255,255,255,.05); color: var(--text-2); font-size: 11px; font-weight: 600; transition: background .15s; }
+.r6-leagues button.lock { opacity: .55; filter: saturate(.6); }
+.r6-leagues button.me { color: #fff; box-shadow: inset 0 0 0 1.5px var(--c1, #dfe8ff); }
+.r6-leagues button.on { background: rgba(255,255,255,.1); color: #fff; }
+.r6-stats { margin-top: 10px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.r6-stats span { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border-radius: 12px; background: rgba(16,21,34,.7); font-size: 11.5px; color: var(--text-2); }
+.r6-stats b { font: 700 18px/1 var(--disp, var(--f)); color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.r6-pane { border-radius: 18px; background: rgba(16, 21, 34, .86); box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); padding: 18px; }
+.r6-pane > p { margin: 0 0 14px; color: var(--text-2); font-size: 13.5px; }
+.r6-cg { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; justify-items: center; }
+.r6-cg .rkcb { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.r6-cg .rkcb.lock { opacity: .45; filter: grayscale(.6); }
+.r6-cg .rkcb-t { position: static !important; transform: none !important; font-size: 12px; color: var(--text-2); display: inline-flex; align-items: center; gap: 4px; background: none !important; }
+.r6-cg .rkcb.on .rkcb-t { color: var(--gold, #f6b13c); font-weight: 700; }
+.r6-cg .rkcb-t .ic { width: 12px; height: 12px; }
+.r6-rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.r6-rules > div { display: flex; gap: 12px; padding: 14px; border-radius: 12px; background: rgba(255,255,255,.04); font-size: 13.5px; line-height: 1.45; color: var(--text-2); }
+.r6-rules > div b { color: #fff; }
+.r6-rules > div .ic { width: 22px; height: 22px; flex: none; color: var(--gold, #f6b13c); fill: var(--gold, #f6b13c); }
+@media (max-width: 760px) {
+  .r6-grid, .r6-rules { grid-template-columns: 1fr; }
+  .r6-leagues { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .r6-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .r6-pill span { display: none; }
+  .r6-pill { width: 42px; padding: 0; justify-content: center; }
+}
+@media (max-height: 520px) and (min-width: 600px) {
+  .r6-em { width: 90px; height: 90px; } .r6-em svg { width: 90px; height: 90px; }
+  .r6-nm { font-size: 22px; } .r6-me { padding-top: 12px; gap: 6px; }
+  .r6-map img { aspect-ratio: 3 / 1; }
+}
+</style>
 </head>
 <body>
 <canvas id="gl"></canvas>
@@ -5439,7 +5637,7 @@ const MAPS=[{"id":"world","name":"World","desc":"The classic. 72 nations fight f
 //  only + - * / Math.sqrt Math.floor Math.imul and integer ops. No Math.random,
 //  no Math.pow/sin/cos/exp/log/hypot inside the simulation.
 // ============================================================================
-const VERSION = 'sf-5.0.0';
+const VERSION = 'sf-6.0.0';
 // pacing: shorter matches run a faster economy so a 10-minute game still feels complete
 const TIME_LIMITS = [300, 600, 900, 1200, 1800, 2700];
 const PACE = (sec) => 1;   // normal speed for every match length (short matches used to run faster: too hectic)
@@ -9426,10 +9624,49 @@ void main(){
         } else if (pat < 37.5) {                                                                           // Pioneer (Battle Pass)
           float v = fract((t.y + abs(mod(t.x, 16.0) - 8.0)) / 12.0 - uTime * 0.15);
           fc = mix(vec3(0.02, 0.3, 0.36), vec3(0.2, 0.95, 0.85), step(0.55, v)) + vec3(0.5) * step(0.92, v);
-        } else {                                                                                           // Champion (Battle Pass)
+        } else if (pat < 38.5) {                                                                           // Champion (Battle Pass)
           float b = step(0.5, fract((t.x + t.y) / 18.0));
           float sh = pow(max(0.0, sin((t.x - t.y) * 0.03 - uTime * 1.6)), 10.0);
           fc = mix(vec3(0.07, 0.06, 0.05), vec3(1.0, 0.76, 0.2), b) + vec3(1.0, 0.95, 0.7) * sh * (0.25 + 0.6 * b);
+        } else if (pat < 39.5) {                                                                           // Candy Cane (Christmas event)
+          float f = fract((t.x + t.y) / 14.0 - uTime * 0.03);
+          fc = mix(vec3(0.86, 0.12, 0.16), vec3(0.97, 0.95, 0.93), step(0.5, f));
+          fc = mix(fc, vec3(0.15, 0.55, 0.3), step(abs(f - 0.5), 0.035));
+          fc *= 0.92 + 0.08 * step(0.75, fract((t.x + t.y) / 14.0 - uTime * 0.03 + 0.1));
+        } else if (pat < 40.5) {                                                                           // Christmas Lights (Christmas event)
+          vec2 c = floor(t / 8.0); vec2 f = fract(t / 8.0) - 0.5; float h = hash(c);
+          vec3 bg = vec3(0.05, 0.28, 0.16) * (0.85 + 0.15 * hash(floor(t / 11.0)));
+          float wire = step(abs(fract(t.y / 8.0 + sin(t.x * 0.25) * 0.06) - 0.5), 0.05);
+          vec3 lc = h < 0.25 ? vec3(1.0, 0.3, 0.3) : h < 0.5 ? vec3(1.0, 0.85, 0.3) : h < 0.75 ? vec3(0.4, 0.75, 1.0) : vec3(0.45, 1.0, 0.55);
+          float tw = 0.6 + 0.4 * sin(uTime * 2.2 + h * 40.0);
+          fc = mix(mix(bg, vec3(0.07, 0.11, 0.07), wire * 0.7), lc * tw + 0.12, step(length(f), 0.22));
+        } else if (pat < 41.5) {                                                                           // Fireworks (New Year event)
+          vec2 c = floor(t / 24.0); vec2 p = (c + 0.25 + 0.5 * vec2(hash(c), hash(c + 3.1))) * 24.0;
+          float ph = fract(uTime * 0.22 + hash(c + 7.0)); float d = length(t - p);
+          float ang = atan(t.y - p.y, t.x - p.x);
+          float ring = smoothstep(2.0, 0.0, abs(d - ph * 11.0)) * (1.0 - ph) * (0.55 + 0.45 * step(0.5, fract(ang * 2.546)));
+          float hc = hash(c + 1.0);
+          vec3 col = hc < 0.33 ? vec3(1.0, 0.8, 0.3) : hc < 0.66 ? vec3(1.0, 0.4, 0.65) : vec3(0.45, 0.8, 1.0);
+          fc = vec3(0.04, 0.05, 0.16) + col * ring * 1.25 + vec3(0.8) * step(0.994, hash(t)) * 0.6;
+        } else if (pat < 42.5) {                                                                           // Snowdrift (Winter event)
+          float n = 0.5 + 0.5 * sin(t.x * 0.07 + sin(t.y * 0.05) * 2.0) * sin(t.y * 0.09);
+          vec2 q = vec2(t.x + sin(t.y * 0.1 + uTime) * 2.0, t.y - uTime * 6.0);
+          fc = mix(mix(vec3(0.72, 0.84, 0.97), vec3(0.93, 0.97, 1.0), n), vec3(1.0), step(0.975, hash(floor(q / 2.0)))) * (0.93 + 0.07 * hash(floor(t / 12.0)));
+        } else if (pat < 43.5) {                                                                           // Blossom (Spring event)
+          vec2 c = floor(t / 7.0); vec2 f = (fract(t / 7.0) - 0.5) * vec2(1.0, 1.6); float on = step(0.45, hash(c + 2.0));
+          vec3 bg = vec3(0.98, 0.74, 0.84) * (0.93 + 0.07 * sin(t.x * 0.05 + t.y * 0.03 + uTime * 0.4));
+          fc = mix(bg, vec3(1.0, 0.93, 0.96), smoothstep(0.32, 0.24, length(f)) * on);
+          fc = mix(fc, vec3(0.98, 0.85, 0.35), smoothstep(0.1, 0.05, length(f)) * on);
+        } else if (pat < 44.5) {                                                                           // Tropical (Summer event)
+          float w = sin(t.x * 0.18 + sin(t.y * 0.07) * 2.0 + uTime * 1.1);
+          float band = step(0.82, fract(t.y / 22.0 + sin(t.x * 0.05) * 0.1));
+          fc = mix(mix(vec3(0.0, 0.55, 0.7), vec3(0.15, 0.8, 0.85), 0.5 + 0.5 * w), vec3(0.98, 0.88, 0.6), band) + vec3(0.22) * step(0.96, w) * (1.0 - band);
+        } else {                                                                                           // Pumpkin (Halloween event)
+          float rid = abs(sin(t.x * 0.35 + sin(t.y * 0.05) * 1.5));
+          vec3 o = mix(vec3(0.62, 0.22, 0.02), vec3(1.0, 0.5, 0.06), smoothstep(0.0, 0.8, rid));
+          vec2 c = floor(t / 18.0); vec2 f = fract(t / 18.0);
+          float eye = step(0.6, hash(c)) * min(1.0, step(length((f - vec2(0.35, 0.45)) * vec2(1.0, 1.4)), 0.1) + step(length((f - vec2(0.65, 0.45)) * vec2(1.0, 1.4)), 0.1));
+          fc = mix(o, vec3(1.0, 0.85, 0.25) * (0.75 + 0.25 * sin(uTime * 6.0 + hash(c) * 20.0)), eye);
         }
       }
       if (pat > 0.5 && pat < 199.5) fc = mix(vec3(dot(fc, vec3(0.299, 0.587, 0.114))), fc, 0.82) * 0.94 + fill.rgb * 0.06;   // v5: skins a bit calmer
@@ -14665,7 +14902,7 @@ const Menus = {
   // what a crate can give
   crateEntries(pool) {
     if (pool === 'weapon') return WEAPONS.map(w => ({ key: w.key, name: SPEC[w.kind].name, rarity: w.rarity, weight: w.weight, kind: 'weapon', w }));
-    if (pool === 'premium') return SKINS.filter(s => s.premium && !s.pass).map(s => ({ key: s.key, name: s.name, rarity: s.rarity, weight: s.premium, kind: 'skin' }))
+    if (pool === 'premium') return SKINS.filter(s => s.premium && !s.pass && !s.event).map(s => ({ key: s.key, name: s.name, rarity: s.rarity, weight: s.premium, kind: 'skin' }))
       .concat(FXS.filter(f => f.premium).map(f => ({ key: f.key, name: f.name, rarity: f.rarity, weight: f.premium, kind: 'fx' })));
     return SKINS.filter(s => s.weight > 0).map(s => ({ key: s.key, name: s.name, rarity: s.rarity, weight: s.weight, kind: 'skin' }));
   },
@@ -14857,7 +15094,7 @@ const Menus = {
         return `<div class="fcard ${on ? 'on' : ''}">${f.code ? App.r.cflagHtml(f.code, 54) : `<span class="cflag none">${svgIcon('close')}</span>`}<b>${esc(f.name)}</b>${btn}</div>`;
       }).join('')}</div>${list.length > (this._flagN || 60) ? `<button class="btn more" data-fmore="1">Show more countries (${list.length - (this._flagN || 60)})</button>` : ''}`;
     } else {
-      const list = SKINS.filter(s => s.key !== 'plain').map(s => ({ kind: 'skin', key: s.key, name: s.name, rarity: s.rarity, coins: s.premium ? 0 : SKIN_COINS[s.rarity], pass: s.pass }));
+      const list = SKINS.filter(s => s.key !== 'plain' && (!s.event || Store.ownsSkin(s.key))).map(s => ({ kind: 'skin', key: s.key, name: s.name, rarity: s.rarity, coins: s.premium ? 0 : SKIN_COINS[s.rarity], pass: s.pass }));
       body += `<div class="tgrid c4 stag">${list.map((e, i) => {
         const own = Store.ownsSkin(e.key), on = d.skin === e.key;
         const btn = own ? `<button class="btn ${on ? 'gold' : ''}" data-equip="${i}">${on ? svgIcon('check') + ' Equipped' : 'Equip'}</button>`
@@ -16758,7 +16995,7 @@ const Mega = {
       const cs = FLAGS.map(f => f[0]).filter(c => countryRarity(c) === 'Legendary' && !d.skins.includes('c:' + c));
       return Object.assign(base, { prize: cs.length ? { kind: 'skin', key: 'c:' + pickOne(cs), rarity: rar } : { kind: 'coins', amt: 1800, rarity: rar } });
     }
-    const ws = WEAPONS.filter(w => !d.weapons.includes(w.kind)), ps = SKINS.filter(s => s.premium && !s.pass && !Store.ownsSkin(s.key));
+    const ws = WEAPONS.filter(w => !d.weapons.includes(w.kind)), ps = SKINS.filter(s => s.premium && !s.pass && !s.event && !Store.ownsSkin(s.key));
     if (ws.length && (R() < 0.5 || !ps.length)) { const w = pickOne(ws); return Object.assign(base, { prize: { kind: 'weapon', key: w.key, w, rarity: rar } }); }
     if (ps.length) { const s = pickOne(ps); return Object.assign(base, { prize: { kind: 'skin', key: s.key, rarity: rar } }); }
     return Object.assign(base, { prize: { kind: 'coins', amt: 3500, rarity: rar } });
@@ -19188,6 +19425,477 @@ V5.localNames = function (g) {
       }
     }
   } catch (e) { console.warn('v5 i18n', e); }
+}
+
+// ============================================================================
+//  v6.0 — ranked without resets + Elo from Pro on, fair ranked maps, a calm ranked screen,
+//  seasonal events with their own look and limited cosmetics, one clear "Play" path,
+//  calmer animations.
+// ============================================================================
+const T6 = (en, de) => (I18N.lang === 'de' ? de : tr(en));
+{
+  const star = (n, r1, r2, cx = 12, cy = 12) => { let d = ''; for (let i = 0; i < n * 2; i++) { const r = i % 2 ? r2 : r1, a = Math.PI * i / n - Math.PI / 2; d += (i ? 'L' : 'M') + (cx + r * Math.cos(a)).toFixed(2) + ' ' + (cy + r * Math.sin(a)).toFixed(2); } return d + 'Z'; };
+  const circ = (cx, cy, r) => `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0z`;
+  ICON.tree = 'M12 1.8L17 8.6H14.6L19 14.2H16.4L21 19.6H13.4V22.4H10.6V19.6H3L7.6 14.2H5L9.4 8.6H7Z';
+  ICON.snow = star(6, 10.5, 1.7);
+  ICON.firework = star(8, 10.5, 1.9);
+  let sun = circ(12, 12, 4.6); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, c = Math.cos(a), s = Math.sin(a), p = (r, o) => `${(12 + r * c - o * s).toFixed(2)} ${(12 + r * s + o * c).toFixed(2)}`; sun += `M${p(6.6, -1.3)}L${p(10.6, 0)}L${p(6.6, 1.3)}Z`; }
+  ICON.sun = sun;
+  let fl = circ(12, 12, 2.1); for (let i = 0; i < 5; i++) { const a = i * 2 * Math.PI / 5 - Math.PI / 2; fl += circ(+(12 + 5.4 * Math.cos(a)).toFixed(2), +(12 + 5.4 * Math.sin(a)).toFixed(2), 3.05); }
+  ICON.flower = fl;
+  ICON.pumpkin = 'M11 2.5h2.2v3.9H11zM12 6.6c5.4 0 9.3 3.3 9.3 7.6S17.4 21.6 12 21.6 2.7 18.5 2.7 14.2 6.6 6.6 12 6.6zM7.3 11.8l3 2.3H7zM16.7 11.8l.3 2.3h-3.3zM7.4 16.4h9.2l-1.6 2.2-1.5-1-1.5 1-1.5-1-1.5 1z';
+  ICON.leaf = 'M20.5 3.5C11 3.5 4.5 7.8 4.5 15c0 1.6.4 3 1 4.1L3 21.6l1.3 1.2 2.5-2.5c1.1.6 2.4.9 3.8.9 7.2 0 9.9-7.5 9.9-17.7zM8.2 17.3c2.5-3.7 5.4-6.5 8.8-8.6-2.9 2.6-5.3 5.5-7.4 9.3z';
+}
+
+// ============================================================================
+//  RANKED: no more season resets, Elo from Pro on, fair maps, a clean screen
+// ============================================================================
+const RK_ELO0 = 10000;                  // Pro starts at 10,000 Elo
+const RK_FROZEN = 2;                    // season 3 stays: no reset any more
+const RK_POOL = [['world', 5], ['europeclassic', 2], ['northamerica', 2], ['giantworldmap', 2], ['pangaea', 2], ['southamerica', 1], ['africa', 1], ['asia', 1]];
+// public lobbies pick from the same fair maps (the world map most often)
+PUB_MAPS.length = 0; for (const [id, w] of RK_POOL) for (let i = 0; i < Math.min(w, 3); i++) PUB_MAPS.push(id);
+
+Ranked.season = function () { return { idx: RK_FROZEN, n: RK_FROZEN + 1, end: Date.now() + 99999 * 864e5, forever: true }; };
+Ranked.rollover = function () { const r = this.d(); if (r.s !== RK_FROZEN) { r.s = RK_FROZEN; Store.save(); } return null; };
+Ranked.endsTxt = function () { return T6('ends in', 'endet in') + ' 99999 ' + T6('days', 'Tagen'); };
+Ranked.isPro = function (pts) { return (pts == null ? this.d().pts : pts) >= RK_T[21]; };
+Ranked.elo = function (pts) { pts = pts == null ? this.d().pts : pts; return pts >= RK_T[21] ? RK_ELO0 + Math.round(pts - RK_T[21]) : 0; };
+Ranked.eloTier = function (e) { return e >= 15000 ? { k: 'myth', n: T6('Legend', 'Legende'), c: '#ff6ad5' } : e >= 13000 ? { k: 'elite', n: 'Elite', c: '#ff5a4f' } : e >= 12000 ? { k: 'gold', n: T6('Gold', 'Gold'), c: '#ffc53d' } : e >= 11000 ? { k: 'silver', n: T6('Silver', 'Silber'), c: '#cfe0ff' } : { k: 'pro', n: 'Pro', c: '#e9edf5' }; };
+Ranked.eloNext = function (e) { for (const t of [11000, 12000, 13000, 15000, 20000, 25000]) if (e < t) return t; return Math.ceil((e + 1) / 5000) * 5000; };
+Ranked.label = function (pts) { pts = pts == null ? this.d().pts : pts; return this.isPro(pts) ? `Pro · ${fmtInt(this.elo(pts))} Elo` : this.tierName(this.tierOf(pts)); };
+
+// the next ranked map: picked ahead (so the screen can show it), weighted, never the same map twice in a row
+Ranked.pickMap = function (avoid) {
+  const pool = RK_POOL.filter(([id]) => MAPS.some(m => m.id === id) && !avoid.includes(id));
+  const all = pool.length ? pool : RK_POOL;
+  let sum = 0; for (const p of all) sum += p[1];
+  let x = Math.random() * sum; for (const [id, w] of all) { x -= w; if (x <= 0) return id; }
+  return all[0][0];
+};
+Ranked.nextMap = function () {
+  const r = this.d(); if (!Array.isArray(r.maps)) r.maps = [];
+  if (!r.next || !MAPS.some(m => m.id === r.next)) { r.next = this.pickMap(r.maps.slice(-1)); Store.save(); }
+  return r.next;
+};
+Ranked.soloSettings = function () {
+  const r = this.d(), L = this.league(this.tierOf(r.pts));
+  const mapId = this.nextMap();
+  r.maps = (r.maps || []).concat(mapId).slice(-4);
+  r.next = this.pickMap([mapId]);
+  Store.save();
+  return { mapId, difficulty: this.diffFor(L), nations: null, tribes: 2, mode: 'ffa', teams: 2, protectSec: 90, timeLimitSec: 900, speed: 1, respawn: 0, rules: 'classic', ranked: 1 };
+};
+// Pro matches move Elo, without a ceiling
+{
+  const am0 = Ranked.applyMatch;
+  Ranked.applyMatch = function (g, won, mine, isStar, place, mins) {
+    const r = this.d();
+    if (!(r.pts >= RK_T[21])) {
+      const out = am0.apply(this, arguments);
+      if (out && out.tt >= 21 && out.ft < 21) out.lines.push([T6('Pro reached: Elo starts at 10,000', 'Pro erreicht: Elo startet bei 10.000'), 0]);
+      return out;
+    }
+    const from = r.pts, N = Math.max(2, g.players.filter(p => p && p.type !== PT.TRIBE && p.spawned).length), q = (place - 1) / (N - 1);
+    const lines = [];
+    if (won) lines.push(['Victory', 40]);
+    else if (q <= 0.1) lines.push(['Top 10%', 12]);
+    else if (q <= 0.25) lines.push(['Top 25%', 4]);
+    else if (q <= 0.5) lines.push(['Top half', -8]);
+    else if (q <= 0.75) lines.push(['Lower half', -20]);
+    else lines.push(['Bottom quarter', -30]);
+    if (mins < 2 && !won) lines.push(['Left early', -30]);
+    if (isStar) lines.push(['Star player', 8]);
+    if (mine && mine.counted && mine.score >= 70) lines.push(['Strategy ' + mine.score + '%', 4]);
+    const want = lines.reduce((s, l) => s + l[1], 0);
+    const to = Math.max(RK_T[21], from + want);
+    r.pts = to; r.best = Math.max(r.best, to); r.games++; if (won) r.wins++; r.sg = (r.sg || 0) + 1; r.top = Math.max(r.top, 21);
+    r.eloBest = Math.max(r.eloBest || 0, this.elo(to));
+    Store.save();
+    return { from, to, delta: to - from, ft: 21, tt: 21, lines, coins: 0, megas: 0, cards: [], up: false, down: false, place, N, elo: true };
+  };
+}
+Ranked.refreshMenu = function () {
+  const b = $('#rkBtn'); if (!b) return;
+  const r = this.d(), ti = this.tierOf(r.pts), L = this.league(ti);
+  b.setAttribute('style', this.cssVars(L));
+  b.querySelector('.rkb-em').innerHTML = this.emblem(L, 52);
+  const n = b.querySelector('.rkb-n'); n.textContent = this.isPro(r.pts) ? fmtInt(this.elo(r.pts)) + ' Elo' : this.tierName(ti); n.classList.add('notr');
+};
+
+// ---------------------------------------------------------------- the ranked screen
+Ranked.screen = function (view, browse) {
+  Menus.close();
+  const r = this.d(), D = Store.d, S = this.season(), ti = this.tierOf(r.pts), myL = this.league(ti), pro = this.isPro(r.pts);
+  const L = browse != null ? clamp(browse, 0, 7) : myL, C = RK_LEAGUES[L];
+  view = view || 'rank';
+  let el = $('#rkScr');
+  if (!el) { el = document.createElement('div'); el.id = 'rkScr'; document.body.appendChild(el); requestAnimationFrame(() => el.classList.add('on')); }
+  el.className = 'on v6';
+  el.setAttribute('style', this.cssVars(L));
+  const flag = D.flags.includes(D.flag) ? D.flag : '';
+  const nm = (l) => esc(tr(RK_LEAGUES[l].name));
+  const diff = tr(DIFF[this.diffFor(myL)].name);
+  // ---- left: where you stand
+  let hero;
+  if (L === myL && pro) {
+    const e = this.elo(r.pts), et = this.eloTier(e), nx = this.eloNext(e), lo = nx <= 11000 ? RK_ELO0 : [11000, 12000, 13000, 15000, 20000, 25000].filter(x => x < nx).pop() || RK_ELO0;
+    hero = `<div class="r6-em">${this.emblem(7, 132)}</div>
+      <div class="r6-nm notr">PRO</div>
+      <div class="r6-elo notr" style="--ec:${et.c}"><b>${fmtInt(e)}</b><span>Elo</span><em>${esc(et.n)}</em></div>
+      <div class="r6-bar"><i style="width:${clamp((e - lo) / (nx - lo), 0, 1) * 100}%"></i></div>
+      <div class="r6-sub notr">${T6('Next milestone', 'Nächstes Ziel')}: <b>${fmtInt(nx)} Elo</b> · ${T6('best', 'Bestwert')} ${fmtInt(Math.max(r.eloBest || 0, e))}</div>`;
+  } else {
+    const here = L === myL;
+    const lo = RK_T[L * 3], hi = L < 7 ? RK_T[L * 3 + 3] : RK_T[21];
+    const fill = here ? clamp((r.pts - lo) / Math.max(1, hi - lo), 0, 1) : L < myL ? 1 : 0;
+    const steps = L < 7 ? [0, 1, 2].map(k => { const i = L * 3 + k, got = r.pts >= RK_T[i]; return `<span class="${got ? 'got' : ''} ${here && ti === i ? 'cur' : ''}"><b>${RK_NUM[k]}</b><small>${fmtInt(RK_T[i])}</small></span>`; }).join('') : '';
+    const line = here ? `<b>${fmtInt(r.pts)}</b> ${T6('pts', 'Pkt.')}${ti < 21 ? ` · ${T6('next', 'nächster Rang')} <b>${esc(this.tierName(ti + 1))}</b> (+${fmtInt(RK_T[ti + 1] - r.pts)})` : ''}`
+      : L > myL ? `${T6('Unlocks at', 'Ab')} <b>${fmtInt(RK_T[L * 3])}</b> ${T6('pts', 'Pkt.')}` : `${svgIcon('check')} ${T6('Done', 'Geschafft')}`;
+    hero = `<div class="r6-em">${this.emblem(L, 132)}</div>
+      <div class="r6-nm notr">${here ? esc(this.tierName(ti)) : nm(L)}</div>
+      <div class="r6-bar"><i style="width:${fill * 100}%"></i></div>
+      ${steps ? `<div class="r6-steps">${steps}</div>` : ''}
+      <div class="r6-sub notr">${line}</div>`;
+  }
+  // ---- right: the next match
+  const nid = this.nextMap(), md = MAPS.find(m => m.id === nid) || MAPS[0];
+  const poolHtml = RK_POOL.filter(([id]) => MAPS.some(m => m.id === id)).map(([id]) => `<span class="${id === nid ? 'on' : ''}">${esc((MAPS.find(m => m.id === id) || {}).name || id)}</span>`).join('');
+  const next = `<div class="r6-card r6-next">
+      <div class="r6-h">${T6('Next match', 'Nächstes Match')}</div>
+      <div class="r6-map"><img src="${md.th}" alt=""><div><b>${esc(tr(md.name))}</b><small>${(md.n || []).length} ${T6('nations', 'Nationen')}</small></div></div>
+      <div class="r6-facts"><span>${svgIcon('clock')} 15 ${T6('min', 'Min.')}</span><span>${svgIcon('swords')} ${T6('Bots', 'Bots')}: ${esc(diff)}</span><span>${svgIcon('globe')} ${T6('Classic', 'Klassisch')}</span></div>
+      <div class="r6-pool"><small>${T6('Map pool', 'Kartenpool')}</small><div>${poolHtml}</div></div>
+      <button class="r6-play" data-rkt="play">${svgIcon('play')} <span>${esc(T6('Play ranked', 'Ranked spielen').toUpperCase())}</span></button>
+    </div>`;
+  const stats = `<div class="r6-stats"><span><b>${fmtInt(r.games)}</b>${T6('Matches', 'Spiele')}</span><span><b>${fmtInt(r.wins)}</b>${T6('Wins', 'Siege')}</span><span><b>${r.games ? Math.round(100 * r.wins / r.games) : 0}%</b>${T6('Win rate', 'Siegquote')}</span><span><b class="notr">${esc(this.label(r.best))}</b>${T6('Best', 'Bester Rang')}</span></div>`;
+  const leagues = `<div class="r6-leagues">${RK_LEAGUES.map((c, l) => `<button data-rkl="${l}" class="${l === L ? 'on' : ''} ${l === myL ? 'me' : ''} ${l > myL ? 'lock' : ''}" style="${this.cssVars(l)}">${this.emblem(l, 38)}<small>${nm(l)}</small></button>`).join('')}</div>`;
+  let body;
+  if (view === 'cards') {
+    const cards = RK_LEAGUES.map((c, l) => {
+      const own = r.cards.includes(l), on = this.cardLeague(r) === l;
+      return `<button class="rkcb ${own ? '' : 'lock'} ${on ? 'on' : ''}" data-card="${l}">${this.card({ league: l, tier: l * 3 + (l === myL ? ti % 3 : 2), name: D.name, avatar: D.avatar, color: D.color, flag, w: 128, label: tr(c.name) })}<span class="rkcb-t">${own ? (on ? T6('Equipped', 'Ausgerüstet') : T6('Equip', 'Ausrüsten')) : svgIcon('lock') + ' ' + nm(l)}</span></button>`;
+    }).join('');
+    body = `<div class="r6-pane"><p>${T6('You get a card the first time you reach a league. Everyone sees it before a match.', 'Du bekommst eine Karte, wenn du eine Liga zum ersten Mal erreichst. Alle sehen sie vor dem Match.')}</p><div class="r6-cg">${cards}</div></div>`;
+  } else if (view === 'info') {
+    const it = (ic, b, x) => `<div>${svgIcon(ic)}<span><b>${b}</b> ${x}</span></div>`;
+    body = `<div class="r6-pane r6-rules">
+      ${it('trophy', T6('Win to climb.', 'Gewinnen bringt dich nach oben.'), T6('A victory gives 50 points in Bronze and a little less in every league after it. From Masters on, only victories move you up.', 'Ein Sieg gibt in Bronze 50 Punkte, in jeder höheren Liga etwas weniger. Ab Masters bringen nur noch Siege Punkte.'))}
+      ${it('crown', T6('Pro counts Elo.', 'Ab Pro zählt Elo.'), T6('You start at 10,000 Elo. Victories add Elo, bad places cost Elo. There is no ceiling: 13,000 and more is possible.', 'Du startest bei 10.000 Elo. Siege bringen Elo, schlechte Plätze kosten Elo. Nach oben gibt es keine Grenze: 13.000 und mehr ist möglich.'))}
+      ${it('clock', T6('No resets.', 'Keine Saison-Resets.'), T6('Your rank stays. The season ends in 99999 days.', 'Dein Rang bleibt. Die Saison endet in 99999 Tagen.'))}
+      ${it('globe', T6('Fair maps.', 'Faire Karten.'), T6('Ranked only plays balanced maps, the world map most often, and never the same map twice in a row.', 'Ranked spielt nur ausgewogene Karten, die Weltkarte am häufigsten, und nie dieselbe Karte zweimal hintereinander.'))}
+      ${it('shield', T6('Losing costs points', 'Verlieren kostet Punkte'), T6('from Silver on. Bronze never loses points.', 'ab Silber. In Bronze verlierst du nie Punkte.'))}
+      ${it('megabox', T6('Every new league gives a Mega box.', 'Jede neue Liga gibt eine Mega-Box.'), T6('Every rank gives coins.', 'Jeder Rang gibt Münzen.'))}
+    </div>`;
+  } else body = `<div class="r6-grid"><div class="r6-card r6-me">${hero}</div>${next}</div>${leagues}${stats}`;
+  el.innerHTML = `<div class="r6-top"><button class="r6-ib" data-rkt="${view === 'rank' ? 'back' : 'rank'}" aria-label="Back">${svgIcon('play')}</button>
+      <div class="r6-tt"><b>${view === 'cards' ? T6('Battle cards', 'Kampfkarten') : view === 'info' ? T6('How ranked works', 'So funktioniert Ranked') : 'Ranked'}</b><small class="notr">${T6('Season', 'Saison')} ${S.n} · ${esc(this.endsTxt())}</small></div>
+      <div class="r6-tb"><button class="r6-pill ${view === 'cards' ? 'on' : ''}" data-rkt="${view === 'cards' ? 'rank' : 'cards'}">${svgIcon('cards')}<span>${T6('Battle cards', 'Kampfkarten')}</span></button><button class="r6-pill" data-rkt="party">${svgIcon('users')}<span>${T6('Ranked online', 'Ranked online')}</span></button><button class="r6-ib ${view === 'info' ? 'on' : ''}" data-rkt="${view === 'info' ? 'rank' : 'info'}" aria-label="?">${svgIcon(view === 'info' ? 'close' : 'help')}</button></div></div>
+    <div class="r6-body">${body}</div>`;
+  el.onclick = (e) => {
+    const b = e.target.closest('[data-rkt],[data-card],[data-rkl]'); if (!b || b.disabled) return;
+    Audio2.play('click');
+    if (b.dataset.rkl != null) { this.screen('rank', +b.dataset.rkl); return; }
+    if (b.dataset.card != null) {
+      const l = +b.dataset.card;
+      if (!r.cards.includes(l)) { UI.toast(T6('Reach this league to unlock the card', 'Erreiche diese Liga, um die Karte freizuschalten'), true); return; }
+      r.card = l; Store.save(); this.screen('cards'); return;
+    }
+    const a = b.dataset.rkt;
+    if (a === 'back') { this.closeScreen(); this.refreshMenu(); try { Home.render(); } catch (x) { } }
+    else if (a === 'play') { this.closeScreen(); this.play(); }
+    else if (a === 'party') { this.closeScreen(); Store.d.hmode = 'ranked'; Store.d.rkWhere = 'pub'; Store.save(); Home.quickPublic(true); }
+    else this.screen(a);
+  };
+  if (!this._esc6) { this._esc6 = true; document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('#rkScr')) this.closeScreen(); }); }
+};
+
+// ============================================================================
+//  SEASONS: a calendar of events, each with its own look and its own cosmetics
+// ============================================================================
+const SEASONS = [
+  { key: 'xmas', from: [12, 1], to: [12, 26], en: 'Christmas', de: 'Weihnachten', greet: ['Merry Christmas', 'Frohe Weihnachten'], icon: 'tree', a: '#ff4d5a', b: '#36c47a', fx: 'snow', skins: ['candycane', 'xmaslights'] },
+  { key: 'newyear', from: [12, 30], to: [1, 1], en: 'New Year', de: 'Silvester', greet: ['Happy New Year', 'Guten Rutsch'], icon: 'firework', a: '#ffd34d', b: '#9b7bff', fx: 'fireworks', skins: ['fireworks'] },
+  { key: 'winter', from: [1, 2], to: [2, 28], en: 'Winter', de: 'Winter', greet: ['Winter season', 'Wintersaison'], icon: 'snow', a: '#8fd3ff', b: '#4a7cf0', fx: 'snow', skins: ['snowdrift'] },
+  { key: 'spring', from: [3, 20], to: [5, 20], en: 'Spring', de: 'Frühling', greet: ['Spring season', 'Frühlingssaison'], icon: 'flower', a: '#ff9ccf', b: '#6fd68b', fx: 'petals', skins: ['blossom'] },
+  { key: 'summer', from: [6, 15], to: [8, 31], en: 'Summer', de: 'Sommer', greet: ['Summer season', 'Sommersaison'], icon: 'sun', a: '#ffc23d', b: '#22c3d6', fx: 'motes', skins: ['tropical'] },
+  { key: 'halloween', from: [10, 15], to: [11, 1], en: 'Halloween', de: 'Halloween', greet: ['Happy Halloween', 'Happy Halloween'], icon: 'pumpkin', a: '#ff7a1a', b: '#9a4ce0', fx: 'leaves', skins: ['pumpkin'] },
+];
+const EV_SKINS = [
+  { key: 'candycane', id: 39, name: 'Candy Cane', de: 'Zuckerstange', rarity: 'Epic', ev: 'xmas', free: 3, motion: ['Sliding candy stripes', 'Gleitende Zuckerstreifen'] },
+  { key: 'xmaslights', id: 40, name: 'Christmas Lights', de: 'Lichterkette', rarity: 'Legendary', ev: 'xmas', coins: 6000, motion: ['Twinkling lights', 'Funkelnde Lichter'] },
+  { key: 'fireworks', id: 41, name: 'Fireworks', de: 'Feuerwerk', rarity: 'Legendary', ev: 'newyear', free: 3, coins: 5000, motion: ['Bursting fireworks', 'Explodierendes Feuerwerk'] },
+  { key: 'snowdrift', id: 42, name: 'Snowdrift', de: 'Schneegestöber', rarity: 'Epic', ev: 'winter', free: 3, coins: 4000, motion: ['Falling snow', 'Fallender Schnee'] },
+  { key: 'blossom', id: 43, name: 'Blossom', de: 'Kirschblüte', rarity: 'Epic', ev: 'spring', free: 3, coins: 4000, motion: ['Soft blossom shimmer', 'Sanfter Blütenschimmer'] },
+  { key: 'tropical', id: 44, name: 'Tropical', de: 'Karibik', rarity: 'Epic', ev: 'summer', free: 3, coins: 4000, motion: ['Rolling waves', 'Rollende Wellen'] },
+  { key: 'pumpkin', id: 45, name: 'Pumpkin', de: 'Kürbis', rarity: 'Legendary', ev: 'halloween', free: 3, coins: 5000, motion: ['Flickering lanterns', 'Flackernde Laternen'] },
+];
+for (const s of EV_SKINS) SKINS.push({ key: s.key, id: s.id, name: s.name, rarity: s.rarity, wins: 0, weight: 0, premium: 1e-9, event: s.ev });
+
+const Season = {
+  _cur: undefined,
+  forced() { try { const q = new URLSearchParams(location.search).get('season'); if (q) return q; } catch (e) { } return Store.d && Store.d.evForce || ''; },
+  cur() {
+    const f = this.forced();
+    if (f === 'none') return null;
+    if (f) { const s = SEASONS.find(x => x.key === f); if (s) return this._span(s, true); }
+    const o = Ranked.berlin(Date.now()), md = o.month * 100 + o.day;
+    for (const s of SEASONS) {
+      const a = s.from[0] * 100 + s.from[1], b = s.to[0] * 100 + s.to[1];
+      if (a <= b ? md >= a && md <= b : md >= a || md <= b) return this._span(s);
+    }
+    return null;
+  },
+  _span(s, forced) {
+    const o = Ranked.berlin(Date.now());
+    const wraps = s.from[0] * 100 + s.from[1] > s.to[0] * 100 + s.to[1];
+    const y = wraps && o.month >= s.from[0] ? o.year + 1 : o.year;
+    const end = forced ? Date.now() + 5 * 864e5 : Ranked.berlinMidnight(Math.floor(Date.UTC(y, s.to[0] - 1, s.to[1] + 1) / 864e5));
+    const startYear = wraps && o.month < s.from[0] ? o.year - 1 : o.year;
+    return Object.assign({}, s, { end, id: s.key + '-' + startYear });
+  },
+  name(s) { return I18N.lang === 'de' ? s.de : tr(s.en); },
+  left(s) { const ms = Math.max(0, s.end - Date.now()), d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5); return d >= 1 ? `${d} ${d === 1 ? T6('day', 'Tag') : T6('days', 'Tage')}` : `${h} ${T6('h', 'Std.')}`; },
+  endDate(s) { const o = Ranked.berlin(s.end - 60000); return `${o.day}.${o.month}.`; },
+  skins(s) { return EV_SKINS.filter(x => x.ev === s.key); },
+  skinName(x) { return I18N.lang === 'de' ? x.de : tr(x.name); },
+  st() { const d = Store.d, s = this.cur(); if (!s) return null; if (!d.ev || d.ev.id !== s.id) { d.ev = { id: s.id, n: 0 }; Store.save(); } return d.ev; },
+  claimable() { const s = this.cur(); if (!s) return 0; const st = this.st(); return this.skins(s).filter(x => x.free && !Store.ownsSkin(x.key) && st.n >= x.free).length; },
+  onMatch() { const s = this.cur(); if (!s) return; const st = this.st(); st.n = (st.n | 0) + 1; Store.save(); },
+  give(x) { const d = Store.d; if (!d.skins.includes(x.key)) d.skins.push(x.key); d.skin = x.key; Store.save(); },
+  // ---- the look: html[data-season], an event pill in the menu, light weather on top of the map
+  apply() {
+    const s = this.cur(); this._cur = s;
+    const h = document.documentElement;
+    if (s) { h.dataset.season = s.key; h.style.setProperty('--ev-a', s.a); h.style.setProperty('--ev-b', s.b); }
+    else { delete h.dataset.season; }
+    this.pill(); this.tagline();
+    FX6.set(s && Store.d.evfx !== false ? s.fx : null);
+  },
+  tagline() {
+    const t = $('#menu .m-logo .tagline'); if (!t) return;
+    if (!t.dataset.orig) t.dataset.orig = t.innerHTML;
+    const s = this._cur;
+    t.innerHTML = s ? `<i></i><span class="notr ev-greet">${esc((I18N.lang === 'de' ? s.greet[1] : tr(s.greet[0])).toUpperCase())}</span><i></i>` : t.dataset.orig;
+  },
+  pill() {
+    let p = $('#evPill'); const s = this._cur;
+    if (!s) { if (p) p.remove(); return; }
+    if (!p) { p = document.createElement('button'); p.id = 'evPill'; p.type = 'button'; const lg = $('#menu .m-logo'); (lg || $('#menu')).appendChild(p); p.onclick = (e) => { e.stopPropagation(); Audio2.play('click'); this.open(); }; }
+    const n = this.claimable();
+    p.innerHTML = `${svgIcon(s.icon)}<span class="notr"><b>${esc(this.name(s))}-Event</b> · ${T6('ends in', 'noch')} ${esc(this.left(s))}</span>${n ? '<i class="ev-dot"></i>' : ''}`;
+  },
+  open() {
+    const s = this.cur(); if (!s) return;
+    const st = this.st(), d = Store.d;
+    const tiles = this.skins(s).map(x => {
+      const own = Store.ownsSkin(x.key), on = d.skin === x.key;
+      let act;
+      if (own) act = `<button class="btn ${on ? 'gold' : ''}" data-evq="${x.key}">${on ? svgIcon('check') + ' ' + T6('Equipped', 'Ausgerüstet') : T6('Equip', 'Ausrüsten')}</button>`;
+      else {
+        const prog = x.free ? `<div class="ev-prog"><div><i style="width:${clamp(st.n / x.free, 0, 1) * 100}%"></i></div><small>${Math.min(st.n, x.free)} / ${x.free} ${T6('matches', 'Matches')}</small></div>` : '';
+        const free = x.free && st.n >= x.free ? `<button class="btn primary" data-evc="${x.key}">${svgIcon('gift')} ${T6('Claim for free', 'Gratis abholen')}</button>` : '';
+        const buy = x.coins ? `<button class="btn gold" data-evb="${x.key}">${COIN} ${fmtInt(x.coins)}</button>` : '';
+        act = prog + (free || buy || '');
+        if (free && buy) act = prog + free;
+      }
+      return `<div class="ev-tile ${own ? 'own' : ''}"><span data-skin="${x.key}" data-size="104"></span><b class="notr">${esc(this.skinName(x))}</b><em class="rar notr" style="--rc:${Menus.rarCol(x.rarity)}">${esc(tr(x.rarity))}</em><div class="ev-act">${act}</div></div>`;
+    }).join('');
+    const m = Menus.open(Menus.head(`${esc(this.name(s))}-Event`) + `<div class="ev-win" style="--ev-a:${s.a};--ev-b:${s.b}">
+      <div class="ev-hero"><span class="ev-ic">${svgIcon(s.icon)}</span><div><b class="notr">${esc((I18N.lang === 'de' ? s.greet[1] : tr(s.greet[0])))}</b><small class="notr">${T6('Until', 'Bis zum')} ${this.endDate(s)} · ${T6('ends in', 'noch')} ${esc(this.left(s))}</small></div></div>
+      <p class="ev-note">${T6('These skins are only available during the event. Play matches (any mode) to unlock the free one. What you get stays yours forever.', 'Diese Skins gibt es nur während des Events. Spiel Matches (jeder Modus), um den Gratis-Skin freizuschalten. Was du bekommst, gehört dir für immer.')}</p>
+      <div class="ev-grid">${tiles}</div>
+      <label class="ev-tg"><input type="checkbox" id="evFx" ${d.evfx !== false ? 'checked' : ''}> ${T6('Show event effects (snow, fireworks …)', 'Event-Effekte anzeigen (Schnee, Feuerwerk …)')}</label>
+    </div>`, { kind: 'event' });
+    Menus.paintSkins(m);
+    m.querySelector('#evFx').onchange = (e) => { d.evfx = e.target.checked; Store.save(); this.apply(); };
+    m.onclick = (e) => {
+      const b = e.target.closest('[data-evq],[data-evc],[data-evb]'); if (!b) return;
+      const x = EV_SKINS.find(k => k.key === (b.dataset.evq || b.dataset.evc || b.dataset.evb)); if (!x) return;
+      if (b.dataset.evq) { d.skin = x.key; Store.save(); Audio2.play('click'); }
+      else if (b.dataset.evc) { if (st.n < x.free) return; this.give(x); Audio2.play('reveal'); try { Cine.confetti($('#modal'), 40, [s.a, s.b, '#ffffff']); } catch (z) { } }
+      else if (b.dataset.evb) {
+        if (d.coins < x.coins) { UI.toast(T6('Not enough coins', 'Nicht genug Münzen'), true); Audio2.play('bad'); return; }
+        d.coins -= x.coins; this.give(x); try { Menus.refreshCoins(); } catch (z) { } Audio2.play('reveal'); try { Cine.confetti($('#modal'), 40, [s.a, s.b, '#ffffff']); } catch (z) { }
+      }
+      this.pill(); this.open();
+    };
+  },
+};
+
+// ---------------------------------------------------------------- light event weather above the map (menu and match), one small canvas
+const FX6 = {
+  cv: null, x: null, kind: null, ps: [], raf: 0, last: 0, bursts: [],
+  set(kind) {
+    if (matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) kind = null;
+    this.kind = kind;
+    if (!kind) { if (this.cv) this.cv.style.display = 'none'; cancelAnimationFrame(this.raf); this.raf = 0; return; }
+    if (!this.cv) {
+      this.cv = document.createElement('canvas'); this.cv.id = 'evFxC'; this.cv.setAttribute('aria-hidden', 'true');
+      const gl = $('#ov') || $('#gl'); gl.after(this.cv); this.x = this.cv.getContext('2d');
+      addEventListener('resize', () => this.size());
+    }
+    this.cv.style.display = ''; this.size(); this.seed();
+    if (!this.raf) this.raf = requestAnimationFrame((t) => this.tick(t));
+  },
+  size() { if (!this.cv) return; this.w = this.cv.width = Math.round(innerWidth * Math.min(1.5, devicePixelRatio || 1)); this.h = this.cv.height = Math.round(innerHeight * Math.min(1.5, devicePixelRatio || 1)); this.k = this.w / innerWidth; },
+  count() { const base = this.kind === 'fireworks' ? 0 : this.kind === 'motes' ? 26 : this.kind === 'snow' ? 70 : 34; return App.mode === 'menu' ? base : Math.round(base * 0.45); },
+  seed() { this.ps = []; const n = 90; for (let i = 0; i < n; i++) this.ps.push(this.spawn(true)); },
+  spawn(any) {
+    const k = this.kind, w = this.w || innerWidth, h = this.h || innerHeight;
+    const p = { x: Math.random() * w, y: any ? Math.random() * h : -20, z: 0.4 + Math.random() * 0.8, ph: Math.random() * 6.28, r: Math.random() * 6.28 };
+    if (k === 'motes') { p.y = Math.random() * h; p.life = 0; p.max = 4 + Math.random() * 5; }
+    return p;
+  },
+  tick(t) {
+    this.raf = 0; if (!this.kind) return;
+    const dt = Math.min(0.05, (t - (this.last || t)) / 1000); this.last = t;
+    if (!document.hidden && (t - (this._drawn || 0) > 30)) { this._drawn = t; this.draw(dt * 1.0 + 0.0, t / 1000); }
+    this.raf = requestAnimationFrame((tt) => this.tick(tt));
+  },
+  draw(dt, now) {
+    const c = this.x, w = this.w, h = this.h, k = this.k, kind = this.kind, n = this.count();
+    c.clearRect(0, 0, w, h);
+    const ing = App.mode !== 'menu';
+    c.globalAlpha = ing ? 0.55 : 0.9;
+    if (kind === 'fireworks') { this.fireworks(c, dt * 2.2, now, ing); c.globalAlpha = 1; return; }
+    for (let i = 0; i < n; i++) {
+      const p = this.ps[i];
+      if (kind === 'snow') {
+        p.y += (22 + 30 * p.z) * k * dt * 2.2; p.x += Math.sin(now * 0.8 + p.ph) * 12 * k * dt;
+        c.fillStyle = 'rgba(255,255,255,' + (0.35 + 0.45 * p.z).toFixed(2) + ')';
+        c.beginPath(); c.arc(p.x, p.y, (1 + 1.8 * p.z) * k, 0, 6.283); c.fill();
+      } else if (kind === 'petals' || kind === 'leaves') {
+        p.y += (18 + 22 * p.z) * k * dt * 2.2; p.x += (Math.sin(now * 0.7 + p.ph) * 20 + 10) * k * dt; p.r += dt * (1 + p.z);
+        c.save(); c.translate(p.x, p.y); c.rotate(p.r); c.scale(1, 0.55 + 0.45 * Math.sin(now * 2 + p.ph));
+        c.fillStyle = kind === 'petals' ? (p.ph > 3 ? 'rgba(255,190,220,.85)' : 'rgba(255,240,246,.85)') : (p.ph > 4 ? 'rgba(255,140,40,.85)' : p.ph > 2 ? 'rgba(200,80,20,.85)' : 'rgba(255,190,60,.8)');
+        const s = (3 + 4 * p.z) * k; c.beginPath(); c.ellipse(0, 0, s, s * 0.6, 0, 0, 6.283); c.fill(); c.restore();
+      } else if (kind === 'motes') {
+        p.life += dt * 2.2; p.y -= 6 * k * dt; p.x += Math.sin(now * 0.5 + p.ph) * 6 * k * dt;
+        const a = Math.sin(Math.PI * clamp(p.life / p.max, 0, 1));
+        const g = c.createRadialGradient(p.x, p.y, 0, p.x, p.y, (6 + 8 * p.z) * k);
+        g.addColorStop(0, `rgba(255,226,140,${(0.55 * a).toFixed(3)})`); g.addColorStop(1, 'rgba(255,226,140,0)');
+        c.fillStyle = g; c.beginPath(); c.arc(p.x, p.y, (6 + 8 * p.z) * k, 0, 6.283); c.fill();
+        if (p.life > p.max) this.ps[i] = this.spawn(true);
+        continue;
+      }
+      if (p.y > h + 20 || p.x > w + 30) this.ps[i] = this.spawn(false);
+    }
+    c.globalAlpha = 1;
+  },
+  fireworks(c, dt, now, ing) {
+    const k = this.k;
+    if (Math.random() < (ing ? 0.012 : 0.03)) {
+      const x = this.w * (0.12 + Math.random() * 0.76), y = this.h * (0.08 + Math.random() * (ing ? 0.25 : 0.35));
+      const col = ['#ffd34d', '#ff6a8a', '#7ad8ff', '#b49bff', '#8dffb0'][Math.floor(Math.random() * 5)];
+      const parts = []; const m = 34 + Math.floor(Math.random() * 18);
+      for (let i = 0; i < m; i++) { const a = i / m * 6.283 + Math.random() * 0.1, v = (60 + Math.random() * 40) * k; parts.push({ vx: Math.cos(a) * v, vy: Math.sin(a) * v }); }
+      this.bursts.push({ x, y, col, parts, t: 0 });
+    }
+    for (const b of this.bursts) {
+      b.t += dt; const life = 1.7, a = clamp(1 - b.t / life, 0, 1);
+      c.fillStyle = b.col; c.globalAlpha = a * (ing ? 0.6 : 0.95);
+      for (const p of b.parts) {
+        const x = b.x + p.vx * b.t, y = b.y + p.vy * b.t + 30 * k * b.t * b.t;
+        c.beginPath(); c.arc(x, y, 1.7 * k, 0, 6.283); c.fill();
+      }
+    }
+    this.bursts = this.bursts.filter(b => b.t < 1.7);
+    c.globalAlpha = 1;
+  },
+};
+
+// ---------------------------------------------------------------- event skins: previews in menus (the map shader paints the real thing)
+{
+  const rgb0 = Menus.skinRGB.bind(Menus);
+  const h2 = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
+  const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  const out = (c) => c.map(v => Math.round(clamp(v, 0, 1) * 255));
+  Menus.skinRGB = function (id, base, x, y) {
+    if (id < 39 || id > 45) return rgb0(id, base, x, y);
+    let c;
+    if (id === 39) { const f = ((x + y) / 14) % 1; c = f < 0.5 ? [0.86, 0.12, 0.16] : [0.97, 0.95, 0.93]; if (Math.abs(f - 0.5) < 0.04) c = [0.15, 0.55, 0.3]; }
+    else if (id === 40) { const cx = Math.floor(x / 8), cy = Math.floor(y / 8), fx = x / 8 - cx - 0.5, fy = y / 8 - cy - 0.5, h = h2(cx, cy); c = [0.05, 0.28, 0.16]; if (Math.hypot(fx, fy) < 0.22) c = h < 0.25 ? [1, 0.3, 0.3] : h < 0.5 ? [1, 0.85, 0.3] : h < 0.75 ? [0.4, 0.75, 1] : [0.45, 1, 0.55]; }
+    else if (id === 41) { c = [0.04, 0.05, 0.16]; const cx = Math.floor(x / 24), cy = Math.floor(y / 24), px = (cx + 0.5) * 24, py = (cy + 0.5) * 24, d = Math.hypot(x - px, y - py), h = h2(cx, cy); if (Math.abs(d - 8) < 1.6) c = h < 0.33 ? [1, 0.8, 0.3] : h < 0.66 ? [1, 0.4, 0.65] : [0.45, 0.8, 1]; }
+    else if (id === 42) { const n = 0.5 + 0.5 * Math.sin(x * 0.07 + Math.sin(y * 0.05) * 2) * Math.sin(y * 0.09); c = mix([0.78, 0.88, 0.98], [0.95, 0.98, 1], n); if (h2(Math.floor(x / 2), Math.floor(y / 2)) > 0.97) c = [1, 1, 1]; }
+    else if (id === 43) { const cx = Math.floor(x / 7), cy = Math.floor(y / 7), fx = x / 7 - cx - 0.5, fy = (y / 7 - cy - 0.5) * 1.6; c = [0.98, 0.74, 0.84]; if (h2(cx, cy + 2) > 0.45 && Math.hypot(fx, fy) < 0.3) c = Math.hypot(fx, fy) < 0.09 ? [0.98, 0.85, 0.35] : [1, 0.93, 0.96]; }
+    else if (id === 44) { const w = Math.sin(x * 0.18 + Math.sin(y * 0.07) * 2); c = mix([0, 0.55, 0.7], [0.15, 0.8, 0.85], 0.5 + 0.5 * w); if ((y / 22 + Math.sin(x * 0.05) * 0.1) % 1 > 0.82) c = [0.98, 0.88, 0.6]; }
+    else { const rid = Math.abs(Math.sin(x * 0.35 + Math.sin(y * 0.05) * 1.5)); c = mix([0.62, 0.22, 0.02], [1, 0.5, 0.06], Math.min(1, rid / 0.8)); const cx = Math.floor(x / 18), cy = Math.floor(y / 18), fx = x / 18 - cx, fy = y / 18 - cy; if (h2(cx, cy) > 0.6 && (Math.hypot(fx - 0.35, (fy - 0.45) * 1.4) < 0.1 || Math.hypot(fx - 0.65, (fy - 0.45) * 1.4) < 0.1)) c = [1, 0.85, 0.2]; }
+    return out(c);
+  };
+  const mo0 = Menus.skinMotion.bind(Menus);
+  Menus.skinMotion = function (key) { const x = EV_SKINS.find(s => s.key === key); return x ? (I18N.lang === 'de' ? x.motion[1] : tr(x.motion[0])) : mo0(key); };
+}
+
+// ============================================================================
+//  MENU: one Play button that plays the chosen mode; mode, map, bots and settings next to it
+// ============================================================================
+{
+  const fill0 = OG.fill.bind(OG);
+  OG.fill = function () {
+    fill0();
+    const dock = $('#menu .m-dock'); if (!dock) return;
+    const md = Home.mode() || HOME_MODES[0], d = Store.d, rr = Ranked.d();
+    const plain = ['classic', 'teams', 'chaos', 'nukes', 'blitz'].includes(md.key);
+    const df = clamp(d.solo.difficulty | 0, 0, 6);
+    const map = MAPS.find(m => m.id === d.solo.mapId) || MAPS[0];
+    const modeName = md.key === 'classic' ? T6('Classic', 'Klassisch') : tr(md.name);
+    // the big button: "Play" + what it will start
+    const cta = dock.querySelector('.playrow .cta');
+    if (cta) {
+      const sub = md.key === 'ranked' ? `Ranked · ${Ranked.label()}` : md.key === 'real' ? `${modeName} · ${T6('World', 'Welt')}`
+        : md.key === 'online' ? T6('Public match', 'Öffentliches Match') : md.key === 'party' ? T6('Your own lobby', 'Eigene Lobby') : md.key === 'tutorial' ? T6('3 minutes', '3 Minuten')
+        : `${modeName} · ${tr(map.name)} · ${tr(DIFF[df].name)}`;
+      const html = `${svgIcon('play')}<span class="cta6"><b>${esc(T6('Play', 'Spielen').toUpperCase())}</b><small class="notr">${esc(sub)}</small></span>`;
+      if (cta._h6 !== html) { cta._h6 = html; cta.innerHTML = html; cta.classList.add('v6'); }
+    }
+    const row = dock.querySelector('.og-row'); if (!row) return;
+    let html;
+    if (plain) html = OG.chip('modes', 'Game mode', esc(modeName) + ' ›', '#5fb3ff') + OG.chip('map', 'Map', `${esc(tr(map.name))} ›`, '#34d399') + OG.chip('diff', 'Difficulty', esc(tr(DIFF[df].name)), Home.DIFF_COL[df]) + OG.chip('rules', T6('More', 'Mehr'), svgIcon('gear'), '#ffd34d');
+    else if (md.key === 'real') html = OG.chip('modes', 'Game mode', esc(modeName) + ' ›', '#5fb3ff') + OG.chip('diff', 'Difficulty', esc(tr(DIFF[df].name)), Home.DIFF_COL[df]) + OG.chip('rules', T6('More', 'Mehr'), svgIcon('gear'), '#ffd34d');
+    else if (md.key === 'ranked') html = OG.chip('modes', 'Game mode', 'Ranked ›', '#5fb3ff') + OG.chip('rank', 'Your rank', `<span class="notr">${esc(Ranked.label())}</span>`, '#d77bff');
+    else html = OG.chip('modes', 'Game mode', esc(tr(md.name)) + ' ›', '#5fb3ff');
+    if (row._h !== html) { row._h = html; row.innerHTML = html; }
+    row.classList.toggle('one', !plain && md.key !== 'ranked' && md.key !== 'real');
+    row.classList.toggle('ranked', md.key === 'ranked');
+    row.classList.toggle('three', md.key === 'real');
+    const menu = $('#menu');
+    if (menu && !menu.dataset.v6) {
+      menu.dataset.v6 = '1';
+      // registered on #menu in the capture phase: runs before the old dock handler (which opened the long setup window)
+      menu.addEventListener('click', (e) => {
+        const solo = e.target.closest('.m-dock [data-act="solo"]');
+        if (solo) { e.stopPropagation(); e.preventDefault(); Audio2.play('click'); if (Home.mode().key === 'ranked') Store.d.rkWhere = 'solo'; Home.play(); return; }
+        const b = e.target.closest('.m-dock [data-og="map"]'); if (!b) return;
+        e.stopPropagation(); Audio2.play('click'); V6.mapPick();
+      }, true);
+    }
+  };
+}
+const V6 = {
+  mapPick() {
+    const S = Store.d.solo;
+    const cards = MAPS.map(m => `<button class="mp6 ${m.id === S.mapId ? 'on' : ''}" data-mp="${m.id}"><img src="${m.th}" alt=""><span><b>${esc(tr(m.name))}</b><small>${(m.n || []).length} ${T6('nations', 'Nationen')}</small></span>${m.id === S.mapId ? `<i>${svgIcon('check')}</i>` : ''}</button>`).join('');
+    const m = Menus.open(Menus.head(T6('Choose a map', 'Karte wählen')) + `<div class="mp6g">${cards}</div>`, { wide: true, kind: 'mappick' });
+    m.onclick = (e) => { const b = e.target.closest('[data-mp]'); if (!b) return; Audio2.play('click'); S.mapId = b.dataset.mp; Store.save(); Menus.close(); OG.fill(); };
+  },
+};
+
+// ---------------------------------------------------------------- the season comes with the menu and with every match
+{
+  const r0 = Home.render;
+  Home.render = function () { const out = r0.apply(this, arguments); try { Season.apply(); } catch (e) { console.warn('season', e); } try { if (App.game) V5.localNames(App.game); } catch (e) { } return out; };
+  const mx0 = Pass.matchXp;
+  Pass.matchXp = function () { try { Season.onMatch(); } catch (e) { } return mx0.apply(this, arguments); };
+  const sg0 = App.setGame;
+  App.setGame = function () { const out = sg0.apply(this, arguments); try { FX6.set(Season._cur && Store.d.evfx !== false ? Season._cur.fx : null); } catch (e) { } return out; };
+  const lp = I18N.set ? I18N.set.bind(I18N) : null;
+  if (lp) I18N.set = function () { const out = lp.apply(this, arguments); try { if (App.mode === 'menu') { Season.apply(); OG.fill(); } } catch (e) { } return out; };
+}
+// the event skins are not part of crates or the normal shop
+{
+  const ce0 = Menus.crateEntries.bind(Menus);
+  Menus.crateEntries = function (pool) { return ce0(pool).filter(e => !(e.kind === 'skin' && EV_SKINS.some(x => x.key === e.key))); };
 }
 
 // start right away (the script sits at the end of <body>, the DOM is ready) — don't wait for fonts
