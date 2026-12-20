@@ -5803,6 +5803,82 @@ html.v9.inmenu #modal:not(.hidden) { animation: v10crt .32s cubic-bezier(.16, 1,
 }
 @media (prefers-reduced-motion: reduce) { .v9-spin, #nfLoad .nl-spin, .m9-tw, .m9-shine { animation: none !important; } }
 </style>
+<style id="nf-v11-css">
+/* ============================================================================
+   v11 — opening in the middle, joy layer (coins, level ups, lucky drops), live skins, rework window
+   ============================================================================ */
+.v11-complete { position: absolute; left: 0; right: 0; top: calc(50% + 34px); text-align: center; font: 600 13px/1 var(--f); letter-spacing: .02em; color: #e6e9ef; opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .35s cubic-bezier(.16, 1, .3, 1); pointer-events: none; }
+.v11-complete.on { opacity: 1; transform: none; }
+.v11-complete.out { opacity: 0; transform: translateY(-6px); transition-duration: .2s; }
+.v9-lt.out { opacity: 0; transform: translateX(8px); }
+#v9T { will-change: transform; }
+
+/* live skins */
+canvas.skc.live { image-rendering: pixelated; image-rendering: crisp-edges; }
+.sk-preview[data-animated] .sk-motion::before { content: '● '; color: #7dff9a; font-size: .8em; }
+
+/* ---------- joy layer ---------- */
+#joyL { position: fixed; inset: 0; z-index: 9980; pointer-events: none; }
+.joy-coin { position: absolute; left: 0; top: 0; width: 22px; height: 22px; margin: -11px 0 0 -11px; display: block; filter: drop-shadow(0 3px 6px rgba(0,0,0,.5)); }
+.joy-coin svg { width: 100%; height: 100%; }
+.joy-plus { position: absolute; transform: translate(-50%, -50%); font: 900 30px/1 var(--f); color: #ffd54a; text-shadow: 0 3px 0 #7a4a00, 0 8px 20px rgba(0,0,0,.6); animation: joyplus 1.5s cubic-bezier(.16, 1, .3, 1) forwards; white-space: nowrap; }
+@keyframes joyplus { 0% { opacity: 0; transform: translate(-50%, -30%) scale(.5); } 15% { opacity: 1; transform: translate(-50%, -60%) scale(1.15); } 30% { transform: translate(-50%, -70%) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -140%) scale(.95); } }
+.joy-hit { animation: joyhit .35s cubic-bezier(.16, 1, .3, 1); }
+@keyframes joyhit { 0% { transform: scale(1); } 40% { transform: scale(1.18); filter: brightness(1.5); } 100% { transform: scale(1); } }
+.joy-big { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: auto; background: radial-gradient(circle at 50% 50%, rgba(0,0,0,.25), rgba(0,0,0,.65)); animation: v9fadein .25s ease-out both; opacity: 0; }
+.joy-big.out { animation: joyout .45s ease-in forwards; }
+@keyframes joyout { to { opacity: 0; transform: scale(1.04); } }
+.jb-rays { position: absolute; left: 50%; top: 50%; width: 140vmax; height: 140vmax; margin: -70vmax 0 0 -70vmax; background: repeating-conic-gradient(from 0deg, rgba(255,214,90,.14) 0 9deg, transparent 9deg 22deg); animation: joyrays 9s linear infinite; mask: radial-gradient(circle, #000 10%, transparent 60%); -webkit-mask: radial-gradient(circle, #000 10%, transparent 60%); }
+@keyframes joyrays { to { transform: rotate(360deg); } }
+.jb-conf { position: absolute; inset: 0; width: 100%; height: 100%; }
+.jb-t { position: relative; text-align: center; animation: joypop .6s cubic-bezier(.2, 1.6, .4, 1) both; }
+.jb-t b { display: block; font: 900 clamp(44px, 9vw, 92px)/1 var(--f); letter-spacing: -.02em; color: #fff; text-shadow: 0 5px 0 #b8860b, 0 14px 40px rgba(0,0,0,.6); }
+.joy-big.lvl .jb-t b { background: linear-gradient(180deg, #fff6c8, #ffd04a 55%, #ff9f1a); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 5px 0 #8a5a00) drop-shadow(0 14px 30px rgba(0,0,0,.6)); }
+.jb-t small { display: inline-block; margin-top: 14px; font: 700 15px/1 var(--f); color: #fff; background: rgba(0,0,0,.45); padding: 9px 14px; border-radius: 99px; box-shadow: 0 0 0 1px rgba(255,255,255,.12); }
+@keyframes joypop { 0% { transform: scale(.3) rotate(-6deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.joy-toast { position: absolute; left: 50%; top: calc(18% + var(--safe-t, 0px)); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 22px 13px; border-radius: 14px; background: linear-gradient(180deg, #2a2140, #151024); box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 18px 40px rgba(0,0,0,.55); color: #fff; animation: joytoast .55s cubic-bezier(.2, 1.5, .4, 1) both; text-align: center; }
+.joy-toast b { font: 900 18px/1 var(--f); letter-spacing: .06em; color: #ffd54a; }
+.joy-toast span { font: 600 13px/1.3 var(--f); color: #e7e3f2; }
+.joy-toast.streak { background: linear-gradient(180deg, #3a1a14, #1d0c09); } .joy-toast.streak b { color: #ff8a4a; }
+.joy-toast.out { animation: joytoastout .45s ease-in forwards; }
+@keyframes joytoast { from { opacity: 0; transform: translate(-50%, -24px) scale(.8); } to { opacity: 1; transform: translateX(-50%); } }
+@keyframes joytoastout { to { opacity: 0; transform: translate(-50%, -16px) scale(.95); } }
+
+/* ---------- rework window ---------- */
+.rw11 { padding: 18px 22px 22px; display: flex; flex-direction: column; gap: 14px; max-width: 560px; margin: 0 auto; }
+.rw-top { display: flex; gap: 16px; align-items: center; }
+.rw-tile { width: 72px; height: 72px; flex: none; animation: rwspin 1s .2s cubic-bezier(.3, 0, .2, 1) both; }
+.rw-tile svg { width: 100%; height: 100%; display: block; }
+@keyframes rwspin { from { transform: rotate(-200deg) scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+.rw-top b { font: 900 22px/1.1 var(--f); color: #fff; }
+.rw-top p { margin: 6px 0 0; font-size: 13.5px; line-height: 1.45; color: #c4c9d3; }
+.rw11 ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.rw11 li { position: relative; padding: 8px 12px 8px 30px; border-radius: 10px; background: rgba(255,255,255,.04); font-size: 13px; color: #dfe3ea; animation: v9item .5s cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc(.3s + var(--i) * .08s); }
+.rw11 li::before { content: '✦'; position: absolute; left: 11px; top: 7px; color: #ffd54a; }
+.rw-gift { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 12px; background: linear-gradient(90deg, rgba(255,208,74,.16), rgba(255,208,74,.04)); box-shadow: inset 0 0 0 1px rgba(255,208,74,.3); font-size: 13px; color: #f0e2b8; }
+.rw-gift b { display: inline-flex; align-items: center; gap: 6px; font: 900 24px/1 var(--f); color: #ffd54a; animation: rwpulse 1.6s ease-in-out infinite; }
+.rw-gift b svg { width: 22px; height: 22px; }
+@keyframes rwpulse { 50% { transform: scale(1.07); } }
+#rwGo { width: 100%; }
+
+/* ---------- windows everywhere: content arrives instead of popping in ---------- */
+#modal.v11-new .mh ~ * > * { animation: v11rise .42s cubic-bezier(.16, 1, .3, 1) both; }
+#modal.v11-new .mh ~ * > *:nth-child(2) { animation-delay: .04s; } #modal.v11-new .mh ~ * > *:nth-child(3) { animation-delay: .08s; }
+#modal.v11-new .mh ~ * > *:nth-child(4) { animation-delay: .12s; } #modal.v11-new .mh ~ * > *:nth-child(n+5) { animation-delay: .16s; }
+@keyframes v11rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+#modal .btn { transition: transform .18s cubic-bezier(.16, 1, .3, 1), filter .15s, box-shadow .2s; }
+#modal .btn:active { transform: scale(.96); }
+@media (hover: hover) { #modal .btn:hover { filter: brightness(1.08); } }
+@media (prefers-reduced-motion: reduce) { .jb-rays, .rw-gift b { animation: none !important; } }
+html.v11-hudin #hud .toolbar, html.v11-hudin #mini { animation: v11down .65s cubic-bezier(.16, 1, .3, 1) both; }
+html.v11-hudin #mini { animation-delay: .08s; }
+html.v11-hudin #status, html.v11-hudin #rankChip { animation: v11down .65s .12s cubic-bezier(.16, 1, .3, 1) both; }
+html.v11-hudin #bottom { animation: v11up .7s .18s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes v11down { from { translate: 0 -40px; opacity: 0; } to { translate: 0 0; opacity: 1; } }
+@keyframes v11up { from { translate: 0 60px; opacity: 0; } to { translate: 0 0; opacity: 1; } }
+@media (max-width: 640px) and (min-height: 601px) { .m9-pr-t b { font-size: 14px; } .m9-promo { width: 156px; } }
+</style>
+
 </head>
 <body>
 <canvas id="gl"></canvas>
@@ -5950,7 +6026,7 @@ setTimeout(function () {
 <div id="toast"></div>
 <div id="floatLayer"></div>
 
-<script>
+<script type="text/nationfall" id="nfMain">
 // keeps --bh (bottom panel height) and --th (top HUD bottom) current so overlays never cover each other
 (function () {
   const root = document.documentElement;
@@ -5984,7 +6060,7 @@ const MAPS=[{"id":"world","name":"World","desc":"The classic. 72 nations fight f
 //  only + - * / Math.sqrt Math.floor Math.imul and integer ops. No Math.random,
 //  no Math.pow/sin/cos/exp/log/hypot inside the simulation.
 // ============================================================================
-const VERSION = 'sf-10.0.0';
+const VERSION = 'sf-11.0.0';
 // pacing: shorter matches run a faster economy so a 10-minute game still feels complete
 const TIME_LIMITS = [300, 600, 900, 1200, 1800, 2700];
 const PACE = (sec) => 1;   // normal speed for every match length (short matches used to run faster: too hectic)
@@ -6110,6 +6186,7 @@ const PT = { HUMAN: 0, NATION: 1, TRIBE: 2 };
 const K = {
   CITY: 0, PORT: 1, FACTORY: 2, DEFENSE: 3, SAM: 4, SILO: 5, WARSHIP: 6,
   ATOM: 7, HBOMB: 8, MIRV: 9, SUNBOMB: 10, CLUSTER: 11, EMP: 12, THUNDER: 13, FIRESTORM: 14, TSAR: 15, METEOR: 16, NEUTRON: 17,
+  CARPET: 27, ORBITAL: 28, SINGULARITY: 29, DOOMSDAY: 30,
   TRANSPORT: 20, TRADE: 21, NUKE: 22, WARHEAD: 23,
   FOUNTAIN: 24, STATUE: 25, MONUMENT: 26,
 };
@@ -6123,8 +6200,8 @@ const DECO = {
   [K.STATUE]: { gold: 750, scale: 19, min: 18, max: 68 },
   [K.MONUMENT]: { gold: 6000, scale: 30, min: 26, max: 104 },
 };
-const NUKE_KINDS = new Set([K.ATOM, K.HBOMB, K.MIRV, K.SUNBOMB, K.CLUSTER, K.EMP, K.THUNDER, K.FIRESTORM, K.TSAR, K.METEOR, K.NEUTRON]);
-const PREMIUM = [K.SUNBOMB, K.CLUSTER, K.EMP, K.THUNDER, K.FIRESTORM, K.TSAR, K.METEOR, K.NEUTRON];   // special weapons from the Arsenal (same as Roblox)
+const NUKE_KINDS = new Set([K.ATOM, K.HBOMB, K.MIRV, K.SUNBOMB, K.CLUSTER, K.EMP, K.THUNDER, K.FIRESTORM, K.TSAR, K.METEOR, K.NEUTRON, K.CARPET, K.ORBITAL, K.SINGULARITY, K.DOOMSDAY]);
+const PREMIUM = [K.SUNBOMB, K.CLUSTER, K.EMP, K.THUNDER, K.FIRESTORM, K.TSAR, K.METEOR, K.NEUTRON, K.CARPET, K.ORBITAL, K.SINGULARITY, K.DOOMSDAY];   // special weapons from the Arsenal (same as Roblox)
 const isNukeKind = (k) => NUKE_ORDER.indexOf(k) >= 0 || PREMIUM.indexOf(k) >= 0;
 const SPEC = {
   [K.CITY]:    { name: 'City',         key: 'city',    build: 50,  desc: '+Max troops, +gold income' },
@@ -6148,19 +6225,27 @@ const SPEC = {
   [K.TSAR]:    { name: 'Tsar Bomba',     key: 'tsar',    desc: 'The biggest blast in the game. Slow, so SAMs have time.' },
   [K.METEOR]:  { name: 'Meteor Shower',  key: 'meteor',  desc: '9 meteors rain down on a wide area.' },
   [K.NEUTRON]: { name: 'Neutron Bomb',   key: 'neutron', desc: 'Kills the troops in the area, but land and buildings stay.' },
+  [K.CARPET]: { name: 'Carpet Bomb', key: 'carpet', desc: '7 bombs in a line along the flight path: cuts a country in two.' },
+  [K.ORBITAL]: { name: 'Orbital Strike', key: 'orbital', desc: 'A beam from space: arrives almost at once, medium blast.' },
+  [K.SINGULARITY]: { name: 'Singularity', key: 'singularity', desc: 'A black hole: swallows a huge area, kills 3x the troops, no fallout.' },
+  [K.DOOMSDAY]: { name: 'Doomsday', key: 'doomsday', desc: 'Bigger than the Tsar Bomba. Very slow, very loud, very expensive.' },
 };
 // ---- arsenal, crates, skins, coins & XP: the same tables as the Roblox version (Const.luau) ----
 const RARITY = { Common: 0x9aa3b5, Uncommon: 0x4ade80, Rare: 0x3b9cff, Epic: 0xa855f7, Legendary: 0xffb020, Ultra: 0xff3d6e };
 const RARITY_ORDER = ['Common', 'Uncommon', 'Rare', 'Epic', 'Legendary', 'Ultra'];
 const WEAPONS = [
-  { key: 'emp', kind: K.EMP, rarity: 'Rare', coins: 1500, weight: 32, points: ['Switches off SAMs, silos and defenses', '30 seconds, then strike'] },
-  { key: 'cluster', kind: K.CLUSTER, rarity: 'Rare', coins: 1800, weight: 28, points: ['5 warheads in a ring', 'A lone SAM stops only one'] },
-  { key: 'thunder', kind: K.THUNDER, rarity: 'Epic', coins: 2800, weight: 20, points: ['3x faster than any missile', 'Too fast for SAMs'] },
-  { key: 'sunbomb', kind: K.SUNBOMB, rarity: 'Legendary', coins: 4200, weight: 11, points: ['4x the blast of an Atom Bomb', '2.5M gold a launch'] },
-  { key: 'neutron', kind: K.NEUTRON, rarity: 'Epic', coins: 3200, weight: 15, points: ['Kills troops, keeps buildings', 'Land stays, no fallout'] },
-  { key: 'meteor', kind: K.METEOR, rarity: 'Legendary', coins: 5000, weight: 8, points: ['9 meteors rain on a wide area', 'SAMs stop only a few'] },
-  { key: 'firestorm', kind: K.FIRESTORM, rarity: 'Ultra', coins: 6000, weight: 5, points: ['4x the troops killed', 'No fallout: walk right in'] },
-  { key: 'tsar', kind: K.TSAR, rarity: 'Ultra', coins: 8000, weight: 3, points: ['The biggest bomb in the game', 'Slow: SAMs get a long look'] },
+  { key: 'emp', kind: K.EMP, rarity: 'Rare', coins: 4000, weight: 30, points: ['Switches off SAMs, silos and defenses', '30 seconds, then strike'] },
+  { key: 'cluster', kind: K.CLUSTER, rarity: 'Rare', coins: 5000, weight: 27, points: ['5 warheads in a ring', 'A lone SAM stops only one'] },
+  { key: 'thunder', kind: K.THUNDER, rarity: 'Epic', coins: 8000, weight: 19, points: ['3x faster than any missile', 'Too fast for SAMs'] },
+  { key: 'neutron', kind: K.NEUTRON, rarity: 'Epic', coins: 9000, weight: 15, points: ['Kills troops, keeps buildings', 'Land stays, no fallout'] },
+  { key: 'sunbomb', kind: K.SUNBOMB, rarity: 'Legendary', coins: 12000, weight: 11, points: ['4x the blast of an Atom Bomb', '2.5M gold a launch'] },
+  { key: 'carpet', kind: K.CARPET, rarity: 'Epic', coins: 14000, weight: 12, points: ['7 bombs in a line', 'Cuts a country in two'] },
+  { key: 'meteor', kind: K.METEOR, rarity: 'Legendary', coins: 15000, weight: 8, points: ['9 meteors rain on a wide area', 'SAMs stop only a few'] },
+  { key: 'firestorm', kind: K.FIRESTORM, rarity: 'Ultra', coins: 18000, weight: 5, points: ['4x the troops killed', 'No fallout: walk right in'] },
+  { key: 'tsar', kind: K.TSAR, rarity: 'Ultra', coins: 25000, weight: 3, points: ['The biggest bomb in the game', 'Slow: SAMs get a long look'] },
+  { key: 'orbital', kind: K.ORBITAL, rarity: 'Legendary', coins: 30000, weight: 4, points: ['A beam from space', 'Arrives almost at once'] },
+  { key: 'singularity', kind: K.SINGULARITY, rarity: 'Ultra', coins: 45000, weight: 2, points: ['Swallows a huge area', '3x troops killed, no fallout'] },
+  { key: 'doomsday', kind: K.DOOMSDAY, rarity: 'Ultra', coins: 60000, weight: 1, points: ['Bigger than the Tsar Bomba', 'The final goal of the Arsenal'] },
 ];
 const SKINS = [   // id = the pattern number the map shader paints
   { key: 'plain', id: 0, name: 'Plain', rarity: 'Common', wins: 0, weight: 0 },
@@ -6240,7 +6325,7 @@ const codeHash = (c) => { let h1 = 0xdeadbeef ^ 0x5f3a, h2 = 0x41c6ce57 ^ 0x5f3a
 const CODES = { '29kiuoh8rty': { coins: 1000 }, '24fcb1t9t8v': { coins: 1000 }, '2cn8ti770wn': { coins: 1000 }, 'xipf00167e': { coins: 1000 }, 'cgzdk4oae5': { coins: 50000 }, '25x67xecmha': { coins: 1000000 } };
 const normCode = (s) => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 const SKIN_COINS = { Common: 400, Uncommon: 700, Rare: 1200, Epic: 2500, Legendary: 5000, Ultra: 10000 };
-const CRATE_PRICE = 750, SKIN_CRATE_PRICE = 300, PREMIUM_CRATE_PRICE = 1500;
+const CRATE_PRICE = 2000, SKIN_CRATE_PRICE = 450, PREMIUM_CRATE_PRICE = 2500;
 const LEVEL_XP = (lv) => 200 + lv * 100, LEVEL_COINS = 150, LEVEL_CRATE_EVERY = 5;
 // country skins: your whole land becomes a flag. The key is 'c:' + the flag code, the map shader gets 100 + the flag's number
 const COUNTRY_SKIN_PRICE = { Rare: 2500, Epic: 4000, Legendary: 6500 };
@@ -6281,6 +6366,10 @@ function unitCost(kind, count) {
     case K.TSAR: return 12000000;
     case K.METEOR: return 3500000;
     case K.NEUTRON: return 1800000;
+    case K.CARPET: return 4000000;
+    case K.ORBITAL: return 3000000;
+    case K.SINGULARITY: return 9000000;
+    case K.DOOMSDAY: return 30000000;
   }
   return 0;
 }
@@ -7099,6 +7188,9 @@ class Game {
       [K.TSAR]: [Math.max(16, Math.round(110 * this.S)), Math.max(20, Math.round(140 * this.S))],
       [K.METEOR]: [Math.max(2, Math.round(11 * this.S)), Math.max(3, Math.round(22 * this.S))],
       [K.NEUTRON]: [Math.max(4, Math.round(26 * this.S)), Math.max(6, Math.round(46 * this.S))],
+      [K.ORBITAL]: [Math.max(4, Math.round(14 * this.S)), Math.max(6, Math.round(26 * this.S))],
+      [K.SINGULARITY]: [Math.max(12, Math.round(55 * this.S)), Math.max(16, Math.round(85 * this.S))],
+      [K.DOOMSDAY]: [Math.max(20, Math.round(140 * this.S)), Math.max(26, Math.round(175 * this.S))],
     };
     this.boatSpeed = clamp(map.w / 620, 1.4, 3.4);
     this.protectTicks = (cfg.protectSec == null ? 300 : cfg.protectSec) * TPS;
@@ -8312,8 +8404,8 @@ class Game {
     if (kind === K.MIRV) p.stats.mirvs = (p.stats.mirvs || 0) + 1;
     p.stats.nukes++;
     const dx = tx - silo.x, dy = ty - silo.y, dist = Math.sqrt(dx * dx + dy * dy);
-    const speed = kind === K.THUNDER ? 21 : kind === K.ATOM ? 7 : kind === K.TSAR ? 4 : 5.5;
-    const dur = Math.max(kind === K.THUNDER ? 10 : 30, Math.ceil(dist / (speed * Math.max(0.6, this.S))));
+    const speed = kind === K.THUNDER ? 21 : kind === K.ORBITAL ? 16 : kind === K.ATOM ? 7 : kind === K.TSAR ? 4 : kind === K.DOOMSDAY ? 3 : 5.5;
+    const dur = Math.max(kind === K.THUNDER ? 10 : kind === K.ORBITAL ? 14 : 30, Math.ceil(dist / (speed * Math.max(0.6, this.S))));
     const u = { id: this.nextUnitId++, k: K.NUKE, nk: kind, o: pid, sx: silo.x + 0.5, sy: silo.y + 0.5, tx: tx + 0.5, ty: ty + 0.5, t, t0: this.tick, dur, x: silo.x, y: silo.y, px: silo.x, py: silo.y, dead: false, target: tgtOwner, checked: kind === K.THUNDER };
     this.mobiles.push(u);
     if (tgtOwner && this.players[tgtOwner].type !== PT.TRIBE) {
@@ -8340,7 +8432,7 @@ class Game {
     const f = (this.tick - u.t0) / u.dur;
     const pos = this.nukePos(u, f < 1 ? f : 1);
     u.x = pos[0]; u.y = pos[1];
-    if ((u.nk === K.MIRV && f >= 0.5 || u.nk === K.CLUSTER && f >= 0.7 || u.nk === K.METEOR && f >= 0.6) && !u.split) { this.splitMirv(u); return; }
+    if ((u.nk === K.MIRV && f >= 0.5 || u.nk === K.CLUSTER && f >= 0.7 || u.nk === K.METEOR && f >= 0.6 || u.nk === K.CARPET && f >= 0.66) && !u.split) { this.splitMirv(u); return; }
     if (!u.checked && f >= 0.82) {
       u.checked = true;
       const sam = this.samIntercept(u.o, u.tx, u.ty);
@@ -8366,7 +8458,7 @@ class Game {
   }
   splitMirv(u) {
     u.split = true; u.dead = true;
-    const m = this.map, cluster = u.nk === K.CLUSTER || u.nk === K.METEOR, targets = [];
+    const m = this.map, cluster = u.nk === K.CLUSTER || u.nk === K.METEOR || u.nk === K.CARPET, targets = [];
     const wk = u.nk === K.METEOR ? K.METEOR : cluster ? K.CLUSTER : K.WARHEAD;
     if (u.nk === K.METEOR) {
       // 9 meteors in a 3 x 3 grid over the aim point
@@ -8375,6 +8467,11 @@ class Game {
         const tx = clamp(Math.floor(u.tx + gx * d), 0, m.w - 1), ty = clamp(Math.floor(u.ty + gy * d), 0, m.h - 1);
         targets.push(ty * m.w + tx);
       }
+    } else if (u.nk === K.CARPET) {
+      // 7 bombs in a line along the flight path, centred on the aim point
+      const dx = u.tx - u.sx, dy = u.ty - u.sy, L = Math.sqrt(dx * dx + dy * dy) || 1;
+      const ux = Math.round(dx / L * 1e6) / 1e6, uy = Math.round(dy / L * 1e6) / 1e6, sp = this.nukeR[K.CLUSTER][1] * 1.15;
+      for (let i = -3; i <= 3; i++) { const tx = clamp(Math.floor(u.tx + ux * sp * i), 0, m.w - 1), ty = clamp(Math.floor(u.ty + uy * sp * i), 0, m.h - 1); targets.push(ty * m.w + tx); }
     } else if (cluster) {
       // 5 warheads: one on the aim point, four in a ring around it
       for (let i = 1; i <= 5; i++) {
@@ -8444,7 +8541,7 @@ class Game {
         if (!hit) continue;
         const o = this.owner[i];
         if (o) { lost.set(o, (lost.get(o) || 0) + 1); this.setOwner(i, 0); }
-        if (kind !== K.FIRESTORM) {        // a firestorm leaves no fallout
+        if (kind !== K.FIRESTORM && kind !== K.SINGULARITY) {        // a firestorm (and a singularity) leaves no fallout
           if (!this.fallout[i]) this.falloutList.push(i);
           this.fallout[i] = 200 + this.rng.int(55);
         }
@@ -8455,7 +8552,7 @@ class Game {
     for (const [o, n] of lost) {
       const P = this.players[o];
       const frac = n / (P.tilesN + n);
-      P.troops = Math.max(0, P.troops - P.troops * Math.min(1, frac * (kind === K.FIRESTORM ? 4 : 1.6)));
+      P.troops = Math.max(0, P.troops - P.troops * Math.min(1, frac * (kind === K.FIRESTORM ? 4 : kind === K.SINGULARITY ? 3 : 1.6)));
       if (P.ai && o !== pid) P.ai.grudge.set(pid, (P.ai.grudge.get(pid) || 0) + 3);
       if (P.tilesN === 0 && P.alive) this.eliminate(P, pid);
     }
@@ -8674,7 +8771,7 @@ class Game {
         if (Q.type !== PT.HUMAN) {
           const have = w === 'gold' ? Q.gold : Q.troops, mine = w === 'gold' ? p.gold : p.troops;
           const n = Math.floor(have * (w === 'gold' ? 0.2 : 0.15));
-          if ((Q.giveUntil || 0) > this.tick || have <= mine || n < 1) { this.emit({ type: 'askNo', from: o, to: p.id, w }); return; }
+          if ((Q.giveUntil || 0) > this.tick || have < (w === 'gold' ? 60000 : 3000) || have <= mine * 0.4 || n < 1) { this.emit({ type: 'askNo', from: o, to: p.id, w }); return; }
           Q.giveUntil = this.tick + 600;
           if (w === 'gold') { Q.gold -= n; p.gold += n; } else { Q.troops -= n; p.troops += n; }
           this.emit({ type: 'donate', from: o, to: p.id, w, n });
@@ -9633,11 +9730,15 @@ const ICON = {
   lock: 'M7 10V7a5 5 0 0 1 10 0v3h1.5v12h-13V10zm2.4 0h5.2V7a2.6 2.6 0 0 0-5.2 0z',
   sound: 'M3 9h4l5-5v16l-5-5H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z',
 };
-const KIND_ICON = { [K.FOUNTAIN]: 'fountain', [K.STATUE]: 'statue', [K.MONUMENT]: 'monument', [K.CITY]: 'city', [K.PORT]: 'port', [K.FACTORY]: 'factory', [K.DEFENSE]: 'defense', [K.SAM]: 'sam', [K.SILO]: 'silo', [K.WARSHIP]: 'warship', [K.ATOM]: 'atom', [K.HBOMB]: 'hbomb', [K.MIRV]: 'mirv', [K.SUNBOMB]: 'sunbomb', [K.CLUSTER]: 'cluster', [K.EMP]: 'emp', [K.THUNDER]: 'thunder', [K.FIRESTORM]: 'firestorm', [K.TSAR]: 'tsar', [K.METEOR]: 'meteor', [K.NEUTRON]: 'neutron' };
+const KIND_ICON = { [K.FOUNTAIN]: 'fountain', [K.STATUE]: 'statue', [K.MONUMENT]: 'monument', [K.CITY]: 'city', [K.PORT]: 'port', [K.FACTORY]: 'factory', [K.DEFENSE]: 'defense', [K.SAM]: 'sam', [K.SILO]: 'silo', [K.WARSHIP]: 'warship', [K.ATOM]: 'atom', [K.HBOMB]: 'hbomb', [K.MIRV]: 'mirv', [K.SUNBOMB]: 'sunbomb', [K.CLUSTER]: 'cluster', [K.EMP]: 'emp', [K.THUNDER]: 'thunder', [K.FIRESTORM]: 'firestorm', [K.TSAR]: 'tsar', [K.METEOR]: 'meteor', [K.NEUTRON]: 'neutron', [K.CARPET]: 'carpet', [K.ORBITAL]: 'orbital', [K.SINGULARITY]: 'singularity', [K.DOOMSDAY]: 'doomsday' };
 function svgIcon(name, cls, extra) {
   return `<svg class="ic ${cls || ''}" viewBox="0 0 24 24" ${extra || ''}><path fill-rule="evenodd" d="${ICON[name] || ''}"/></svg>`;
 }
 ICON.up = 'M12 2.5l8 8.2h-5V21.5H9V10.7H4z';
+ICON.carpet = 'M3 10h4.5v7H3zM9.75 10h4.5v7h-4.5zM16.5 10H21v7h-4.5zM4.25 6h2v4h-2zM11 6h2v4h-2zM17.75 6h2v4h-2zM2 19h20v2H2z';
+ICON.orbital = 'M11 9h2v6.5h-2zM5 3h5v4H5zM14 3h5v4h-5zM10 4h4v2h-4zM8.5 16h7L13 22h-2z';
+ICON.singularity = 'M12 1.5a10.5 10.5 0 1 1 0 21 10.5 10.5 0 0 1 0-21zm0 3a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15zM12 8.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z';
+ICON.doomsday = 'M12 2C6.9 2 3 5.7 3 10.6c0 2.7 1.3 4.6 3 5.8V21h3v-2h2v2h2v-2h2v2h3v-4.6c1.7-1.2 3-3.1 3-5.8C21 5.7 17.1 2 12 2zM8.5 9a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4zm7 0a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4zM12 13.5l1.3 2.5h-2.6z';
 ICON.trophy = 'M6 2.5h12v2h3.5v2.8c0 3-2.2 5.5-5.1 5.9A6 6 0 0 1 13.2 16v2.3H17v3.2H7v-3.2h3.8V16a6 6 0 0 1-3.2-2.8C4.7 12.8 2.5 10.3 2.5 7.3V4.5H6zM4.6 6.6v.7c0 1.7 1 3.1 2.4 3.7A10 10 0 0 1 6.3 6.6zm14.8 0h-1.7a10 10 0 0 1-.7 4.4c1.4-.6 2.4-2 2.4-3.7z';
 ICON.megabox = 'M3 9.5l2-4.5h14l2 4.5V20a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20zm2.6-.3h12.8l-1-2.2H6.6zM10 12v3h4v-3z';
 ICON.cards = 'M8.5 2.5l11 2.6-3.6 15.3-11-2.6zM4.4 6.4l1.9-.5-1.6 6.9.9 3.9-3-11.3z';
@@ -10008,12 +10109,163 @@ void main(){
           float w = sin(t.x * 0.18 + sin(t.y * 0.07) * 2.0 + uTime * 1.1);
           float band = step(0.82, fract(t.y / 22.0 + sin(t.x * 0.05) * 0.1));
           fc = mix(mix(vec3(0.0, 0.55, 0.7), vec3(0.15, 0.8, 0.85), 0.5 + 0.5 * w), vec3(0.98, 0.88, 0.6), band) + vec3(0.22) * step(0.96, w) * (1.0 - band);
-        } else {                                                                                           // Pumpkin (Halloween event)
+        } else if (pat < 45.5) {                                                                           // Pumpkin (Halloween event)
           float rid = abs(sin(t.x * 0.35 + sin(t.y * 0.05) * 1.5));
           vec3 o = mix(vec3(0.62, 0.22, 0.02), vec3(1.0, 0.5, 0.06), smoothstep(0.0, 0.8, rid));
           vec2 c = floor(t / 18.0); vec2 f = fract(t / 18.0);
           float eye = step(0.6, hash(c)) * min(1.0, step(length((f - vec2(0.35, 0.45)) * vec2(1.0, 1.4)), 0.1) + step(length((f - vec2(0.65, 0.45)) * vec2(1.0, 1.4)), 0.1));
           fc = mix(o, vec3(1.0, 0.85, 0.25) * (0.75 + 0.25 * sin(uTime * 6.0 + hash(c) * 20.0)), eye);
+        } else if (pat < 46.5) {                                                                           // v11 Retro Waves
+          float w = sin(t.x * 0.11 + uTime * 1.3) * 5.0 + sin(t.x * 0.037 - uTime * 0.6) * 4.0;
+          float v = fract((t.y + w) / 18.0);
+          fc = v < 0.5 ? mix(vec3(1.0, 0.32, 0.55), vec3(1.0, 0.78, 0.32), v * 2.0) : mix(vec3(0.3, 0.2, 0.68), vec3(0.08, 0.72, 0.92), (v - 0.5) * 2.0);
+          fc *= 0.88 + 0.12 * step(0.86, fract((t.y + w) / 4.5));
+        } else if (pat < 47.5) {                                                                           // Thunderstorm
+          float n = vnoise(t * 0.05 + vec2(uTime * 0.15, 0.0));
+          vec3 bg = mix(vec3(0.05, 0.07, 0.16), vec3(0.2, 0.24, 0.38), n);
+          float cyc = floor(uTime * 0.7), ph = fract(uTime * 0.7);
+          vec2 c = floor(t / 40.0); float on = step(0.55, hash(c + cyc));
+          float x0 = (c.x + 0.3 + 0.4 * hash(c + cyc + 1.0)) * 40.0 + sin(t.y * 0.45 + hash(c + cyc) * 10.0) * 3.0 + sin(t.y * 0.13) * 5.0;
+          float bolt = smoothstep(1.6, 0.0, abs(t.x - x0)) * on * step(ph, 0.2);
+          fc = bg + vec3(0.5, 0.6, 1.0) * on * step(ph, 0.12) * 0.25 + vec3(0.9, 0.95, 1.0) * bolt;
+        } else if (pat < 48.5) {                                                                           // Campfire
+          float n = vnoise(vec2(t.x * 0.12, t.y * 0.12 + uTime * 1.6)) * 0.6 + vnoise(vec2(t.x * 0.25, t.y * 0.25 + uTime * 2.6)) * 0.4;
+          float y = fract(t.y / 30.0);
+          float k = clamp(n * 1.35 - (1.0 - y) * 0.55 + 0.22, 0.0, 1.0);
+          fc = mix(vec3(0.2, 0.03, 0.02), vec3(0.95, 0.26, 0.03), smoothstep(0.2, 0.55, k));
+          fc = mix(fc, vec3(1.0, 0.82, 0.32), smoothstep(0.62, 0.9, k));
+        } else if (pat < 49.5) {                                                                           // Disco
+          vec2 c = floor(t / 6.0); float h = hash(c + floor(uTime * 2.5) * 1.7);
+          vec3 dc = clamp(abs(mod(h * 6.0 + vec3(0.0, 4.0, 2.0), 6.0) - 3.0) - 1.0, 0.0, 1.0);
+          vec2 f = fract(t / 6.0);
+          fc = mix(dc * (0.5 + 0.5 * step(0.4, h)), vec3(0.05), step(0.84, max(f.x, f.y)));
+        } else if (pat < 50.5) {                                                                           // Radar
+          vec2 c = floor(t / 32.0); vec2 d = t - (c + 0.5) * 32.0;
+          float r = length(d), sw = fract(atan(d.y, d.x) / 6.2832 - uTime * 0.25 + hash(c));
+          float tr = (1.0 - sw); tr = tr * tr * tr * tr * tr * tr * step(r, 15.0);
+          float ring = step(abs(fract(r / 5.0) - 0.5), 0.08) * step(r, 15.0) * 0.25;
+          fc = vec3(0.01, 0.08, 0.04) + vec3(0.15, 1.0, 0.45) * (tr * 0.8 + ring + step(0.985, hash(floor(t / 2.0))) * (1.0 - sw) * (1.0 - sw));
+        } else if (pat < 51.5) {                                                                           // Pulse
+          float row = floor(t.y / 20.0), yy = mod(t.y, 20.0) - 10.0;
+          float x = mod(t.x + row * 13.0 - uTime * 30.0, 60.0);
+          float yl = x < 20.0 ? 0.0 : x < 24.0 ? -(x - 20.0) * 2.0 : x < 28.0 ? -8.0 + (x - 24.0) * 4.0 : x < 32.0 ? 8.0 - (x - 28.0) * 2.0 : 0.0;
+          float grid = min(1.0, step(mod(t.x, 10.0), 0.6) + step(mod(t.y, 10.0), 0.6));
+          fc = vec3(0.02, 0.06, 0.05) + vec3(0.0, 0.12, 0.08) * grid + vec3(0.3, 1.0, 0.6) * smoothstep(1.6, 0.0, abs(yy - yl));
+        } else if (pat < 52.5) {                                                                           // Jungle
+          vec2 c = floor(t / 9.0); vec2 f = fract(t / 9.0) - 0.5;
+          float sw = sin(uTime * 1.2 + hash(c) * 6.0) * 0.3, cs = cos(sw), sn = sin(sw);
+          f = vec2(f.x * cs - f.y * sn, f.x * sn + f.y * cs);
+          float leaf = step(length(f * vec2(1.0, 2.2)), 0.42);
+          fc = mix(vec3(0.03, 0.16, 0.06), mix(vec3(0.05, 0.32, 0.1), vec3(0.22, 0.62, 0.2), hash(c)), leaf) - vec3(0.06) * step(abs(f.y), 0.035) * leaf;
+        } else if (pat < 53.5) {                                                                           // Dunes
+          float h = sin(t.x * 0.05 + sin(t.y * 0.04) * 2.0) + 0.5 * sin(t.y * 0.11 + t.x * 0.02);
+          float v = fract(h * 1.5 + t.y * 0.02 - uTime * 0.02);
+          fc = mix(vec3(0.78, 0.55, 0.3), vec3(0.98, 0.83, 0.56), smoothstep(0.0, 0.6, v)) + vec3(0.25) * step(0.993, hash(t + floor(uTime * 8.0)));
+        } else if (pat < 54.5) {                                                                           // Cyberpunk
+          float gx = step(mod(t.x, 12.0), 0.8), gy = step(mod(t.y + uTime * 8.0, 12.0), 0.8);
+          vec3 bg = mix(vec3(0.14, 0.02, 0.22), vec3(0.02, 0.05, 0.2), fract(t.y / 120.0));
+          fc = (bg + vec3(1.0, 0.15, 0.75) * gx * 0.9 + vec3(0.1, 0.9, 1.0) * gy * 0.9) * (0.86 + 0.14 * step(0.5, fract(t.y * 0.5 - uTime * 4.0)));
+        } else if (pat < 55.5) {                                                                           // Lava Lamp
+          vec2 c = floor(t / 40.0); vec2 f = t - c * 40.0; float s = 0.0;
+          for (int i = 0; i < 4; i++) { float fi = float(i); vec2 p = vec2(20.0 + 13.0 * sin(uTime * 0.4 + fi * 1.7 + hash(c) * 6.0), 20.0 + 15.0 * sin(uTime * 0.31 + fi * 2.3)); s += 30.0 / (dot(f - p, f - p) + 1.0); }
+          fc = mix(vec3(0.25, 0.05, 0.35), vec3(1.0, 0.4, 0.15), smoothstep(0.35, 0.45, s));
+          fc = mix(fc, vec3(1.0, 0.78, 0.32), smoothstep(0.8, 1.2, s));
+        } else if (pat < 56.5) {                                                                           // Crystal
+          vec2 q = t / 14.0, c = floor(q), id = c; float md = 9.0, md2 = 9.0;
+          for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) { vec2 g = c + vec2(float(i), float(j)); vec2 p = g + vec2(hash(g), hash(g + 5.3)); float d = length(q - p); if (d < md) { md2 = md; md = d; id = g; } else if (d < md2) md2 = d; }
+          float sh = 0.5 + 0.5 * sin(uTime * 1.5 + hash(id) * 12.0);
+          fc = mix(vec3(0.38, 0.72, 0.95), vec3(0.86, 0.96, 1.0), hash(id) * 0.6 + sh * 0.4) + vec3(1.0) * smoothstep(0.06, 0.0, md2 - md) * 0.6;
+        } else if (pat < 57.5) {                                                                           // Rain
+          vec3 bg = mix(vec3(0.2, 0.26, 0.34), vec3(0.28, 0.34, 0.44), vnoise(t * 0.04));
+          vec2 q = vec2(t.x + t.y * 0.35, t.y); float cl = floor(q.x / 3.0);
+          float dr = fract(q.y / 26.0 - uTime * 1.4 + hash(vec2(cl, 4.0)));
+          fc = bg + vec3(0.55, 0.65, 0.8) * step(0.86, dr) * step(mod(q.x, 3.0), 1.0) * step(0.4, hash(vec2(cl, 9.0))) * (dr - 0.86) * 7.0;
+        } else if (pat < 58.5) {                                                                           // Zigzag
+          float z = abs(mod(t.x + uTime * 3.0, 12.0) - 6.0);
+          fc = mix(fc, hi, step(mod(t.y + z, 10.0), 4.0));
+        } else if (pat < 59.5) {                                                                           // Argyle
+          vec2 q = vec2(t.x / 14.0, t.y / 20.0); vec2 f = fract(q) - 0.5;
+          float dia = step(abs(f.x) + abs(f.y), 0.5) * mod(floor(q.x) + floor(q.y), 2.0);
+          float ln = min(1.0, step(abs(fract((t.x + t.y * 0.7) / 14.0) - 0.5), 0.04) + step(abs(fract((t.x - t.y * 0.7) / 14.0) - 0.5), 0.04));
+          fc = mix(mix(fc * 0.72, hi, dia), vec3(1.0), ln * (0.25 + 0.15 * sin(uTime * 2.0)));
+        } else if (pat < 60.5) {                                                                           // Dragon Scales
+          float rw = floor(t.y / 6.0); vec2 f = fract(vec2(t.x / 8.0 + 0.5 * mod(rw, 2.0), t.y / 6.0));
+          float sc = smoothstep(0.62, 0.5, length((f - vec2(0.5, 0.0)) * vec2(1.0, 1.25)));
+          float sh = pow(max(0.0, sin((t.x + t.y) * 0.04 - uTime * 1.8)), 8.0);
+          fc = mix(vec3(0.02, 0.1, 0.07), mix(vec3(0.05, 0.3, 0.2), vec3(0.15, 0.72, 0.45), f.y), sc) + vec3(0.8, 1.0, 0.7) * sh * 0.5 * sc;
+        } else if (pat < 61.5) {                                                                           // Black Hole
+          vec2 c = floor(t / 48.0); vec2 d = t - (c + 0.5) * 48.0; float r = length(d) / 24.0;
+          float sp = sin(atan(d.y, d.x) * 3.0 + log(r + 0.05) * 6.0 - uTime * 2.0);
+          float disk = smoothstep(0.2, 0.35, r) * smoothstep(1.0, 0.45, r);
+          fc = (vec3(0.01, 0.0, 0.03) + mix(vec3(0.5, 0.15, 0.9), vec3(1.0, 0.6, 0.25), 0.5 + 0.5 * sp) * disk * (0.5 + 0.5 * sp) + vec3(0.9) * step(0.993, hash(t)) * step(1.0, r)) * step(0.16, r);
+        } else if (pat < 62.5) {                                                                           // Emerald
+          vec2 f = fract(t / 10.0) - 0.5, c = floor(t / 10.0);
+          float fac = step(0.0, f.x) + 2.0 * step(0.0, f.y);
+          float k = 0.55 + 0.25 * hash(c + fac) + 0.2 * sin(uTime * 1.2 + fac + hash(c) * 6.0);
+          fc = vec3(0.02, 0.56, 0.3) * k + vec3(0.6, 1.0, 0.8) * step(0.992, hash(t + floor(uTime * 3.0))) - vec3(0.1) * step(0.45, max(abs(f.x), abs(f.y)));
+        } else if (pat < 63.5) {                                                                           // Sunburst
+          vec2 c = floor(t / 60.0); vec2 d = t - (c + 0.5) * 60.0; float a = atan(d.y, d.x) + uTime * 0.3, l = length(d);
+          fc = mix(vec3(1.0, 0.6, 0.1), vec3(1.0, 0.86, 0.32), step(0.5, fract(a * 12.0 / 6.2832))) * (1.0 - smoothstep(10.0, 40.0, l) * 0.25);
+          fc = mix(fc, vec3(1.0, 0.96, 0.78), smoothstep(7.0, 5.0, l));
+        } else if (pat < 64.5) {                                                                           // Tartan
+          float a = step(mod(t.x, 16.0), 5.0), b = step(mod(t.y, 16.0), 5.0), l = min(1.0, step(mod(t.x, 16.0), 0.7) + step(mod(t.y, 16.0), 0.7));
+          fc = fc * (0.55 + 0.25 * a + 0.25 * b) + vec3(1.0, 0.9, 0.4) * l * 0.4 * step(0.5, mod(t.x + t.y + floor(uTime * 2.0), 2.0));
+        } else if (pat < 65.5) {                                                                           // Bubbles
+          vec3 bg = mix(vec3(0.02, 0.25, 0.45), vec3(0.05, 0.45, 0.65), fract(t.y / 90.0));
+          vec2 q = vec2(t.x, t.y + uTime * 10.0), c = floor(q / 12.0); vec2 f = q - (c + 0.5) * 12.0;
+          f.x += sin(uTime * 2.0 + hash(c) * 6.0) * 2.0;
+          float r = 2.0 + 3.0 * hash(c + 1.0), on = step(0.4, hash(c + 2.0));
+          fc = bg + vec3(0.6, 0.9, 1.0) * smoothstep(1.2, 0.0, abs(length(f) - r)) * on * 0.7 + vec3(1.0) * step(length(f + vec2(r * 0.35)), 0.8) * on;
+        } else if (pat < 66.5) {                                                                           // Glitch
+          float tt = floor(uTime * 6.0); vec2 blk = floor(vec2(t.x / 16.0, t.y / 4.0));
+          float sh = (hash(blk + tt) - 0.5) * 18.0 * step(0.8, hash(vec2(blk.y, tt)));
+          float v = hash(floor(vec2(t.x + sh, t.y) / vec2(10.0, 3.0)));
+          fc = (v < 0.33 ? vec3(1.0, 0.1, 0.4) : v < 0.66 ? vec3(0.1, 0.95, 1.0) : vec3(0.08, 0.08, 0.12)) * (0.75 + 0.25 * step(0.5, fract(t.y * 0.5)));
+        } else if (pat < 67.5) {                                                                           // Oil Slick
+          float n = vnoise(t * 0.03 + vec2(uTime * 0.1, -uTime * 0.07)) * 2.0 + vnoise(t * 0.07 - uTime * 0.05);
+          vec3 ir = clamp(abs(mod(fract(n * 0.6 + uTime * 0.03) * 6.0 + vec3(0.0, 4.0, 2.0), 6.0) - 3.0) - 1.0, 0.0, 1.0);
+          fc = mix(vec3(0.05, 0.05, 0.08), ir, 0.55);
+        } else if (pat < 68.5) {                                                                           // Leopard
+          vec2 c = floor(t / 10.0); vec2 f = fract(t / 10.0) - 0.5 + (vec2(hash(c), hash(c + 2.0)) - 0.5) * 0.3;
+          float d = length(f * vec2(1.0, 1.3)) * (1.0 + 0.06 * sin(uTime * 2.0 + hash(c) * 6.0));
+          fc = mix(mix(vec3(0.92, 0.66, 0.3), vec3(0.15, 0.08, 0.03), step(0.18, d) * step(d, 0.3)), vec3(0.76, 0.45, 0.15), step(d, 0.18));
+        } else if (pat < 69.5) {                                                                           // Confetti
+          vec2 q = vec2(t.x, t.y - uTime * 14.0), c = floor(q / 5.0); float h = hash(c + 3.0);
+          vec3 cc = clamp(abs(mod(h * 6.0 + vec3(0.0, 4.0, 2.0), 6.0) - 3.0) - 1.0, 0.0, 1.0);
+          vec2 f = fract(q / 5.0) - 0.5; float an = uTime * 3.0 + h * 6.0, ca = cos(an), sa = sin(an);
+          float rc = step(abs(f.x * ca - f.y * sa), 0.32) * step(abs(f.x * sa + f.y * ca), 0.12);
+          fc = mix(vec3(0.12, 0.1, 0.2), cc, step(0.8, hash(c)) * rc);
+        } else if (pat < 70.5) {                                                                           // Nebula
+          vec2 p = t * 0.025 + vec2(uTime * 0.03, uTime * 0.02);
+          float n = vnoise(p) * 0.5 + vnoise(p * 2.1 + 3.0) * 0.3 + vnoise(p * 4.3 - uTime * 0.05) * 0.2;
+          vec3 a = mix(vec3(0.38, 0.05, 0.52), vec3(0.05, 0.42, 0.72), vnoise(p * 1.3 + 9.0));
+          fc = vec3(0.02, 0.01, 0.06) + a * smoothstep(0.35, 0.85, n) * 1.3 + vec3(1.0, 0.6, 0.8) * smoothstep(0.75, 0.95, n) * 0.4;
+          fc += vec3(0.9) * step(0.99, hash(t)) * (0.5 + 0.5 * sin(uTime * 3.0 + hash(t + 1.0) * 30.0));
+        } else if (pat < 71.5) {                                                                           // Fireflies
+          vec3 bg = mix(vec3(0.01, 0.06, 0.04), vec3(0.03, 0.13, 0.06), vnoise(t * 0.05));
+          vec2 c = floor(t / 14.0); vec2 p = (c + 0.5) * 14.0 + vec2(sin(uTime * 0.7 + hash(c) * 6.0), cos(uTime * 0.9 + hash(c + 1.0) * 6.0)) * 4.0;
+          fc = bg + vec3(0.9, 1.0, 0.4) * smoothstep(3.0, 0.0, length(t - p)) * (0.5 + 0.5 * sin(uTime * 2.5 + hash(c + 2.0) * 20.0)) * step(0.3, hash(c + 4.0));
+        } else if (pat < 72.5) {                                                                           // Hex Neon
+          vec2 p = t / 8.0, r = vec2(1.0, 1.7320508), hh = r * 0.5;
+          vec2 a = mod(p, r) - hh, b = mod(p - hh, r) - hh; vec2 g = dot(a, a) < dot(b, b) ? a : b; vec2 id = p - g;
+          float hx = max(dot(abs(g), vec2(0.5, 0.8660254)), abs(g.x));
+          float pu = 0.5 + 0.5 * sin(uTime * 2.0 - length(id) * 0.6);
+          fc = vec3(0.02, 0.03, 0.08) + vec3(0.1, 0.8, 1.0) * smoothstep(0.42, 0.5, hx) * (0.4 + 0.6 * pu) + vec3(0.5, 0.1, 0.9) * step(0.85, hash(floor(id * 10.0))) * pu * 0.4;
+        } else if (pat < 73.5) {                                                                           // Liquid Metal
+          float n = vnoise(t * 0.04 + vec2(uTime * 0.2, 0.0)) + 0.5 * vnoise(t * 0.09 - vec2(0.0, uTime * 0.25));
+          float k = 0.5 + 0.5 * sin(n * 9.0);
+          fc = mix(vec3(0.25, 0.27, 0.32), vec3(0.95, 0.97, 1.0), k * k * k) + vec3(0.25, 0.3, 0.4) * pow(max(0.0, sin(n * 9.0 + 1.5)), 20.0);
+        } else if (pat < 74.5) {                                                                           // Hearts
+          vec2 c = floor(t / 10.0); vec2 f = (fract(t / 10.0) - 0.5) * 2.5;
+          f /= 1.0 + 0.12 * sin(uTime * 4.0 + hash(c) * 6.0); f.y = -f.y + 0.25;
+          float a = f.x * f.x + f.y * f.y - 1.0;
+          fc = mix(vec3(1.0, 0.76, 0.83), vec3(0.95, 0.16, 0.36), step(a * a * a - f.x * f.x * f.y * f.y * f.y, 0.0));
+        } else {                                                                                           // Phoenix
+          float n = vnoise(vec2(t.x * 0.06, t.y * 0.04 + uTime * 0.9)) * 0.7 + vnoise(vec2(t.x * 0.15, t.y * 0.12 + uTime * 1.8)) * 0.3;
+          float w = abs(sin(t.x * 0.04 + n * 3.0));
+          fc = mix(vec3(0.36, 0.02, 0.05), vec3(1.0, 0.36, 0.05), smoothstep(0.3, 0.7, n + w * 0.3));
+          fc = mix(fc, vec3(1.0, 0.86, 0.36), smoothstep(0.75, 0.95, n + w * 0.2));
+          fc += vec3(1.0, 0.7, 0.2) * step(0.992, hash(floor(vec2(t.x, t.y + uTime * 18.0) / 2.0)));
         }
       }
       if (pat > 0.5 && pat < 199.5) fc = mix(vec3(dot(fc, vec3(0.299, 0.587, 0.114))), fc, 0.82) * 0.94 + fill.rgb * 0.06;   // v5: skins a bit calmer
@@ -10473,7 +10725,7 @@ class Renderer {
     if (f >= 1) this.tcam = null;
   }
   // ------------------------------------------------------------ effects api
-  addBoom(x, y, r, kind) { this.fx.push({ x: x + 0.5, y: y + 0.5, r, kind, t0: performance.now() }); const d = this.distToCam(x, y); if (d < 1.5 && kind !== K.EMP && kind !== K.NEUTRON && Store.d.shake !== false) this.shake = Math.max(this.shake, kind === K.TSAR ? 22 : kind === K.HBOMB || kind === K.SUNBOMB ? 14 : kind === K.ATOM || kind === K.FIRESTORM ? 8 : 3); }
+  addBoom(x, y, r, kind) { this.fx.push({ x: x + 0.5, y: y + 0.5, r, kind, t0: performance.now() }); const d = this.distToCam(x, y); if (d < 1.5 && kind !== K.EMP && kind !== K.NEUTRON && Store.d.shake !== false) this.shake = Math.max(this.shake, kind === K.DOOMSDAY ? 26 : kind === K.TSAR ? 22 : kind === K.HBOMB || kind === K.SUNBOMB || kind === K.SINGULARITY ? 14 : kind === K.ATOM || kind === K.FIRESTORM ? 8 : 3); }
   addIntercept(x, y, sx, sy) { this.fx.push({ x, y, r: 6, kind: -1, sx, sy, t0: performance.now() }); }
   addShot(x, y, tx, ty, c) { this.shots.push({ x, y, tx, ty, c, t0: performance.now() }); }
   addFloat(x, y, text, color, big) { if (this.floats.length > 60) this.floats.shift(); this.floats.push({ x, y, text, color, big, t0: performance.now() }); }
@@ -11277,13 +11529,13 @@ class Renderer {
       ctx.beginPath(); ctx.moveTo(tr[i - 3] + ox, tr[i - 2] + oy); ctx.lineTo(tr[i] + ox, tr[i + 1] + oy); ctx.stroke();
     }
     const s = u.k === K.WARHEAD ? 3 : u.nk === K.HBOMB || u.nk === K.SUNBOMB || u.nk === K.TSAR ? 7 : u.nk === K.MIRV || u.nk === K.CLUSTER ? 8 : 5.5;
-    ctx.fillStyle = { [K.HBOMB]: '#ff5b3a', [K.MIRV]: '#ff5b3a', [K.SUNBOMB]: '#fff1a8', [K.CLUSTER]: '#ff8a3b', [K.EMP]: '#6cc8ff', [K.THUNDER]: '#d7c2ff', [K.FIRESTORM]: '#ff4d2e', [K.TSAR]: '#ffffff', [K.METEOR]: '#ff9a4a', [K.NEUTRON]: '#7dff9a' }[u.nk] || '#ffb13b';
+    ctx.fillStyle = { [K.HBOMB]: '#ff5b3a', [K.MIRV]: '#ff5b3a', [K.SUNBOMB]: '#fff1a8', [K.CLUSTER]: '#ff8a3b', [K.EMP]: '#6cc8ff', [K.THUNDER]: '#d7c2ff', [K.FIRESTORM]: '#ff4d2e', [K.TSAR]: '#ffffff', [K.METEOR]: '#ff9a4a', [K.CARPET]: '#ffcf6a', [K.ORBITAL]: '#8ff0ff', [K.SINGULARITY]: '#c08bff', [K.DOOMSDAY]: '#ff5050', [K.NEUTRON]: '#7dff9a' }[u.nk] || '#ffb13b';
     ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.arc(sx, sy, s, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   }
   drawFx(ctx, ox, oy, z, now) {
     // explosions
-    this.fx = this.fx.filter(e => now - e.t0 < (e.kind === -1 ? 700 : e.kind === -2 ? 900 : e.kind === -3 ? e.dur : e.kind === -4 ? 1500 : e.kind === -5 ? 1600 : e.kind === -6 ? 2100 : e.kind === K.HBOMB || e.kind === K.TSAR || e.kind === K.SUNBOMB ? 4600 : e.kind === K.ATOM || e.kind === K.FIRESTORM ? 3400 : 2600));
+    this.fx = this.fx.filter(e => now - e.t0 < (e.kind === -1 ? 700 : e.kind === -2 ? 900 : e.kind === -3 ? e.dur : e.kind === -4 ? 1500 : e.kind === -5 ? 1600 : e.kind === -6 ? 2100 : e.kind === K.HBOMB || e.kind === K.TSAR || e.kind === K.SUNBOMB || e.kind === K.SINGULARITY || e.kind === K.DOOMSDAY ? 4600 : e.kind === K.ATOM || e.kind === K.FIRESTORM ? 3400 : 2600));
     for (const e of this.fx) {
       const t = now - e.t0;
       if (t < 0) continue;   // a very slow frame: this one has not begun yet
@@ -11393,7 +11645,7 @@ class Renderer {
       const sr = R * (0.2 + k * 1.6);
       ctx.strokeStyle = `rgba(255,255,255,${Math.max(0, 0.8 - k)})`; ctx.lineWidth = Math.max(1, R * 0.06 * (1 - k));
       ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI * 2); ctx.stroke();
-      if (e.kind === K.ATOM || e.kind === K.HBOMB || e.kind === K.TSAR || e.kind === K.SUNBOMB || e.kind === K.FIRESTORM) {
+      if (e.kind === K.ATOM || e.kind === K.HBOMB || e.kind === K.TSAR || e.kind === K.SUNBOMB || e.kind === K.FIRESTORM || e.kind === K.SINGULARITY || e.kind === K.DOOMSDAY) {
         const big = e.kind !== K.ATOM && e.kind !== K.FIRESTORM, life = big ? 4600 : 3400, kk = t / life;
         // mushroom cloud: a hot stem and a rolling cap that climbs and cools (drawn in screen space, like a film shot)
         const ma = Math.max(0, Math.min(1, t / 300) * (1 - Math.max(0, (kk - 0.5) / 0.5)));
@@ -13004,6 +13256,10 @@ const BUILD_INFO = {
   [K.TSAR]: 'The biggest blast in the game. Slow, so SAMs get a long look',
   [K.METEOR]: '9 meteors rain on a wide area. SAMs stop only a few',
   [K.NEUTRON]: 'Kills the troops in the area, land and buildings stay',
+  [K.CARPET]: '7 bombs in a line along the flight path',
+  [K.ORBITAL]: 'A beam from space: arrives almost at once',
+  [K.SINGULARITY]: 'Swallows a huge area, 3x troops killed, no fallout',
+  [K.DOOMSDAY]: 'Bigger than the Tsar Bomba. Very slow',
 };
 
 // ---------------------------------------------------------------- tutorial: a guided match for new players
@@ -13864,10 +14120,10 @@ const UI = {
           const d = r.distToCam(e.x, e.y);
           if (d < 1.6) Audio2.play(e.k === K.EMP ? 'zap' : 'boom', e.k === K.HBOMB || e.k === K.SUNBOMB ? 2 : 1);
           if (d < 1.1 && e.k !== K.WARHEAD && e.k !== K.EMP && e.k !== K.NEUTRON) {
-            const huge = e.k === K.HBOMB || e.k === K.SUNBOMB || e.k === K.TSAR;
+            const huge = e.k === K.HBOMB || e.k === K.SUNBOMB || e.k === K.TSAR || e.k === K.SINGULARITY || e.k === K.DOOMSDAY;
             Cine.flash(huge ? 1 : 0.6);
-            if (e.k !== K.CLUSTER && e.k !== K.METEOR && e.k !== K.THUNDER) Cine.punch(e.k === K.TSAR ? 1.6 : huge ? 1.1 : 0.55);
-            if (huge && Store.d.cine !== false) Audio2.deafen(e.k === K.TSAR ? 1 : 0.8);
+            if (e.k !== K.CLUSTER && e.k !== K.METEOR && e.k !== K.THUNDER) Cine.punch(e.k === K.TSAR || e.k === K.DOOMSDAY ? 1.6 : huge ? 1.1 : 0.55);
+            if (huge && Store.d.cine !== false) Audio2.deafen(e.k === K.TSAR || e.k === K.DOOMSDAY ? 1 : 0.8);
           }
           if (e.k !== K.WARHEAD && e.k !== K.EMP) this.nukeT = performance.now();
           if (e.k === K.WARHEAD) break;
@@ -14989,6 +15245,10 @@ const Menus = {
         ${card(K.NEUTRON, 'Kills the troops in the area but leaves land and buildings standing: attack right after.')}
         ${card(K.METEOR, 'Splits into 9 meteors over a wide area. A SAM stops only a few.')}
         ${card(K.TSAR, 'Tsar Bomba: the biggest blast in the game. Slow, so SAMs get a long look.')}
+        ${card(K.CARPET, 'Carpet Bomb: 7 bombs in a line along the flight path.')}
+        ${card(K.ORBITAL, 'Orbital Strike: a beam from space that arrives almost at once.')}
+        ${card(K.SINGULARITY, 'Singularity: a black hole that swallows a huge area, no fallout.')}
+        ${card(K.DOOMSDAY, 'Doomsday: even bigger than the Tsar Bomba, and very slow.')}
       </div>
       <p class="tip">Unlock them in the Arsenal with coins or find them in weapon crates. They are different, not stronger. Every match pays <b>coins</b> (crates, weapons) and <b>XP</b> (levels: each level +150 coins, every 5th a free skin crate).</p>
       <p class="tip">Bot nukes: on Easy never. On Normal at most one bomb every 90 seconds can be aimed at you, and only if you nuked them first or hold 30% of the world. A SAM launcher near your cities shoots them down.</p>
@@ -15861,7 +16121,7 @@ const Menus = {
     if (d.earnDay !== today) { d.earnDay = today; d.earnToday = 0; }
     let coins = lines.reduce((s, l) => s + l[1], 0);
     // anti-farm: at most 3,000 coins a day from matches; past that, matches still give XP
-    const room = Math.max(0, 3000 - d.earnToday);
+    const room = Math.max(0, 4000 - d.earnToday);
     if (coins > room) { lines.push(['Daily coin limit reached', room - coins]); coins = room; }
     coins = Math.max(0, Math.floor(coins));
     d.earnToday += coins; d.coins += coins; d.xp += Math.floor(xp);
@@ -19286,6 +19546,8 @@ const Live = {
     thunder: { R: 5, fly: 0.3, col: '#fff27a', sam: 1 }, sunbomb: { R: 10.5, fly: 1, col: '#fff3b0' },
     neutron: { R: 7, fly: 0.9, col: '#9dffb0', neutron: 1 }, meteor: { R: 2.8, fly: 0.7, col: '#ff9a5a', n: 9, rain: 1 },
     firestorm: { R: 7.5, fly: 0.9, col: '#ff7a2a', fire: 1 }, tsar: { R: 14, fly: 1.7, col: '#ffffff', big: 1 },
+    carpet: { R: 3, fly: 0.9, col: '#ffcf6a', n: 7, ring: 7 }, orbital: { R: 6, fly: 0.25, col: '#8ff0ff', sam: 1 },
+    singularity: { R: 11, fly: 1.1, col: '#c08bff' }, doomsday: { R: 16, fly: 2, col: '#ff5555', big: 1 },
   },
   weapon(key) {
     const P = this.WPN[key] || this.WPN.atom, W = this.W, H = this.H;
@@ -19612,7 +19874,7 @@ const V5 = {
     [K.SAM]: ['SAM', 'Flugabwehr'], [K.SILO]: ['Silo', 'Raketensilo'], [K.WARSHIP]: ['Warship', 'Kriegsschiff'],
     [K.ATOM]: ['Atom bomb', 'Atombombe'], [K.HBOMB]: ['H-bomb', 'H-Bombe'], [K.MIRV]: ['MIRV', 'MIRV'],
     [K.SUNBOMB]: ['Nova', 'Nova-Bombe'], [K.CLUSTER]: ['Cluster', 'Streuschlag'], [K.EMP]: ['EMP', 'EMP'], [K.THUNDER]: ['Thunder', 'Donnerkeil'],
-    [K.FIRESTORM]: ['Firestorm', 'Feuersturm'], [K.TSAR]: ['Tsar bomb', 'Zar-Bombe'], [K.METEOR]: ['Meteors', 'Meteore'], [K.NEUTRON]: ['Neutron', 'Neutronen'],
+    [K.FIRESTORM]: ['Firestorm', 'Feuersturm'], [K.TSAR]: ['Tsar bomb', 'Zar-Bombe'], [K.METEOR]: ['Meteors', 'Meteore'], [K.NEUTRON]: ['Neutron', 'Neutronen'], [K.CARPET]: ['Carpet', 'Bombenteppich'], [K.ORBITAL]: ['Orbital', 'Orbitalschlag'], [K.SINGULARITY]: ['Singularity', 'Singularität'], [K.DOOMSDAY]: ['Doomsday', 'Weltuntergang'],
     [K.FOUNTAIN]: ['Fountain', 'Brunnen'], [K.STATUE]: ['Statue', 'Statue'], [K.MONUMENT]: ['Monument', 'Monument'],
   },
   TABS: [
@@ -20506,7 +20768,7 @@ const V9 = {
     const pass = (() => { try { return Pass.claimable().length > 0; } catch (e) { return false; } })();
     return `<div class="m9-g">${it('play', this.T('play', 'spielen'), `${link('p-ranked', 'ranked')} · ${link('p-normal', 'normal')} · ${link('p-online', 'online')}`)}</div>`
       + `<div class="m9-g">${it('', 'shop', '', this.dot('shopDot'), 'shop')}${it('', this.T('inventory', 'inventar'), '', false, 'inventory')}${it('', this.T('crates', 'kisten'), '', this.dot('crateDot'), 'crates')}${it('', 'arsenal', '', false, 'arsenal')}${it('', this.T('daily', 'täglich'), '', this.dot('dailyDot'), 'daily')}${it('pass', 'battle pass', '', pass)}</div>`
-      + `<div class="m9-g">${it('', 'arcade', '', false, 'arcade')}${it('', this.T('settings', 'einstellungen'), '', false, 'settings')}${it('', this.T('how to play', 'anleitung'), '', false, 'help')}${it('', this.T('stats', 'statistik'), '', false, 'stats')}</div>`;
+      + `<div class="m9-g">${it('', this.T('settings', 'einstellungen'), '', false, 'settings')}${it('', this.T('how to play', 'anleitung'), '', false, 'help')}${it('', this.T('stats', 'statistik'), '', false, 'stats')}</div>`;
   },
   render() {
     try {
@@ -20536,7 +20798,7 @@ const V9 = {
         const sp = pe.querySelector('[data-skin9]'); if (sp && sp.dataset.skin9) { const cv = Menus.skinCanvas(sp.dataset.skin9, 96); sp.replaceWith(cv); }
       }
       this.promoClock();
-      set('m9Foot', `<a href="https://www.tiktok.com/@mrsunshine_original" target="_blank" rel="noopener noreferrer">made by <b>MrSunshine</b></a> · ${esc(this.T('maps & nations', 'karten & nationen'))}: <a href="https://openfront.io" target="_blank" rel="noopener noreferrer">OpenFront</a> (CC BY-SA 4.0) · v10.0.0`);
+      set('m9Foot', `<a href="https://www.tiktok.com/@mrsunshine_original" target="_blank" rel="noopener noreferrer">made by <b>MrSunshine</b></a> · ${esc(this.T('maps & nations', 'karten & nationen'))}: <a href="https://openfront.io" target="_blank" rel="noopener noreferrer">OpenFront</a> (CC BY-SA 4.0) · v11.0.0`);
     } catch (e) { console.warn('v9', e); }
   },
 };
@@ -20666,10 +20928,447 @@ const NL = {
   new MutationObserver(() => { const w = $('#modalWrap'); if (w && !w.classList.contains('hidden') && App.mode === 'menu') V9.static(110); }).observe($('#modalWrap'), { attributes: true, attributeFilter: ['class'] });
 }
 
+// ============================================================================
+//  v11 — the big rework: 30 new animated skins (live previews in shop and inventory, drawn by the same
+//  shader as the map), 4 new weapons and a pricier Arsenal, the logo spins from the first frame and
+//  "loading 108792 assets", a reset of every record with 10,000 coins for old players, and moments that
+//  feel good: coins that fly, level ups, lucky drops, milestones and kill streaks.
+// ============================================================================
+const NEW_SKINS = [
+  ['waves', 46, 'Retro Waves', 'Rare', 52, 12], ['storm', 47, 'Thunderstorm', 'Legendary', 0, 0, 6], ['campfire', 48, 'Campfire', 'Epic', 55, 6],
+  ['disco', 49, 'Disco', 'Epic', 0, 0, 9], ['radar', 50, 'Radar', 'Epic', 58, 6], ['pulse', 51, 'Heartbeat', 'Rare', 54, 12],
+  ['jungle', 52, 'Jungle', 'Uncommon', 15, 18], ['dunes', 53, 'Dunes', 'Uncommon', 11, 18], ['cyber', 54, 'Cyberpunk', 'Legendary', 0, 0, 6],
+  ['lavalamp', 55, 'Lava Lamp', 'Epic', 62, 5], ['crystal', 56, 'Crystal', 'Legendary', 0, 0, 5], ['rain', 57, 'Rain', 'Rare', 50, 12],
+  ['zigzag', 58, 'Zigzag', 'Common', 4, 24], ['argyle', 59, 'Argyle', 'Common', 7, 24], ['scales', 60, 'Dragon Scales', 'Epic', 65, 5],
+  ['blackhole', 61, 'Black Hole', 'Ultra', 0, 0, 3], ['emerald', 62, 'Emerald', 'Legendary', 70, 2], ['sunburst', 63, 'Sunburst', 'Rare', 46, 12],
+  ['tartan', 64, 'Tartan', 'Uncommon', 13, 18], ['bubbles', 65, 'Bubbles', 'Rare', 48, 12], ['glitch', 66, 'Glitch', 'Legendary', 0, 0, 5],
+  ['oilslick', 67, 'Oil Slick', 'Epic', 0, 0, 8], ['leopard', 68, 'Leopard', 'Uncommon', 17, 18], ['confetti', 69, 'Confetti', 'Rare', 56, 11],
+  ['nebula', 70, 'Nebula', 'Ultra', 0, 0, 3], ['fireflies', 71, 'Fireflies', 'Epic', 60, 6], ['hexneon', 72, 'Hex Neon', 'Legendary', 75, 2],
+  ['liquid', 73, 'Liquid Metal', 'Ultra', 0, 0, 2], ['hearts', 74, 'Hearts', 'Rare', 44, 12], ['phoenix', 75, 'Phoenix', 'Ultra', 0, 0, 2],
+];
+for (const [key, id, name, rarity, wins, weight, premium] of NEW_SKINS) if (!SKINS.some(s => s.key === key)) SKINS.push(premium ? { key, id, name, rarity, wins: 0, weight: 0, premium, v11: 1 } : { key, id, name, rarity, wins, weight, v11: 1 });
+{
+  const DE = {
+    'Retro Waves': 'Retro-Wellen', 'Thunderstorm': 'Gewitter', 'Campfire': 'Lagerfeuer', 'Heartbeat': 'Herzschlag', 'Jungle': 'Dschungel', 'Dunes': 'Dünen',
+    'Lava Lamp': 'Lavalampe', 'Crystal': 'Kristall', 'Rain': 'Regen', 'Zigzag': 'Zickzack', 'Argyle': 'Rauten', 'Dragon Scales': 'Drachenschuppen',
+    'Black Hole': 'Schwarzes Loch', 'Emerald': 'Smaragd', 'Sunburst': 'Sonnenstrahlen', 'Tartan': 'Schottenkaro', 'Bubbles': 'Blasen', 'Oil Slick': 'Ölfilm',
+    'Confetti': 'Konfetti', 'Fireflies': 'Glühwürmchen', 'Liquid Metal': 'Flüssigmetall', 'Hearts': 'Herzen', 'Phoenix': 'Phönix',
+    'Carpet Bomb': 'Bombenteppich', 'Orbital Strike': 'Orbitalschlag', 'Singularity': 'Singularität', 'Doomsday': 'Weltuntergang',
+    '7 bombs in a line along the flight path: cuts a country in two.': '7 Bomben in einer Linie entlang der Flugbahn: schneidet ein Land in zwei.',
+    'A beam from space: arrives almost at once, medium blast.': 'Ein Strahl aus dem All: kommt fast sofort an, mittlere Explosion.',
+    'A black hole: swallows a huge area, kills 3x the troops, no fallout.': 'Ein schwarzes Loch: verschluckt ein riesiges Gebiet, tötet 3x so viele Truppen, kein Fallout.',
+    'Bigger than the Tsar Bomba. Very slow, very loud, very expensive.': 'Größer als die Zar-Bombe. Sehr langsam, sehr laut, sehr teuer.',
+    '7 bombs in a line': '7 Bomben in einer Linie', 'Cuts a country in two': 'Schneidet ein Land in zwei', 'A beam from space': 'Ein Strahl aus dem All',
+    'Arrives almost at once': 'Kommt fast sofort an', 'Swallows a huge area': 'Verschluckt ein riesiges Gebiet', '3x troops killed, no fallout': '3x Truppenverluste, kein Fallout',
+    'Bigger than the Tsar Bomba': 'Größer als die Zar-Bombe', 'The final goal of the Arsenal': 'Das letzte Ziel im Arsenal',
+    '7 bombs in a line along the flight path': '7 Bomben in einer Linie entlang der Flugbahn', 'A beam from space: arrives almost at once': 'Ein Strahl aus dem All: kommt fast sofort an',
+    'Swallows a huge area, 3x troops killed, no fallout': 'Verschluckt ein riesiges Gebiet, 3x Truppenverluste, kein Fallout', 'Bigger than the Tsar Bomba. Very slow': 'Größer als die Zar-Bombe. Sehr langsam',
+    'Animated': 'Animiert', 'Static pattern': 'Festes Muster',
+  };
+  try {
+    if (typeof I18N_DATA !== 'undefined' && I18N_DATA.en && I18N_DATA.de) {
+      const en = I18N_DATA.en, have = new Map(en.map((s, i) => [s, i])), langs = Object.keys(I18N_DATA).filter(l => l !== 'en');
+      for (const [k, v] of Object.entries(DE)) { const i = have.get(k); if (i != null) { if (!I18N_DATA.de[i]) I18N_DATA.de[i] = v; continue; } en.push(k); for (const l of langs) I18N_DATA[l].push(l === 'de' ? v : ''); }
+    }
+  } catch (e) { console.warn('v11 i18n', e); }
+}
+
+// ---------------------------------------------------------------- live skin previews: the map shader, in miniature
+const SkinGL = {
+  ok: null, gl: null, cv: null, loc: null, list: new Set(), raf: 0, cache: new Map(), N: 78, last: 0,
+  init() {
+    if (this.ok !== null) return this.ok;
+    this.ok = false;
+    try {
+      const cv = document.createElement('canvas'); cv.width = cv.height = this.N;
+      const gl = cv.getContext('webgl', { preserveDrawingBuffer: true, antialias: false, alpha: false, premultipliedAlpha: false });
+      if (!gl) return false;
+      const src = FS, i = src.indexOf('} else if (pat > 0.5) {'); if (i < 0) return false;
+      let j = src.indexOf('{', i), d = 0, k = j;
+      for (; k < src.length; k++) { const ch = src[k]; if (ch === '{') d++; else if (ch === '}') { d--; if (d === 0) break; } }
+      const chain = src.slice(j + 1, k);
+      const vn = (src.match(/float vnoise\(vec2 p\)\{[\s\S]*?return mix\(mix\(a, b, f\.x\), mix\(c, d, f\.x\), f\.y\); \}/) || [''])[0];
+      const hs = (src.match(/float hash\(vec2 p\)\{[^\n]*\}/) || [''])[0];
+      if (!vn || !hs) return false;
+      const fs = `precision highp float;\nuniform float uTime, uPat, uN; uniform vec3 uBase; uniform vec2 uRes, uOff;\n${vn}\n${hs}\n`
+        + `void main(){ vec2 t = floor(vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y) * uN / uRes) + uOff; vec3 fc = uBase; float pat = uPat;\n if (pat > 0.5) {${chain}}\n`
+        + ` if (pat > 0.5) fc = mix(vec3(dot(fc, vec3(0.299, 0.587, 0.114))), fc, 0.9) * 0.97 + uBase * 0.03;\n gl_FragColor = vec4(clamp(fc, 0.0, 1.0), 1.0); }`;
+      const vs = 'attribute vec2 a; void main(){ gl_Position = vec4(a, 0.0, 1.0); }';
+      const sh = (type, s) => { const o = gl.createShader(type); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+      const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+      if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr));
+      gl.useProgram(pr);
+      const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      const a = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+      this.loc = {}; for (const n of ['uTime', 'uPat', 'uN', 'uBase', 'uRes', 'uOff']) this.loc[n] = gl.getUniformLocation(pr, n);
+      this.gl = gl; this.cv = cv; this.ok = true;
+    } catch (e) { console.warn('skin previews', e); this.ok = false; }
+    return this.ok;
+  },
+  base(id, base) {
+    let r0 = (base >> 16) & 255, g0 = (base >> 8) & 255, b0 = base & 255;
+    if (Math.max(r0, g0, b0) - Math.min(r0, g0, b0) < 58) { const pal = [0x168cff, 0xf04482, 0x19b66a, 0xffa51f, 0x9858f5, 0x06a6c8, 0xf04b38], v = pal[(id * 3 + 1) % pal.length]; r0 = (v >> 16) & 255; g0 = (v >> 8) & 255; b0 = v & 255; }
+    return [r0 / 255, g0 / 255, b0 / 255];
+  },
+  draw(id, time, n, off) {
+    const gl = this.gl, L = this.loc, N = n || this.N;
+    if (this.cv.width !== N) { this.cv.width = this.cv.height = N; }
+    gl.viewport(0, 0, N, N);
+    gl.uniform1f(L.uTime, time); gl.uniform1f(L.uPat, id); gl.uniform1f(L.uN, N);
+    const b = this.base(id, Store.d.color); gl.uniform3f(L.uBase, b[0], b[1], b[2]);
+    gl.uniform2f(L.uRes, N, N); gl.uniform2f(L.uOff, off ? off[0] : 0, off ? off[1] : 0);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  },
+  // a canvas that keeps playing the skin for as long as it is on screen
+  canvas(def, size) {
+    const c = document.createElement('canvas'); c.width = c.height = this.N; c.className = 'skc live';
+    c.style.width = size + 'px'; c.style.height = size + 'px'; c._sk = def.id; c._t0 = Math.random() * 50;
+    this.paint(c, performance.now() / 1000);
+    this.list.add(c); this.loop();
+    return c;
+  },
+  paint(c, t) {
+    this.draw(c._sk, (t + c._t0) % 3600);
+    const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(this.cv, 0, 0, c.width, c.height);
+  },
+  loop() {
+    if (this.raf) return;
+    const step = (now) => {
+      this.raf = 0;
+      if (!this.list.size) return;
+      if (now - this.last > 40) {
+        this.last = now;
+        const t = now / 1000, vh = innerHeight, vw = innerWidth;
+        for (const c of this.list) {
+          if (!c.isConnected) { this.list.delete(c); continue; }
+          const r = c.getBoundingClientRect();
+          if (r.width < 2 || r.bottom < 0 || r.top > vh || r.right < 0 || r.left > vw) continue;
+          this.paint(c, t);
+        }
+      }
+      if (this.list.size && !document.hidden) this.raf = requestAnimationFrame(step);
+      else if (this.list.size) setTimeout(() => this.loop(), 500);
+    };
+    this.raf = requestAnimationFrame(step);
+  },
+  // the colours of a skin at one tile, read back once (for the few places that paint skins by hand)
+  rgb(id, base, x, y) {
+    const key = id + '|' + base; let px = this.cache.get(key);
+    if (!px) { const N = 64; this.draw(id, 0, N); px = new Uint8Array(N * N * 4); this.gl.readPixels(0, 0, N, N, this.gl.RGBA, this.gl.UNSIGNED_BYTE, px); this.cache.set(key, px); }
+    const N = 64, xx = ((x % N) + N) % N, yy = N - 1 - (((y % N) + N) % N), o = (yy * N + xx) * 4;
+    return [px[o], px[o + 1], px[o + 2]];
+  },
+};
+{
+  const sc0 = Menus.skinCanvas.bind(Menus);
+  Menus.skinCanvas = function (key, size) {
+    const def = skinDef(key);
+    if (def.code || !SkinGL.init()) return sc0(key, size);
+    return SkinGL.canvas(def, size);
+  };
+  const rgb0 = Menus.skinRGB.bind(Menus);
+  Menus.skinRGB = function (id, base, x, y) { if (id >= 46 && id < 100 && SkinGL.init()) return SkinGL.rgb(id, base, x, y); return rgb0(id, base, x, y); };
+  const mo0 = Menus.skinMotion.bind(Menus);
+  const MOTION = {
+    waves: ['Rolling retro waves', 'Rollende Retro-Wellen'], storm: ['Lightning strikes', 'Blitze schlagen ein'], campfire: ['Rising flames', 'Aufsteigende Flammen'],
+    disco: ['Flashing dance floor', 'Blinkende Tanzfläche'], radar: ['Sweeping radar', 'Kreisender Radarstrahl'], pulse: ['A beating pulse', 'Ein schlagender Puls'],
+    jungle: ['Leaves in the wind', 'Blätter im Wind'], dunes: ['Glittering sand', 'Glitzernder Sand'], cyber: ['Neon city grid', 'Neon-Stadtgitter'],
+    lavalamp: ['Blobs that float', 'Schwebende Blasen'], crystal: ['Shimmering crystal', 'Schimmernder Kristall'], rain: ['Falling rain', 'Fallender Regen'],
+    zigzag: ['Sliding zigzag', 'Gleitendes Zickzack'], argyle: ['Glinting seams', 'Glänzende Nähte'], scales: ['Shining scales', 'Glänzende Schuppen'],
+    blackhole: ['A spinning black hole', 'Ein kreisendes schwarzes Loch'], emerald: ['Sparkling facets', 'Funkelnde Facetten'], sunburst: ['Turning sun rays', 'Drehende Sonnenstrahlen'],
+    tartan: ['Blinking threads', 'Blinkende Fäden'], bubbles: ['Rising bubbles', 'Aufsteigende Blasen'], glitch: ['A broken signal', 'Ein kaputtes Signal'],
+    oilslick: ['Flowing rainbow oil', 'Fließender Regenbogen-Ölfilm'], leopard: ['Breathing spots', 'Atmende Flecken'], confetti: ['Falling confetti', 'Fallendes Konfetti'],
+    nebula: ['Drifting space clouds', 'Treibende Weltraumwolken'], fireflies: ['Glowing fireflies', 'Leuchtende Glühwürmchen'], hexneon: ['Pulsing neon hexes', 'Pulsierende Neon-Waben'],
+    liquid: ['Flowing chrome', 'Fließendes Chrom'], hearts: ['Beating hearts', 'Schlagende Herzen'], phoenix: ['Wings of fire', 'Flügel aus Feuer'],
+  };
+  Menus.skinMotion = function (key) { const m = MOTION[key]; return m ? T6(m[0], m[1]) : mo0(key); };
+}
+
+// ---------------------------------------------------------------- the opening: 108792 assets, the tile comes to the middle, "complete", then the corner
+V9.PK = 108792;
+if (V9.ld.raf) { cancelAnimationFrame(V9.ld.raf); V9.ld.raf = 0; }
+V9.introStart = function () {
+  const L = this.ld, P = this.PK; if (L.raf) return; L.t0 = L.t0 || performance.now();
+  const step = () => {
+    const el = document.getElementById('v9Lt');
+    if (!L.fin) L.target = Math.min(P * 0.9, L.target + P * 0.0011); else L.target = P;
+    L.shown += Math.max(L.fin ? P * 0.006 : P * 0.0003, (L.target - L.shown) * (L.fin ? 0.15 : 0.07));
+    if (L.shown > L.target) L.shown = L.target;
+    if (el && !Intro.done9) el.innerHTML = `loading assets <b>${Math.round(L.shown)}</b>/${P}`;
+    if (L.fin && L.shown >= P && performance.now() - L.t0 > 1500) { L.raf = 0; const cb = L.cb; L.cb = null; if (cb) cb(); return; }
+    L.raf = requestAnimationFrame(step);
+  };
+  L.raf = requestAnimationFrame(step);
+};
+V9.introStart();
+V9.introLand = function () {
+  Intro.done9 = true;
+  const L = document.getElementById('loading'), tile = document.getElementById('v9T'), spin = document.getElementById('v9S'), lt = document.getElementById('v9Lt'), h = document.documentElement;
+  if (!L || !tile || Intro.reduce() || !tile.animate) { if (L) { L.classList.add('v8-done'); setTimeout(() => { L.classList.remove('v8-run'); L.classList.add('hidden'); }, 450); } h.classList.add('v9-in'); return; }
+  if (spin) {
+    let a = 0; try { const m = new DOMMatrix(getComputedStyle(spin).transform); a = Math.atan2(m.b, m.a) * 180 / Math.PI; } catch (e) { }
+    if (a < 0) a += 360;
+    spin.style.animation = 'none'; spin.style.transform = `rotate(${a}deg)`; void spin.offsetWidth;
+    spin.style.transition = 'transform .6s cubic-bezier(.2, .8, .3, 1)'; spin.style.transform = 'rotate(720deg)';
+  }
+  const z = UIS.z || 1, a = tile.getBoundingClientRect(), C = 2.8;
+  const cx = (innerWidth / 2 - (a.left + a.width / 2)) / z, cy = (innerHeight / 2 - (a.top + a.height / 2) - 16 * z) / z;
+  const at = (x, y, s, r) => `translate(${x}px, ${y}px) scale(${s}) rotate(${r}deg)`;
+  lt.classList.add('out');
+  // 1) the tile glides into the middle and grows
+  tile.animate([{ transform: at(0, 0, 1, 0) }, { transform: at(cx, cy, C, 0) }], { duration: 560, easing: 'cubic-bezier(.2, .8, .2, 1)', fill: 'forwards' });
+  const cl = document.createElement('div'); cl.className = 'v11-complete'; cl.textContent = 'complete'; L.appendChild(cl);
+  setTimeout(() => { cl.classList.add('on'); try { Audio2.play('reveal'); } catch (e) { } }, 480);
+  // 2) a short breath, then it tilts
+  setTimeout(() => tile.animate([{ transform: at(cx, cy, C, 0) }, { transform: at(cx, cy, C * 0.92, 45) }], { duration: 380, easing: 'cubic-bezier(.3, 0, .2, 1)', fill: 'forwards' }), 1180);
+  // 3) and spins up into the corner where it becomes the logo
+  setTimeout(() => {
+    cl.classList.add('out');
+    const tg = document.getElementById('m9Tile'); let dx = 0, dy = -260, sc = 2.5;
+    if (tg) { const b = tg.getBoundingClientRect(); if (b.width > 4) { dx = ((b.left + b.width / 2) - (a.left + a.width / 2)) / z; dy = ((b.top + b.height / 2) - (a.top + a.height / 2)) / z; sc = b.width / a.width; } }
+    tile.animate([
+      { transform: at(cx, cy, C * 0.92, 45) },
+      { offset: 0.3, transform: at(cx + (dx - cx) * 0.2, cy + (dy - cy) * 0.1 - 30, C * 0.75, -120) },
+      { offset: 0.8, transform: at(dx, dy, sc * 1.1, -372) },
+      { transform: at(dx, dy, sc, -360) },
+    ], { duration: 860, easing: 'cubic-bezier(.55, 0, .25, 1)', fill: 'forwards' });
+    try { Audio2.play('whoosh'); } catch (e) { }
+  }, 1620);
+  setTimeout(() => { L.classList.add('v9-bg-out'); this.static(300); }, 2400);
+  setTimeout(() => h.classList.add('v9-in'), 2500);
+  setTimeout(() => { L.classList.remove('v8-run'); L.classList.add('hidden'); cl.remove(); }, 3050);
+};
+
+// ---------------------------------------------------------------- moments that feel good
+const Joy = {
+  layer() { let l = document.getElementById('joyL'); if (!l) { l = document.createElement('div'); l.id = 'joyL'; l.className = 'notr'; document.body.appendChild(l); } return l; },
+  coinTarget() {
+    for (const s of ['#m9Top .m9-coins', '#hud .coins', '#menu .coins']) { const e = document.querySelector(s); if (e && e.getBoundingClientRect().width > 0) return e; }
+    return null;
+  },
+  // coins fly from a point to the coin counter, the counter rolls up
+  coins(n, from) {
+    if (!(n > 0)) return;
+    const L = this.layer(), tg = this.coinTarget();
+    const fr = from && from.getBoundingClientRect ? from.getBoundingClientRect() : null;
+    const sx = fr ? fr.left + fr.width / 2 : innerWidth / 2, sy = fr ? fr.top + fr.height / 2 : innerHeight / 2;
+    const tr2 = tg ? tg.getBoundingClientRect() : { left: innerWidth - 80, top: 20, width: 20, height: 20 };
+    const tx = tr2.left + 12, ty = tr2.top + tr2.height / 2;
+    const k = Math.min(18, 6 + Math.round(Math.log10(n + 1) * 3));
+    const plus = document.createElement('div'); plus.className = 'joy-plus'; plus.textContent = '+' + fmtInt(n);
+    plus.style.left = sx + 'px'; plus.style.top = sy + 'px'; L.appendChild(plus); setTimeout(() => plus.remove(), 1500);
+    for (let i = 0; i < k; i++) {
+      const c = document.createElement('i'); c.className = 'joy-coin'; c.innerHTML = COIN; L.appendChild(c);
+      const ang = Math.random() * Math.PI * 2, rad = 30 + Math.random() * 60, mx = sx + Math.cos(ang) * rad, my = sy + Math.sin(ang) * rad;
+      c.animate([
+        { transform: `translate(${sx}px, ${sy}px) scale(.3)`, opacity: 0 },
+        { offset: 0.25, transform: `translate(${mx}px, ${my}px) scale(1.1)`, opacity: 1 },
+        { transform: `translate(${tx}px, ${ty}px) scale(.6)`, opacity: 1 },
+      ], { duration: 700 + i * 45, easing: 'cubic-bezier(.5, 0, .3, 1)', fill: 'forwards' }).onfinish = () => {
+        c.remove();
+        if (tg) { tg.classList.remove('joy-hit'); void tg.offsetWidth; tg.classList.add('joy-hit'); }
+        if (i % 3 === 0) try { Audio2.play('tap'); } catch (e) { }
+      };
+    }
+    try { Audio2.play('coins'); } catch (e) { }
+    if (tg) this.roll(tg.querySelector('b') || tg, Store.d.coins - n, Store.d.coins, 700 + k * 45);
+  },
+  roll(el, from, to, ms) {
+    if (!el) return; const t0 = performance.now();
+    const f = (now) => { const k = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - k, 3); el.textContent = fmtInt(Math.round(from + (to - from) * e)); if (k < 1) requestAnimationFrame(f); };
+    requestAnimationFrame(f);
+  },
+  // a big moment in the middle of the screen: rays, a burst of confetti, a title
+  burst(title, sub, cls, ms) {
+    const L = this.layer(), o = document.createElement('div'); o.className = 'joy-big ' + (cls || '');
+    o.innerHTML = `<i class="jb-rays"></i><canvas class="jb-conf"></canvas><div class="jb-t"><b>${esc(title)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</div>`;
+    L.appendChild(o); this.confetti(o.querySelector('canvas'));
+    o.addEventListener('click', () => o.classList.add('out'));
+    setTimeout(() => o.classList.add('out'), ms || 2600); setTimeout(() => o.remove(), (ms || 2600) + 600);
+    try { Audio2.play('reveal'); } catch (e) { }
+    return o;
+  },
+  confetti(cv) {
+    if (!cv || Intro.reduce()) return;
+    const W = cv.width = innerWidth, H = cv.height = innerHeight, x = cv.getContext('2d');
+    const cols = ['#ffd04a', '#ff5d8f', '#5ad8ff', '#7dff9a', '#b48bff', '#ffffff'], ps = [];
+    for (let i = 0; i < 140; i++) { const a = -Math.PI / 2 + (Math.random() - 0.5) * 1.6, v = 6 + Math.random() * 10; ps.push({ x: W / 2, y: H * 0.55, vx: Math.cos(a) * v * (0.6 + Math.random()), vy: Math.sin(a) * v, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4, c: cols[i % cols.length], w: 4 + Math.random() * 5, h: 2 + Math.random() * 3 }); }
+    const t0 = performance.now();
+    const f = (now) => {
+      x.clearRect(0, 0, W, H);
+      for (const p of ps) { p.vy += 0.28; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.r += p.vr; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); x.restore(); }
+      if (now - t0 < 2800 && cv.isConnected) requestAnimationFrame(f);
+    };
+    requestAnimationFrame(f);
+  },
+  toast(html, cls) {
+    const L = this.layer(), t = document.createElement('div'); t.className = 'joy-toast ' + (cls || ''); t.innerHTML = html; L.appendChild(t);
+    setTimeout(() => t.classList.add('out'), 2600); setTimeout(() => t.remove(), 3200);
+  },
+};
+// coins that arrive in the menu fly in; anything that gives coins gets its moment
+{
+  let last = null;
+  const watch = () => {
+    try {
+      const d = Store.d; if (!d) return;
+      if (last == null) { last = d.coins; return; }
+      if (d.coins > last && App.mode === 'menu' && !V11.noFly) { const n = d.coins - last; Joy.coins(n, document.querySelector('#modal .btn.gold, #modal .btn.primary, #modal') || null); }
+      last = d.coins;
+    } catch (e) { }
+  };
+  setInterval(watch, 400);
+}
+const V11 = { noFly: false };
+{
+  const tm = App.toMenu;
+  App.toMenu = function () {
+    const rg = UI.rewardGot, out = tm.apply(this, arguments);
+    try { if (rg && !rg._flown && rg.coins > 0) { rg._flown = 1; setTimeout(() => { if (App.mode === 'menu') Joy.coins(rg.coins + (rg.upCoins || 0)); }, 1500); } } catch (e) { }
+    return out;
+  };
+}
+// level ups, lucky drops and streaks after a match
+{
+  const rw0 = Menus.reward;
+  Menus.reward = function (lines, xp) {
+    const r = rw0.apply(this, arguments);
+    try {
+      if (r && r.ups > 0) setTimeout(() => Joy.burst(T6('LEVEL UP', 'LEVEL UP'), `${T6('Level', 'Level')} ${r.level} · +${fmtInt(r.upCoins)} ${T6('coins', 'Münzen')}${r.crates ? ' · ' + T6('a free skin crate', 'eine gratis Skin-Kiste') : ''}`, 'lvl', 2800), 1700);
+    } catch (e) { }
+    return r;
+  };
+  const mr0 = Menus.matchReward;
+  Menus.matchReward = function (won) {
+    const had = UI.starsAwarded, r = mr0.apply(this, arguments);
+    if (had || !r) return r;
+    try {
+      const d = Store.d, st = d.stats, roll = Math.random();
+      let luck = null;
+      if (roll < 0.05) { d.freeCrates.premium = (d.freeCrates.premium || 0) + 1; luck = T6('a free PREMIUM crate!', 'eine gratis PREMIUM-Kiste!'); }
+      else if (roll < 0.13) { d.freeCrates.skin = (d.freeCrates.skin || 0) + 1; luck = T6('a free skin crate!', 'eine gratis Skin-Kiste!'); }
+      else if (roll < 0.3) { const n = [100, 150, 200, 300, 500][Math.floor(Math.random() * 5)]; d.coins += n; luck = `+${fmtInt(n)} ${T6('bonus coins', 'Bonus-Münzen')}`; }
+      if (luck) { Store.save(); setTimeout(() => Joy.toast(`<b>${T6('LUCKY DROP', 'GLÜCKSFUND')}</b><span>${esc(luck)}</span>`, 'luck'), r.ups > 0 ? 4700 : 2600); }
+      if (won && st.streak >= 2) setTimeout(() => Joy.toast(`<b>${st.streak} ${T6('WINS IN A ROW', 'SIEGE IN FOLGE')}</b><span>${T6('keep the streak alive', 'halte die Serie am Leben')}</span>`, 'streak'), luck ? 6000 : 3400);
+    } catch (e) { console.warn('joy', e); }
+    return r;
+  };
+}
+// in the match: land milestones and kill streaks
+{
+  let g0 = null, hit = 0, times = [];
+  setInterval(() => {
+    try {
+      const g = App.game; if (!g || App.mode === 'menu' || !g.players || g.phase !== 1 || App.catchup) { g0 = null; return; }
+      const me = g.players[App.myId]; if (!me || !me.alive) return;
+      if (g !== g0) { g0 = g; hit = 0; times = []; return; }
+      const share = me.tilesN / Math.max(1, g.map.landCount), MS = [0.1, 0.25, 0.5, 0.75];
+      for (let i = hit; i < MS.length; i++) if (share >= MS[i]) {
+        hit = i + 1;
+        Cine.big(`${Math.round(MS[i] * 100)}% ${T6('OF THE WORLD', 'DER WELT')}`, [T6('A real power now', 'Jetzt eine echte Macht'), T6('Keep growing', 'Wachse weiter'), T6('Half the world is yours', 'Die halbe Welt gehört dir'), T6('Victory is near', 'Der Sieg ist nah')][i], 'gold');
+        try { Audio2.play('capture'); } catch (e) { }
+      }
+    } catch (e) { }
+  }, 1000);
+
+  // kill streaks: nations (not tribes) you wipe out within 40 seconds of each other
+  const oe = UI.onEvents;
+  UI.onEvents = function (evs) {
+    const out = oe.apply(this, arguments);
+    try {
+      for (const e of evs || []) if (e && e.type === 'elim' && e.by === App.myId && App.mode !== 'menu') {
+        const now = performance.now(); times = times.filter(t => now - t < 40000); times.push(now);
+        const n = times.length;
+        if (n >= 2) setTimeout(() => { const N = [null, null, T6('DOUBLE STRIKE', 'DOPPELSCHLAG'), T6('TRIPLE STRIKE', 'DREIFACHSCHLAG'), T6('UNSTOPPABLE', 'UNAUFHALTSAM')]; Cine.big(N[Math.min(4, n)] || T6('LEGENDARY', 'LEGENDÄR'), `${n} ${T6('nations in a row', 'Nationen am Stück')}`, 'gold'); try { Audio2.play('reveal'); } catch (x) { } }, 2400);
+      }
+    } catch (e) { }
+    return out;
+  };
+}
+
+// ---------------------------------------------------------------- the big reset: everyone starts again, old players get 10,000 coins
+{
+  const ld0 = Store.load;
+  Store.load = function () {
+    let old = null; try { old = JSON.parse(localStorage.getItem('sunfront') || 'null'); } catch (e) { }
+    const out = ld0.apply(this, arguments);
+    try {
+      const d = this.d;
+      if (d && !d.rw11) {
+        d.rw11 = Date.now();
+        const was = old && typeof old === 'object' && !old.rw11 && ((old.stats && old.stats.games > 0) || (old.coins | 0) > 0 || (old.level | 0) > 1);
+        if (was) {
+          for (const s of SKINS) if (s.wins > 0 && !s.premium && (d.stats.wins | 0) >= s.wins && !d.skins.includes(s.key)) d.skins.push(s.key);   // skins won stay won
+          const def = this.def();
+          d.stats = def.stats; d.level = 1; d.xp = 0; d.coins = 0; d.rwGift = 10000;
+          d.skill = 0; d.skillN = 0; d.skillParts = {}; d.earnToday = 0; d.earnDay = ''; d.lastFirstWin = 0;
+          delete d.rk; delete d.bp; d.ach = {};
+          if (d.mis && Array.isArray(d.mis.done)) d.mis.done = [];
+        }
+        this.save();
+      }
+    } catch (e) { console.warn('rework reset', e); }
+    return out;
+  };
+  // the welcome window for old players, once the menu is there
+  const show = () => {
+    const d = Store.d;
+    if (!d || !(d.rwGift > 0)) return;
+    if (!Intro.done9 || App.mode !== 'menu' || !$('#modalWrap').classList.contains('hidden') || (typeof NL !== 'undefined' && NL.on) || !$('#loading').classList.contains('hidden')) { setTimeout(show, 700); return; }
+    const gift = d.rwGift;
+    const pts = [
+      T6('A new menu, new loading screens and much more motion', 'Ein neues Menü, neue Ladebildschirme und viel mehr Bewegung'),
+      T6('30 new animated skins: see them move in the shop', '30 neue animierte Skins: im Shop siehst du sie in Bewegung'),
+      T6('4 new weapons, up to the Doomsday bomb', '4 neue Waffen, bis hin zur Weltuntergangs-Bombe'),
+      T6('Lucky drops, level ups, milestones and kill streaks', 'Glücksfunde, Level-ups, Meilensteine und Serien'),
+    ];
+    const m = Menus.open(Menus.head('NationFall 2.0', true) + `<div class="rw11">
+      <div class="rw-top"><span class="rw-tile">${NF_TILE}</span><div><b>${esc(T6('A complete rework', 'Ein komplettes Rework'))}</b><p>${esc(T6('So much changed that everyone starts fresh: your stats, rank, level and coins have been reset. Skins and items you own stay yours.', 'So viel hat sich geändert, dass alle neu starten: deine Stats, dein Rang, dein Level und deine Münzen wurden zurückgesetzt. Skins und Items, die du besitzt, bleiben deine.'))}</p></div></div>
+      <ul>${pts.map((p, i) => `<li style="--i:${i}">${esc(p)}</li>`).join('')}</ul>
+      <div class="rw-gift"><span>${esc(T6('As a thank you for playing before', 'Als Dankeschön, weil du schon vorher gespielt hast'))}</span><b>${COIN} ${fmtInt(gift)}</b></div>
+      <button class="btn big gold" id="rwGo">${esc(T6('Claim 10,000 coins', '10.000 Münzen abholen'))}</button></div>`, { kind: 'rework', onClose: () => claim() });
+    m.classList.add('rw11-w');
+    let done = false;
+    const claim = (btn) => { if (done) return; done = true; const n = Store.d.rwGift | 0; Store.d.rwGift = 0; Store.d.coins += n; Store.save(); V11.noFly = true; setTimeout(() => { Joy.coins(n, btn || null); V11.noFly = false; try { Menus.refreshCoins(); } catch (e) { } }, 380); };
+    m.querySelector('#rwGo').onclick = (e) => { const b = e.currentTarget; const r = b.getBoundingClientRect(); const ghost = { getBoundingClientRect: () => r }; claim(ghost); Menus.close(); };
+  };
+  setTimeout(show, 1500);
+}
+// every window: its content arrives line by line the moment it opens
+{
+  const w = $('#modalWrap');
+  if (w) new MutationObserver(() => {
+    if (w.classList.contains('hidden')) return;
+    const m = $('#modal'); if (!m) return;
+    m.classList.remove('v11-new'); void m.offsetWidth; m.classList.add('v11-new');
+    clearTimeout(V11._mt); V11._mt = setTimeout(() => m.classList.remove('v11-new'), 750);
+  }).observe(w, { attributes: true, attributeFilter: ['class'] });
+}
+
+// the HUD slides in when the curtain lifts
+{
+  const l0 = NL.land.bind(NL);
+  NL.land = function () {
+    const k = this.kind, out = l0();
+    if (k !== 'menu') setTimeout(() => { const h = document.documentElement; h.classList.remove('v11-hudin'); void h.offsetWidth; h.classList.add('v11-hudin'); setTimeout(() => h.classList.remove('v11-hudin'), 1600); }, 560);
+    return out;
+  };
+}
 // start right away (the script sits at the end of <body>, the DOM is ready) — don't wait for fonts
 BOOT.watch = setTimeout(() => { if (!BOOT.done) bootFail('Loading is taking unusually long.', true); }, 20000);
 try { App.boot().catch(e => bootFail(e && e.message ? e.message : String(e))); } catch (e) { bootFail(e && e.message ? e.message : String(e)); }
 
+</script>
+<script>
+// the game script starts only after the loading screen is on screen, so the spinning logo shows from the very first frame
+(function () {
+  var go = function () {
+    var s = document.getElementById('nfMain'); if (!s) return;
+    var e = document.createElement('script'); e.text = s.textContent; s.parentNode.removeChild(s); document.body.appendChild(e);
+  };
+  var raf = window.requestAnimationFrame || function (f) { return setTimeout(f, 16); };
+  raf(function () { raf(function () { setTimeout(go, 20); }); });
+})();
 </script>
 </body>
 </html>
