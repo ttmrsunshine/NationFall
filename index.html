@@ -5681,7 +5681,7 @@ html.nf-modal #m9 .m9-list, html.nf-modal #m9 .m9-promo, html.nf-modal #m9 .m9-t
   .m9-tile { width: 44px; height: 44px; } .m9-title { font-size: 32px; }
   .m9-list { top: calc(72px + var(--safe-t, 0px)); left: calc(24px + var(--safe-l, 0px)); flex-direction: row; gap: 34px; }
   .m9-l { font-size: 17px; } .m9-g:first-child .m9-it:first-child .m9-l { font-size: 20px; }
-  .m9-it small { font-size: 11px; max-width: 230px; }
+  .m9-it small { font-size: 11px; max-width: 380px; }
   .m9-top { top: calc(16px + var(--safe-t, 0px)); right: calc(16px + var(--safe-r, 0px)); gap: 12px; }
   .m9-promo { width: 150px; right: calc(16px + var(--safe-r, 0px)); bottom: calc(14px + var(--safe-b, 0px)); } .m9-pr-img { height: 58px; } .m9-pr-img canvas { width: 44px !important; height: 44px !important; }
   .m9-pr-t { padding: 6px 8px 8px; } .m9-pr-t b { font-size: 13px; } .m9-pr-t em { font-size: 8.5px; } .m9-pr-t small { display: none; } .m9-clock b { font-size: 9.5px; padding: 3px 0; }
@@ -5696,6 +5696,112 @@ html.nf-modal #m9 .m9-list, html.nf-modal #m9 .m9-promo, html.nf-modal #m9 .m9-t
   .m9-foot { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .m9-vhs::before, .m9-vhs::after { animation: none; } }
+/* ============================================================================
+   v10 — the play sub menu, a list that always fits, a spinning tile while loading, a loading screen
+   between menu and match, and more small motion everywhere
+   ============================================================================ */
+/* ---------- opening: the tile spins while the packages load ---------- */
+.v9-tile { width: 28px; height: 28px; }
+.v9-spin { display: block; width: 100%; height: 100%; will-change: transform; animation: v10spin 1.15s cubic-bezier(.65, 0, .35, 1) infinite; }
+.v9-spin svg { width: 100%; height: 100%; display: block; }
+@keyframes v10spin { 0% { transform: rotate(0deg); } 78%, 100% { transform: rotate(360deg); } }
+.v9-lt { font: 500 12px/1 var(--f); color: #9aa1ad; min-width: 190px; transition: opacity .25s ease-out, transform .25s ease-out; }
+.v9-lt b { color: #e6e9ef; font-weight: 700; }
+.v9-lt.swap { opacity: 0; transform: translateY(-3px); }
+.v9-ld { gap: 12px; }
+
+/* ---------- the menu list: sizes follow --k so it always fits ---------- */
+.m9-list { --k: 1; top: calc(140px + var(--safe-t, 0px)); gap: calc(18px * var(--k)); }
+.m9-l { font-size: calc(21px * var(--k)); }
+.m9-g:first-child .m9-it:first-child .m9-l { font-size: calc(30px * var(--k)); }
+:is(.m9-list[data-view="play"], .m9-list[data-view="online"]) .m9-big .m9-l { font-size: calc(28px * var(--k)) !important; color: #e8ebf0; }
+:is(.m9-list[data-view="play"], .m9-list[data-view="online"]) .m9-big .m9-it { margin-bottom: calc(6px * var(--k)); }
+.m9-it small { font-size: calc(12.5px * max(var(--k), .86)); }
+:is(.m9-list[data-view="play"], .m9-list[data-view="online"]) .m9-big .m9-it small { font-size: calc(13px * max(var(--k), .86)); color: #9aa1ad; }
+.m9-it .m9-l::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .3s cubic-bezier(.16, 1, .3, 1); opacity: .5; }
+@media (hover: hover) { .m9-it:hover .m9-l::after { transform: scaleX(1); } }
+.m9-it.hit .m9-l { animation: v10hit .35s ease-out; }
+@keyframes v10hit { 0% { color: #fff; text-shadow: 2px 0 rgba(255,60,60,.7), -2px 0 rgba(60,200,255,.7); } 100% { text-shadow: none; } }
+.m9-it.rk .m9-l { color: #f3d27a !important; }
+.m9-crumb { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; background: none; border: 0; padding: 2px 0; margin-bottom: calc(4px * var(--k)); color: #8d939e; font: 600 calc(14px * max(var(--k), .86))/1 var(--f); cursor: pointer; transition: color .15s, transform .2s cubic-bezier(.16, 1, .3, 1); }
+.m9-crumb i { font-style: normal; font-size: 1.3em; transition: transform .2s cubic-bezier(.16, 1, .3, 1); }
+.m9-crumb:hover { color: #fff; } .m9-crumb:hover i { transform: translateX(-4px); }
+/* switching lists */
+.m9-list.out .m9-it, .m9-list.out .m9-crumb { animation: v10out .19s cubic-bezier(.5, 0, .75, 0) both !important; }
+.m9-list.out .m9-g:nth-child(2) .m9-it, .m9-list.out .m9-g:nth-child(3) .m9-it { animation-delay: .03s !important; }
+@keyframes v10out { to { opacity: 0; transform: translateX(-22px); filter: blur(2px); } }
+.m9-list.in .m9-it, .m9-list.in .m9-crumb { animation: v9item .46s cubic-bezier(.16, 1, .3, 1) both; }
+.m9-list.in .m9-crumb { animation-delay: 0s; }
+.m9-list.in .m9-it:nth-child(1) { animation-delay: .04s; } .m9-list.in .m9-it:nth-child(2) { animation-delay: .09s; }
+.m9-list.in .m9-it:nth-child(3) { animation-delay: .14s; } .m9-list.in .m9-it:nth-child(4) { animation-delay: .19s; }
+.m9-list.in .m9-g + .m9-g .m9-it:nth-child(1) { animation-delay: .22s; } .m9-list.in .m9-g + .m9-g .m9-it:nth-child(2) { animation-delay: .26s; }
+.m9-list.in .m9-g + .m9-g + .m9-g .m9-it { animation-delay: .3s; }
+/* the credit line never covers a button */
+.m9-foot { pointer-events: none !important; z-index: -1; } .m9-foot a { pointer-events: auto; }
+
+/* ---------- the logo in the corner sways a little; tap it and it spins ---------- */
+.m9-tile { cursor: pointer; }
+.m9-tw { display: block; width: 100%; height: 100%; }
+html.v9-in .m9-tw { animation: v10sway 7s 2.5s ease-in-out infinite; }
+@keyframes v10sway { 0%, 100% { transform: rotate(0deg) translateY(0); } 30% { transform: rotate(-4deg) translateY(-2px); } 60% { transform: rotate(3deg) translateY(1px); } }
+.m9-tile.spin .m9-tw { animation: v10spin2 .8s cubic-bezier(.3, 0, .2, 1); }
+@keyframes v10spin2 { from { transform: rotate(0deg) scale(1); } 50% { transform: rotate(200deg) scale(1.12); } to { transform: rotate(360deg) scale(1); } }
+/* the name types itself after the tile has landed, with a caret that blinks out */
+html.v9-in .m9-title span { animation: v10type .01s steps(1) both; animation-delay: calc(.2s + var(--i) * .055s); }
+@keyframes v10type { from { opacity: 0; } to { opacity: 1; } }
+.m9-caret { display: inline-block; width: 4px; height: .82em; margin-left: 4px; align-self: center; background: #fff; opacity: 0; }
+html.v9-in .m9-caret { animation: v10caret 1.6s .2s steps(1) both; }
+@keyframes v10caret { 0%, 20%, 40%, 60% { opacity: 1; } 10%, 30%, 50%, 70%, 100% { opacity: 0; } }
+
+/* ---------- static bursts tear the picture for a moment ---------- */
+#m9.glitch .m9-head { animation: v10tear .26s steps(3) both; }
+#m9.glitch .m9-list { animation: v10tear2 .26s steps(3) both; }
+#m9.glitch .m9-title { text-shadow: 3px 0 rgba(255,40,70,.75), -3px 0 rgba(40,210,255,.75); }
+@keyframes v10tear { 0% { transform: translateX(-6px); clip-path: inset(0 0 40% 0); } 33% { transform: translateX(5px); clip-path: inset(30% 0 0 0); } 66% { transform: translateX(-2px); clip-path: none; } 100% { transform: none; } }
+@keyframes v10tear2 { 0% { transform: translateX(4px); } 50% { transform: translateX(-3px); } 100% { transform: none; } }
+
+/* ---------- promo card: a slow shine, the seconds flip ---------- */
+.m9-promo { overflow: hidden; }
+.m9-shine { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.16) 50%, transparent 60%); transform: translateX(-120%); animation: v10shine 6s 3s ease-in-out infinite; }
+@keyframes v10shine { 0%, 70% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
+.m9-clock b.tk { animation: v10tick .32s cubic-bezier(.16, 1, .3, 1); }
+@keyframes v10tick { from { transform: translateY(-40%); opacity: .3; } to { transform: none; opacity: 1; } }
+html.v9-in .m9-promo .m9-pr-img canvas { animation: v10float 4s ease-in-out infinite; }
+@keyframes v10float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-4px) rotate(-2deg); } }
+
+/* ---------- windows switch on like an old screen ---------- */
+html.v9.inmenu #modal:not(.hidden) { animation: v10crt .32s cubic-bezier(.16, 1, .3, 1) both !important; }
+@keyframes v10crt { 0% { transform: scale(1, .02); filter: brightness(3); opacity: .6; } 45% { transform: scale(1, 1.02); filter: brightness(1.3); opacity: 1; } 100% { transform: none; filter: none; } }
+
+/* ---------- the loading screen between menu and match ---------- */
+#nfLoad { position: fixed; inset: 0; z-index: 9990; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; opacity: 0; pointer-events: none; transition: opacity .18s ease-out; font-family: var(--f); }
+#nfLoad.in { opacity: 1; pointer-events: auto; }
+#nfLoad.hidden { display: none; }
+#nfLoad.done { opacity: 0; transition: opacity .45s .12s ease-out; pointer-events: none; }
+#nfLoad .nl-vhs { position: absolute; inset: 0; pointer-events: none; opacity: .5; background: repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px); }
+#nfLoad .nl-c { display: flex; align-items: center; gap: 12px; }
+#nfLoad .nl-tile { width: 28px; height: 28px; display: block; }
+#nfLoad .nl-spin { display: block; width: 100%; height: 100%; will-change: transform; animation: v10spin 1.15s cubic-bezier(.65, 0, .35, 1) infinite; }
+#nfLoad .nl-spin svg { width: 100%; height: 100%; display: block; }
+#nfLoad .nl-t { font: 500 12px/1 var(--f); color: #9aa1ad; min-width: 170px; transition: opacity .2s, transform .2s; }
+#nfLoad .nl-t b { color: #e6e9ef; font-weight: 700; }
+#nfLoad .nl-t.swap { opacity: 0; transform: translateY(-3px); }
+#nfLoad .nl-map { margin: 14px 0 0; font: 700 11px/1 var(--f); letter-spacing: .14em; text-transform: uppercase; color: #5e6470; min-height: 11px; }
+#nfLoad .nl-tip { position: absolute; left: 0; right: 0; bottom: calc(40px + var(--safe-b, 0px)); margin: 0; text-align: center; font: 500 12px/1.4 var(--f); color: #6e7480; padding: 0 24px; }
+#nfLoad.in .nl-c { animation: v9fadein .35s .05s ease-out both; opacity: 0; }
+#nfLoad.done .nl-c { transform: scale(.9); transition: transform .4s ease-in; }
+#nlStatic { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; opacity: 0; mix-blend-mode: screen; pointer-events: none; }
+#nlStatic.on { opacity: .35; }
+
+/* phone landscape: the list sits in columns, the sub lists too */
+@media (max-height: 600px) {
+  .m9-list { top: calc(70px + var(--safe-t, 0px)); }
+  .m9-list[data-view="play"], .m9-list[data-view="online"] { flex-direction: column; gap: calc(10px * var(--k)); }
+  :is(.m9-list[data-view="play"], .m9-list[data-view="online"]) .m9-big .m9-l { font-size: calc(22px * var(--k)) !important; }
+  .m9-g:first-child .m9-it:first-child .m9-l { font-size: calc(22px * var(--k)); }
+  .m9-l { font-size: calc(17px * var(--k)); }
+}
+@media (prefers-reduced-motion: reduce) { .v9-spin, #nfLoad .nl-spin, .m9-tw, .m9-shine { animation: none !important; } }
 </style>
 </head>
 <body>
@@ -5705,7 +5811,7 @@ html.nf-modal #m9 .m9-list, html.nf-modal #m9 .m9-promo, html.nf-modal #m9 .m9-t
 
 <!-- loading -->
 <div id="loading" class="v8">
-  <div class="v9-ld"><span class="v9-tile" id="v9T"><svg class="nf-tile" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="nfv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient><clipPath id="nfc"><rect width="64" height="64" rx="11"/></clipPath></defs><g clip-path="url(#nfc)"><rect width="64" height="64" fill="#0d1118"/><rect x="0" y="0" width="8" height="8" fill="#d9962f"/><rect x="8" y="0" width="8" height="8" fill="#d9962f"/><rect x="16" y="0" width="8" height="8" fill="#d9962f"/><rect x="24" y="0" width="8" height="8" fill="#2c9c8f"/><rect x="32" y="0" width="8" height="8" fill="#2c9c8f"/><rect x="40" y="0" width="8" height="8" fill="#2c9c8f"/><rect x="48" y="0" width="8" height="8" fill="#2c9c8f"/><rect x="56" y="0" width="8" height="8" fill="#2c9c8f"/><rect x="0" y="8" width="8" height="8" fill="#d9962f"/><rect x="8" y="8" width="8" height="8" fill="#d9962f"/><rect x="16" y="8" width="8" height="8" fill="#d9962f"/><rect x="24" y="8" width="8" height="8" fill="#2c9c8f"/><rect x="32" y="8" width="8" height="8" fill="#2c9c8f"/><rect x="40" y="8" width="8" height="8" fill="#2c9c8f"/><rect x="48" y="8" width="8" height="8" fill="#c4473d"/><rect x="56" y="8" width="8" height="8" fill="#c4473d"/><rect x="0" y="16" width="8" height="8" fill="#d9962f"/><rect x="8" y="16" width="8" height="8" fill="#d9962f"/><rect x="16" y="16" width="8" height="8" fill="#d9962f"/><rect x="24" y="16" width="8" height="8" fill="#d9962f"/><rect x="32" y="16" width="8" height="8" fill="#2c9c8f"/><rect x="40" y="16" width="8" height="8" fill="#2c9c8f"/><rect x="48" y="16" width="8" height="8" fill="#c4473d"/><rect x="56" y="16" width="8" height="8" fill="#c4473d"/><rect x="0" y="24" width="8" height="8" fill="#3b5aa0"/><rect x="8" y="24" width="8" height="8" fill="#d9962f"/><rect x="16" y="24" width="8" height="8" fill="#d9962f"/><rect x="24" y="24" width="8" height="8" fill="#d9962f"/><rect x="32" y="24" width="8" height="8" fill="#2c9c8f"/><rect x="40" y="24" width="8" height="8" fill="#c4473d"/><rect x="48" y="24" width="8" height="8" fill="#c4473d"/><rect x="56" y="24" width="8" height="8" fill="#c4473d"/><rect x="0" y="32" width="8" height="8" fill="#3b5aa0"/><rect x="8" y="32" width="8" height="8" fill="#3b5aa0"/><rect x="16" y="32" width="8" height="8" fill="#d9962f"/><rect x="24" y="32" width="8" height="8" fill="#d9962f"/><rect x="32" y="32" width="8" height="8" fill="#c4473d"/><rect x="40" y="32" width="8" height="8" fill="#c4473d"/><rect x="48" y="32" width="8" height="8" fill="#c4473d"/><rect x="56" y="32" width="8" height="8" fill="#c4473d"/><rect x="0" y="40" width="8" height="8" fill="#3b5aa0"/><rect x="8" y="40" width="8" height="8" fill="#3b5aa0"/><rect x="16" y="40" width="8" height="8" fill="#3b5aa0"/><rect x="24" y="40" width="8" height="8" fill="#3b5aa0"/><rect x="32" y="40" width="8" height="8" fill="#c4473d"/><rect x="40" y="40" width="8" height="8" fill="#c4473d"/><rect x="48" y="40" width="8" height="8" fill="#c4473d"/><rect x="56" y="40" width="8" height="8" fill="#c4473d"/><rect x="0" y="48" width="8" height="8" fill="#3b5aa0"/><rect x="8" y="48" width="8" height="8" fill="#3b5aa0"/><rect x="16" y="48" width="8" height="8" fill="#3b5aa0"/><rect x="24" y="48" width="8" height="8" fill="#3b5aa0"/><rect x="32" y="48" width="8" height="8" fill="#3b5aa0"/><rect x="40" y="48" width="8" height="8" fill="#c4473d"/><rect x="48" y="48" width="8" height="8" fill="#c4473d"/><rect x="56" y="48" width="8" height="8" fill="#c4473d"/><rect x="0" y="56" width="8" height="8" fill="#3b5aa0"/><rect x="8" y="56" width="8" height="8" fill="#3b5aa0"/><rect x="16" y="56" width="8" height="8" fill="#3b5aa0"/><rect x="24" y="56" width="8" height="8" fill="#3b5aa0"/><rect x="32" y="56" width="8" height="8" fill="#3b5aa0"/><rect x="40" y="56" width="8" height="8" fill="#3b5aa0"/><rect x="48" y="56" width="8" height="8" fill="#c4473d"/><rect x="56" y="56" width="8" height="8" fill="#c4473d"/><path d="M24 0v8M48 8h8M56 8h8M24 8v8M24 16h8M48 8v8M0 24h8M32 16v8M48 16v8M40 24h8M8 24v8M8 32h8M32 24v8M40 24v8M32 32h8M16 32v8M16 40h8M32 32v8M24 40h8M32 40v8M32 48h8M40 48v8M40 56h8M48 56v8" stroke="#0b0f16" stroke-width="1.6" fill="none" opacity=".75"/><path d="M8 0v64M0 8h64M16 0v64M0 16h64M24 0v64M0 24h64M32 0v64M0 32h64M40 0v64M0 40h64M48 0v64M0 48h64M56 0v64M0 56h64" stroke="#000" stroke-width=".5" opacity=".18"/><rect width="64" height="64" fill="url(#nfv)"/><text x="32" y="47.5" text-anchor="middle" font-family="Montserrat, Arial Black, sans-serif" font-weight="900" font-size="44" fill="#000" opacity=".35">N</text><text x="32" y="46" text-anchor="middle" font-family="Montserrat, Arial Black, sans-serif" font-weight="900" font-size="44" fill="#fff">N</text></g><rect x=".75" y=".75" width="62.5" height="62.5" rx="10.5" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="1.5"/></svg></span><span class="v9-lt" id="v9Lt">loading… 0/173</span></div>
+  <div class="v9-ld"><span class="v9-tile" id="v9T"><span class="v9-spin" id="v9S"><svg class="nf-tile" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="nfv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient><clipPath id="nfc"><rect width="64" height="64" rx="11"/></clipPath></defs><g clip-path="url(#nfc)"><rect width="64" height="64" fill="#0d1118"/><rect x="0" y="0" width="8" height="8" fill="#d9962f"/><rect x="8" y="0" width="8" height="8" fill="#d9962f"/><rect x="16" y="0" width="8" height="8" fill="#d9962f"/><rect x="24" y="0" width="8" height="8" fill="#2c9c8f"/><rect x="32" y="0" width="8" height="8" fill="#2c9c8f"/><rect x="40" y="0" width="8" height="8" fill="#2c9c8f"/><rect x="48" y="0" width="8" height="8" fill="#2c9c8f"/><rect x="56" y="0" width="8" height="8" fill="#2c9c8f"/><rect x="0" y="8" width="8" height="8" fill="#d9962f"/><rect x="8" y="8" width="8" height="8" fill="#d9962f"/><rect x="16" y="8" width="8" height="8" fill="#d9962f"/><rect x="24" y="8" width="8" height="8" fill="#2c9c8f"/><rect x="32" y="8" width="8" height="8" fill="#2c9c8f"/><rect x="40" y="8" width="8" height="8" fill="#2c9c8f"/><rect x="48" y="8" width="8" height="8" fill="#c4473d"/><rect x="56" y="8" width="8" height="8" fill="#c4473d"/><rect x="0" y="16" width="8" height="8" fill="#d9962f"/><rect x="8" y="16" width="8" height="8" fill="#d9962f"/><rect x="16" y="16" width="8" height="8" fill="#d9962f"/><rect x="24" y="16" width="8" height="8" fill="#d9962f"/><rect x="32" y="16" width="8" height="8" fill="#2c9c8f"/><rect x="40" y="16" width="8" height="8" fill="#2c9c8f"/><rect x="48" y="16" width="8" height="8" fill="#c4473d"/><rect x="56" y="16" width="8" height="8" fill="#c4473d"/><rect x="0" y="24" width="8" height="8" fill="#3b5aa0"/><rect x="8" y="24" width="8" height="8" fill="#d9962f"/><rect x="16" y="24" width="8" height="8" fill="#d9962f"/><rect x="24" y="24" width="8" height="8" fill="#d9962f"/><rect x="32" y="24" width="8" height="8" fill="#2c9c8f"/><rect x="40" y="24" width="8" height="8" fill="#c4473d"/><rect x="48" y="24" width="8" height="8" fill="#c4473d"/><rect x="56" y="24" width="8" height="8" fill="#c4473d"/><rect x="0" y="32" width="8" height="8" fill="#3b5aa0"/><rect x="8" y="32" width="8" height="8" fill="#3b5aa0"/><rect x="16" y="32" width="8" height="8" fill="#d9962f"/><rect x="24" y="32" width="8" height="8" fill="#d9962f"/><rect x="32" y="32" width="8" height="8" fill="#c4473d"/><rect x="40" y="32" width="8" height="8" fill="#c4473d"/><rect x="48" y="32" width="8" height="8" fill="#c4473d"/><rect x="56" y="32" width="8" height="8" fill="#c4473d"/><rect x="0" y="40" width="8" height="8" fill="#3b5aa0"/><rect x="8" y="40" width="8" height="8" fill="#3b5aa0"/><rect x="16" y="40" width="8" height="8" fill="#3b5aa0"/><rect x="24" y="40" width="8" height="8" fill="#3b5aa0"/><rect x="32" y="40" width="8" height="8" fill="#c4473d"/><rect x="40" y="40" width="8" height="8" fill="#c4473d"/><rect x="48" y="40" width="8" height="8" fill="#c4473d"/><rect x="56" y="40" width="8" height="8" fill="#c4473d"/><rect x="0" y="48" width="8" height="8" fill="#3b5aa0"/><rect x="8" y="48" width="8" height="8" fill="#3b5aa0"/><rect x="16" y="48" width="8" height="8" fill="#3b5aa0"/><rect x="24" y="48" width="8" height="8" fill="#3b5aa0"/><rect x="32" y="48" width="8" height="8" fill="#3b5aa0"/><rect x="40" y="48" width="8" height="8" fill="#c4473d"/><rect x="48" y="48" width="8" height="8" fill="#c4473d"/><rect x="56" y="48" width="8" height="8" fill="#c4473d"/><rect x="0" y="56" width="8" height="8" fill="#3b5aa0"/><rect x="8" y="56" width="8" height="8" fill="#3b5aa0"/><rect x="16" y="56" width="8" height="8" fill="#3b5aa0"/><rect x="24" y="56" width="8" height="8" fill="#3b5aa0"/><rect x="32" y="56" width="8" height="8" fill="#3b5aa0"/><rect x="40" y="56" width="8" height="8" fill="#3b5aa0"/><rect x="48" y="56" width="8" height="8" fill="#c4473d"/><rect x="56" y="56" width="8" height="8" fill="#c4473d"/><path d="M24 0v8M48 8h8M56 8h8M24 8v8M24 16h8M48 8v8M0 24h8M32 16v8M48 16v8M40 24h8M8 24v8M8 32h8M32 24v8M40 24v8M32 32h8M16 32v8M16 40h8M32 32v8M24 40h8M32 40v8M32 48h8M40 48v8M40 56h8M48 56v8" stroke="#0b0f16" stroke-width="1.6" fill="none" opacity=".75"/><path d="M8 0v64M0 8h64M16 0v64M0 16h64M24 0v64M0 24h64M32 0v64M0 32h64M40 0v64M0 40h64M48 0v64M0 48h64M56 0v64M0 56h64" stroke="#000" stroke-width=".5" opacity=".18"/><rect width="64" height="64" fill="url(#nfv)"/><text x="32" y="47.5" text-anchor="middle" font-family="Montserrat, Arial Black, sans-serif" font-weight="900" font-size="44" fill="#000" opacity=".35">N</text><text x="32" y="46" text-anchor="middle" font-family="Montserrat, Arial Black, sans-serif" font-weight="900" font-size="44" fill="#fff">N</text></g><rect x=".75" y=".75" width="62.5" height="62.5" rx="10.5" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="1.5"/></svg></span></span><span class="v9-lt" id="v9Lt">loading packages <b>0</b>/1762</span></div>
   <div class="logo big"><span class="lw" data-t="NATIONFALL">NATIONFALL</span></div>
   <div class="loadbar"><i id="loadfill"></i></div>
   <div id="loadtxt">Loading the world map…</div>
@@ -5878,7 +5984,7 @@ const MAPS=[{"id":"world","name":"World","desc":"The classic. 72 nations fight f
 //  only + - * / Math.sqrt Math.floor Math.imul and integer ops. No Math.random,
 //  no Math.pow/sin/cos/exp/log/hypot inside the simulation.
 // ============================================================================
-const VERSION = 'sf-9.0.0';
+const VERSION = 'sf-10.0.0';
 // pacing: shorter matches run a faster economy so a 10-minute game still feels complete
 const TIME_LIMITS = [300, 600, 900, 1200, 1800, 2700];
 const PACE = (sec) => 1;   // normal speed for every match length (short matches used to run faster: too hectic)
@@ -16201,7 +16307,7 @@ const App = {
     UI.init();
     try { if (document.fonts && document.fonts.load) { document.fonts.load('800 20px Montserrat'); document.fonts.load('600 14px Montserrat'); } } catch (e) { }
     this.setLoad(10, 'Preparing graphics…');
-    await new Promise(r => setTimeout(r, 0));
+    await new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
     this.r = new Renderer($('#gl'), $('#ov'), { force2d: this.safe || NET_Q.has('2d') });
     this.r.quality = Store.d.quality; this.r.showNames = Store.d.names; this.r.showIcons = Store.d.icons;
     this.r.resize();
@@ -16222,11 +16328,11 @@ const App = {
     try { Audio2.init(); if (Audio2.ctx) Audio2.ctx.onstatechange = () => { if (Audio2.ctx.state === 'running') unlock(); }; } catch (e) { }
     // no "tap for sound" hint: if the browser blocks autoplay, the music simply starts with the first tap, click or key
     this.setLoad(35, 'Unpacking the world map…');
-    await new Promise(r => setTimeout(r, 0));
+    await new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
     const map = await loadMap('world');
     mark('map');
     this.setLoad(70, 'Placing nations…');
-    await new Promise(r => setTimeout(r, 0));
+    await new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
     this.demo = this.newDemo(map);
     mark('demo');
     this.setLoad(100, 'Ready');
@@ -20149,7 +20255,7 @@ const V6 = {
   const c0 = UIS.calc.bind(UIS);
   UIS.calc = function () {
     const W = innerWidth, H = innerHeight, z = c0();
-    if (z === 1 && Math.min(W, H) >= 700 && Math.max(W, H) <= 1600) return Math.max(0.8, Math.round(0.86 * (this.MULT[Store.d.uiSize] || 1) * 100) / 100);
+    if (z === 1 && Math.max(W, H) <= 1600 && (Math.min(W, H) >= 700 || (Math.min(W, H) >= 600 && Math.max(W, H) >= 960))) return Math.max(0.8, Math.round(0.86 * (this.MULT[Store.d.uiSize] || 1) * 100) / 100);
     return z;
   };
 }
@@ -20234,44 +20340,73 @@ const Intro = {
 }
 
 // ============================================================================
-//  v9.0 — opening and menu after nico's nextbots: black screen, a small tile with "loading… 151/173",
-//  "complete", the tile tilts, tumbles into the corner and becomes the logo; the menu is a quiet text
-//  list over the darkened, living map with a little VHS static. New logo: a piece of the game's own map.
+//  v9/v10 — opening and menu after nico's nextbots: black screen, the tile spins while "loading packages
+//  n/1762" counts up, "complete", the tile tilts and tumbles into the corner and becomes the logo, the name
+//  types itself. The menu is a quiet text list; "play" opens ranked / normal / online.
 // ============================================================================
 const NF_TILE = `<svg class="nf-tile" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="nfv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient><clipPath id="nfc"><rect width="64" height="64" rx="11"/></clipPath></defs><g clip-path="url(#nfc)"><rect width="64" height="64" fill="#0d1118"/><rect x="0" y="0" width="8" height="8" fill="#d9962f"/><rect x="8" y="0" width="8" height="8" fill="#d9962f"/><rect x="16" y="0" width="8" height="8" fill="#d9962f"/><rect x="24" y="0" width="8" height="8" fill="#2c9c8f"/><rect x="32" y="0" width="8" height="8" fill="#2c9c8f"/><rect x="40" y="0" width="8" height="8" fill="#2c9c8f"/><rect x="48" y="0" width="8" height="8" fill="#2c9c8f"/><rect x="56" y="0" width="8" height="8" fill="#2c9c8f"/><rect x="0" y="8" width="8" height="8" fill="#d9962f"/><rect x="8" y="8" width="8" height="8" fill="#d9962f"/><rect x="16" y="8" width="8" height="8" fill="#d9962f"/><rect x="24" y="8" width="8" height="8" fill="#2c9c8f"/><rect x="32" y="8" width="8" height="8" fill="#2c9c8f"/><rect x="40" y="8" width="8" height="8" fill="#2c9c8f"/><rect x="48" y="8" width="8" height="8" fill="#c4473d"/><rect x="56" y="8" width="8" height="8" fill="#c4473d"/><rect x="0" y="16" width="8" height="8" fill="#d9962f"/><rect x="8" y="16" width="8" height="8" fill="#d9962f"/><rect x="16" y="16" width="8" height="8" fill="#d9962f"/><rect x="24" y="16" width="8" height="8" fill="#d9962f"/><rect x="32" y="16" width="8" height="8" fill="#2c9c8f"/><rect x="40" y="16" width="8" height="8" fill="#2c9c8f"/><rect x="48" y="16" width="8" height="8" fill="#c4473d"/><rect x="56" y="16" width="8" height="8" fill="#c4473d"/><rect x="0" y="24" width="8" height="8" fill="#3b5aa0"/><rect x="8" y="24" width="8" height="8" fill="#d9962f"/><rect x="16" y="24" width="8" height="8" fill="#d9962f"/><rect x="24" y="24" width="8" height="8" fill="#d9962f"/><rect x="32" y="24" width="8" height="8" fill="#2c9c8f"/><rect x="40" y="24" width="8" height="8" fill="#c4473d"/><rect x="48" y="24" width="8" height="8" fill="#c4473d"/><rect x="56" y="24" width="8" height="8" fill="#c4473d"/><rect x="0" y="32" width="8" height="8" fill="#3b5aa0"/><rect x="8" y="32" width="8" height="8" fill="#3b5aa0"/><rect x="16" y="32" width="8" height="8" fill="#d9962f"/><rect x="24" y="32" width="8" height="8" fill="#d9962f"/><rect x="32" y="32" width="8" height="8" fill="#c4473d"/><rect x="40" y="32" width="8" height="8" fill="#c4473d"/><rect x="48" y="32" width="8" height="8" fill="#c4473d"/><rect x="56" y="32" width="8" height="8" fill="#c4473d"/><rect x="0" y="40" width="8" height="8" fill="#3b5aa0"/><rect x="8" y="40" width="8" height="8" fill="#3b5aa0"/><rect x="16" y="40" width="8" height="8" fill="#3b5aa0"/><rect x="24" y="40" width="8" height="8" fill="#3b5aa0"/><rect x="32" y="40" width="8" height="8" fill="#c4473d"/><rect x="40" y="40" width="8" height="8" fill="#c4473d"/><rect x="48" y="40" width="8" height="8" fill="#c4473d"/><rect x="56" y="40" width="8" height="8" fill="#c4473d"/><rect x="0" y="48" width="8" height="8" fill="#3b5aa0"/><rect x="8" y="48" width="8" height="8" fill="#3b5aa0"/><rect x="16" y="48" width="8" height="8" fill="#3b5aa0"/><rect x="24" y="48" width="8" height="8" fill="#3b5aa0"/><rect x="32" y="48" width="8" height="8" fill="#3b5aa0"/><rect x="40" y="48" width="8" height="8" fill="#c4473d"/><rect x="48" y="48" width="8" height="8" fill="#c4473d"/><rect x="56" y="48" width="8" height="8" fill="#c4473d"/><rect x="0" y="56" width="8" height="8" fill="#3b5aa0"/><rect x="8" y="56" width="8" height="8" fill="#3b5aa0"/><rect x="16" y="56" width="8" height="8" fill="#3b5aa0"/><rect x="24" y="56" width="8" height="8" fill="#3b5aa0"/><rect x="32" y="56" width="8" height="8" fill="#3b5aa0"/><rect x="40" y="56" width="8" height="8" fill="#3b5aa0"/><rect x="48" y="56" width="8" height="8" fill="#c4473d"/><rect x="56" y="56" width="8" height="8" fill="#c4473d"/><path d="M24 0v8M48 8h8M56 8h8M24 8v8M24 16h8M48 8v8M0 24h8M32 16v8M48 16v8M40 24h8M8 24v8M8 32h8M32 24v8M40 24v8M32 32h8M16 32v8M16 40h8M32 32v8M24 40h8M32 40v8M32 48h8M40 48v8M40 56h8M48 56v8" stroke="#0b0f16" stroke-width="1.6" fill="none" opacity=".75"/><path d="M8 0v64M0 8h64M16 0v64M0 16h64M24 0v64M0 24h64M32 0v64M0 32h64M40 0v64M0 40h64M48 0v64M0 48h64M56 0v64M0 56h64" stroke="#000" stroke-width=".5" opacity=".18"/><rect width="64" height="64" fill="url(#nfv)"/><text x="32" y="47.5" text-anchor="middle" font-family="Montserrat, Arial Black, sans-serif" font-weight="900" font-size="44" fill="#000" opacity=".35">N</text><text x="32" y="46" text-anchor="middle" font-family="Montserrat, Arial Black, sans-serif" font-weight="900" font-size="44" fill="#fff">N</text></g><rect x=".75" y=".75" width="62.5" height="62.5" rx="10.5" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="1.5"/></svg>`;
 const V9 = {
-  el: null,
+  el: null, view: 'main', PK: 1762,
   T(en, de) { return T6(en, de); },
-  // ---------------------------------------------------------------- the opening
-  introProgress(p) {
-    const t = document.getElementById('v9Lt'); if (!t || Intro.ran) return;
-    t.textContent = `${this.T('loading', 'lädt')}… ${Math.round(clamp(p, 0, 100) / 100 * 173)}/173`;
+  // ---------------------------------------------------------------- the opening: a counter that never sits still
+  ld: { shown: 0, target: 0, t0: 0, fin: false, raf: 0, cb: null },
+  introStart() {
+    const L = this.ld; if (L.raf) return; L.t0 = performance.now();
+    const step = (t) => {
+      const el = document.getElementById('v9Lt');
+      if (!L.fin) L.target = Math.min(this.PK * 0.9, Math.max(L.target, L.target + 2.2));   // creeps on its own while the game loads
+      else L.target = this.PK;
+      const sp = L.fin ? 0.16 : 0.07;
+      L.shown += Math.max(L.fin ? 9 : 0.6, (L.target - L.shown) * sp);
+      if (L.shown > L.target) L.shown = L.target;
+      if (el && !Intro.done9) el.innerHTML = `loading packages <b>${Math.round(L.shown)}</b>/${this.PK}`;
+      if (L.fin && L.shown >= this.PK && performance.now() - L.t0 > 1300) { L.raf = 0; const cb = L.cb; L.cb = null; if (cb) cb(); return; }
+      L.raf = requestAnimationFrame(step);
+    };
+    L.raf = requestAnimationFrame(step);
   },
+  introProgress(p) { const L = this.ld; L.target = Math.max(L.target, clamp(p, 0, 100) / 100 * this.PK * 0.9); this.introStart(); },
   introOutro() {
     Intro.ran = true;
-    const L = document.getElementById('loading'), tile = document.getElementById('v9T'), lt = document.getElementById('v9Lt'), h = document.documentElement;
+    const L = document.getElementById('loading'); if (L) L.classList.add('v8-run');
     this.render();
-    if (!L || !tile || Intro.reduce()) { if (L) { L.classList.add('v8-done'); setTimeout(() => L.classList.add('hidden'), 400); } h.classList.add('v9-in'); return; }
-    L.classList.add('v8-run');
-    lt.textContent = this.T('complete', 'fertig');
+    this.ld.fin = true; this.introStart();
+    this.ld.cb = () => this.introLand();
+  },
+  // the spinning tile slows to rest, says "complete", tilts and tumbles into the corner where it becomes the logo
+  introLand() {
+    Intro.done9 = true;
+    const L = document.getElementById('loading'), tile = document.getElementById('v9T'), spin = document.getElementById('v9S'), lt = document.getElementById('v9Lt'), h = document.documentElement;
+    if (!L || !tile || Intro.reduce()) { if (L) { L.classList.add('v8-done'); setTimeout(() => { L.classList.remove('v8-run'); L.classList.add('hidden'); }, 450); } h.classList.add('v9-in'); return; }
+    // stop the spin where it is and let it roll on to the next full turn
+    if (spin) {
+      let a = 0; try { const m = new DOMMatrix(getComputedStyle(spin).transform); a = Math.atan2(m.b, m.a) * 180 / Math.PI; } catch (e) { }
+      if (a < 0) a += 360;
+      spin.style.animation = 'none'; spin.style.transform = `rotate(${a}deg)`; void spin.offsetWidth;
+      spin.style.transition = 'transform .5s cubic-bezier(.2, .8, .3, 1)'; spin.style.transform = 'rotate(360deg)';
+    }
+    lt.classList.add('swap'); setTimeout(() => { lt.textContent = 'complete'; lt.classList.remove('swap'); }, 140);
     const tgt = document.getElementById('m9Tile'), z = UIS.z || 1;
     const a = tile.getBoundingClientRect();
     let dx = 0, dy = -200, sc = 3;
     if (tgt) { const b = tgt.getBoundingClientRect(); if (b.width > 4) { dx = (b.left + b.width / 2) - (a.left + a.width / 2); dy = (b.top + b.height / 2) - (a.top + a.height / 2); sc = b.width / a.width; } }
     tile.style.setProperty('--dx', dx / z + 'px'); tile.style.setProperty('--dy', dy / z + 'px'); tile.style.setProperty('--sc', sc);
-    setTimeout(() => lt.classList.add('out'), 650);
-    setTimeout(() => tile.classList.add('tilt'), 800);
-    setTimeout(() => { tile.classList.add('fly'); try { Audio2.play('whoosh'); } catch (e) { } }, 1250);
-    setTimeout(() => { h.classList.add('v9-in'); this.static(380); L.classList.add('v9-bg-out'); }, 1960);
-    setTimeout(() => { L.classList.remove('v8-run'); L.classList.add('hidden'); }, 2500);
+    setTimeout(() => lt.classList.add('out'), 700);
+    setTimeout(() => tile.classList.add('tilt'), 760);
+    setTimeout(() => { tile.classList.add('fly'); try { Audio2.play('whoosh'); } catch (e) { } }, 1180);
+    setTimeout(() => { L.classList.add('v9-bg-out'); this.static(300); }, 1780);
+    setTimeout(() => { h.classList.add('v9-in'); }, 1900);
+    setTimeout(() => { L.classList.remove('v8-run'); L.classList.add('hidden'); }, 2450);
   },
-  // ---------------------------------------------------------------- TV static: a short burst over everything
-  static(ms) {
-    const c = document.getElementById('m9Static'); if (!c || Intro.reduce()) return;
+  // ---------------------------------------------------------------- TV static: a short burst over everything, the picture tears a little
+  static(ms, cv) {
+    const c = cv || document.getElementById('m9Static'); if (!c || Intro.reduce()) return;
     const x = c.getContext('2d'), W = c.width, H = c.height, img = x.createImageData(W, H);
     const end = performance.now() + ms; c.classList.add('on');
+    if (!cv && this.el) { this.el.classList.add('glitch'); clearTimeout(this._gl); this._gl = setTimeout(() => this.el.classList.remove('glitch'), Math.min(ms, 260)); }
     const draw = () => {
-      const d = img.data; for (let i = 0; i < d.length; i += 4) { const v = Math.random() * 255 | 0; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; }
+      const d = img.data;
+      for (let y = 0; y < H; y++) { const band = Math.random() < 0.08 ? 60 : 0; for (let i = y * W * 4, e = i + W * 4; i < e; i += 4) { const v = Math.min(255, (Math.random() * 255 | 0) + band); d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; } }
       x.putImageData(img, 0, 0);
       if (performance.now() < end) requestAnimationFrame(draw); else c.classList.remove('on');
     };
@@ -20282,33 +20417,64 @@ const V9 = {
     const menu = $('#menu'); if (!menu || this.el) return;
     const el = document.createElement('div'); el.id = 'm9';
     el.innerHTML = `<i class="m9-shade"></i><i class="m9-vhs"></i><canvas id="m9Static" width="160" height="90"></canvas>
-      <header class="m9-head"><span class="m9-tile" id="m9Tile">${NF_TILE}</span><h1 class="m9-title notr" id="m9Title"></h1></header>
+      <header class="m9-head"><span class="m9-tile" id="m9Tile"><span class="m9-tw">${NF_TILE}</span></span><h1 class="m9-title notr" id="m9Title"></h1></header>
       <nav class="m9-list notr" id="m9List"></nav>
       <div class="m9-top notr" id="m9Top"></div>
       <button class="m9-promo notr" id="m9Promo"></button>
       <footer class="m9-foot" id="m9Foot"></footer>`;
     menu.appendChild(el); this.el = el;
     const title = 'ationfall';
-    el.querySelector('#m9Title').innerHTML = [...title].map((ch, i) => `<span style="--i:${i}">${ch}</span>`).join('');
+    el.querySelector('#m9Title').innerHTML = [...title].map((ch, i) => `<span style="--i:${i}">${ch}</span>`).join('') + '<i class="m9-caret"></i>';
+    el.querySelector('#m9Tile').addEventListener('click', () => { const t = el.querySelector('#m9Tile'); t.classList.remove('spin'); void t.offsetWidth; t.classList.add('spin'); try { Audio2.play('whoosh'); } catch (e) { } });
     el.addEventListener('click', (e) => {
       const b = e.target.closest('[data-m9]'); if (!b || b.dataset.act) return;
       e.stopPropagation(); Audio2.init(); Audio2.play('click');
+      const it = b.closest('.m9-it'); if (it) { it.classList.remove('hit'); void it.offsetWidth; it.classList.add('hit'); }
       const k = b.dataset.m9, S = Store.d.solo;
-      if (k === 'play') { if (Home.mode().key === 'ranked') Store.d.rkWhere = 'solo'; Home.play(); }
-      else if (k === 'ranked') Ranked.screen();
-      else if (k === 'online') Home.pubPop();
-      else if (k === 'friends') Friends.open();
+      if (k === 'play') this.go('play');
+      else if (k === 'p-online') this.go('online');
+      else if (k === 'back') this.go(this.view === 'online' ? 'play' : 'main');
+      else if (k === 'p-ranked' || k === 'ranked') { Store.d.rkWhere = 'solo'; Ranked.screen(); }
+      else if (k === 'p-normal') { const m = Home.mode(); if (!m || m.cat !== 'bots') { Store.d.hmode = 'classic'; Store.save(); } Home.modeSettings(); }
+      else if (k === 'o-friends') Menus.hostPrivate();
+      else if (k === 'o-code') Menus.joinPrompt();
+      else if (k === 'o-queue') Home.quickPublic(false);
+      else if (k === 'o-list') Home.pubPop();
+      else if (k === 'o-flist' || k === 'friends') Friends.open();
       else if (k === 'pass') Pass.open();
-      else if (k === 'modes') Home.modes();
+      else if (k === 'modes') Home.modes('bots');
       else if (k === 'map') V6.mapPick();
       else if (k === 'diff') { S.difficulty = ((S.difficulty | 0) + 1) % 7; Store.save(); this.render(); }
       else if (k === 'more') Home.modeSettings();
       else if (k === 'event') Season.open();
     });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && App.mode === 'menu' && this.view !== 'main' && $('#modalWrap').classList.contains('hidden')) this.go(this.view === 'online' ? 'play' : 'main'); });
     // a burst of static now and then, like an old screen
     const tick = () => { if (App.mode === 'menu' && !document.hidden && $('#modalWrap').classList.contains('hidden')) this.static(160 + Math.random() * 120); this._st = setTimeout(tick, 9000 + Math.random() * 9000); };
     this._st = setTimeout(tick, 7000);
     setInterval(() => { if (App.mode === 'menu' && !document.hidden) this.promoClock(); }, 1000);
+    addEventListener('resize', () => this.fit());
+  },
+  // switch between the main list and a sub list: the old lines slide away, the new ones come in one by one
+  go(v) {
+    if (this.view === v || this._going) return;
+    const list = document.getElementById('m9List'); if (!list) { this.view = v; return; }
+    this._going = true; list.classList.remove('in'); list.classList.add('out');
+    setTimeout(() => {
+      this.view = v; this._going = false;
+      list.classList.remove('out'); list._h = null; this.render();
+      void list.offsetWidth; list.classList.add('in');
+    }, 190);
+  },
+  // the list always fits the screen: on a short window the letters get a bit smaller instead of running off the bottom
+  fit() {
+    const l = document.getElementById('m9List'); if (!l || App.mode !== 'menu') return;
+    l.style.setProperty('--k', 1);
+    const r = l.getBoundingClientRect(); if (!r.height) return;
+    const foot = document.getElementById('m9Foot'), fr = foot && getComputedStyle(foot).display !== 'none' ? foot.getBoundingClientRect() : null;
+    const bottom = (fr && fr.height ? fr.top : innerHeight) - 12 * (UIS.z || 1);
+    const k = clamp((bottom - r.top) / r.height, 0.58, 1);
+    l.style.setProperty('--k', k.toFixed(3));
   },
   dot(id) { const d = document.getElementById(id); return !!(d && !d.classList.contains('hidden')); },
   promoClock() {
@@ -20316,40 +20482,52 @@ const V9 = {
     const s = Season._cur; if (!s) return;
     const ms = Math.max(0, s.end - Date.now()), d = Math.floor(ms / 864e5), hh = Math.floor(ms % 864e5 / 36e5), mm = Math.floor(ms % 36e5 / 6e4), ss = Math.floor(ms % 6e4 / 1e3);
     const p = (n) => String(n).padStart(2, '0');
-    c.innerHTML = `<b>${p(d)}${this.T('d', 't')}</b><b>${p(hh)}h</b><b>${p(mm)}m</b><b>${p(ss)}s</b>`;
+    const v = [`${p(d)}${this.T('d', 't')}`, `${p(hh)}h`, `${p(mm)}m`, `${p(ss)}s`];
+    if (c.children.length !== 4) c.innerHTML = '<b></b><b></b><b></b><b></b>';
+    v.forEach((t, i) => { const b = c.children[i]; if (b.textContent !== t) { b.textContent = t; b.classList.remove('tk'); void b.offsetWidth; b.classList.add('tk'); } });
+  },
+  listHTML() {
+    const d = Store.d, md = Home.mode() || HOME_MODES[0], S = d.solo, df = clamp(S.difficulty | 0, 0, 6);
+    const map = MAPS.find(m => m.id === S.mapId) || MAPS[0];
+    const lc = (s) => String(s).toLowerCase();
+    const bots = md.cat === 'bots' ? md : HOME_MODES.find(m => m.key === 'classic') || md;
+    const modeName = bots.key === 'classic' ? this.T('classic', 'klassisch') : lc(tr(bots.name));
+    const it = (k, label, sub, dot, act, cls) => `<button class="m9-it${cls ? ' ' + cls : ''}" ${act ? `data-act="${act}"` : `data-m9="${k}"`}><span class="m9-l">${esc(label)}${dot ? '<i class="m9-dot"></i>' : ''}</span>${sub ? `<small>${sub}</small>` : ''}</button>`;
+    const link = (k, txt) => `<u data-m9="${k}">${esc(txt)}</u>`;
+    const back = (txt) => `<button class="m9-crumb" data-m9="back"><i>‹</i>${esc(txt)}</button>`;
+    if (this.view === 'play') {
+      const normSub = `${esc(this.T('vs bots', 'gegen bots'))} · ${link('modes', modeName)} · ${bots.key === 'real' ? '' : link('map', lc(tr(map.name))) + ' · '}${link('diff', lc(tr(DIFF[df].name)))}`;
+      return back(this.T('back', 'zurück')) + `<div class="m9-g m9-big">${it('p-ranked', 'ranked', `${esc(lc(Ranked.label()))} · ${esc(this.T('play on from your rank', 'von deinem rang weiterspielen'))}`, false, '', 'rk')}${it('p-normal', 'normal', normSub)}${it('p-online', 'online', `${esc(this.T('with friends', 'mit freunden'))} · ${esc(this.T('code', 'code'))} · ${esc(this.T('queue', 'warteschlange'))}`)}</div>`;
+    }
+    if (this.view === 'online') {
+      return back(this.T('play', 'spielen')) + `<div class="m9-g m9-big">${it('o-friends', this.T('play with friends', 'mit freunden'), `${esc(this.T('create a lobby, friends join with the code', 'lobby erstellen, freunde treten mit dem code bei'))}`)}${it('o-code', this.T('enter code', 'code eingeben'), esc(this.T('join a friend\'s lobby', 'der lobby eines freundes beitreten')))}${it('o-queue', this.T('online', 'online'), esc(this.T('queue up against real players', 'in die warteschlange, gegen echte spieler')))}</div>`
+        + `<div class="m9-g">${it('o-list', this.T('public matches', 'öffentliche matches'), '')}${it('o-flist', this.T('friends list', 'freundesliste'), '')}</div>`;
+    }
+    const pass = (() => { try { return Pass.claimable().length > 0; } catch (e) { return false; } })();
+    return `<div class="m9-g">${it('play', this.T('play', 'spielen'), `${link('p-ranked', 'ranked')} · ${link('p-normal', 'normal')} · ${link('p-online', 'online')}`)}</div>`
+      + `<div class="m9-g">${it('', 'shop', '', this.dot('shopDot'), 'shop')}${it('', this.T('inventory', 'inventar'), '', false, 'inventory')}${it('', this.T('crates', 'kisten'), '', this.dot('crateDot'), 'crates')}${it('', 'arsenal', '', false, 'arsenal')}${it('', this.T('daily', 'täglich'), '', this.dot('dailyDot'), 'daily')}${it('pass', 'battle pass', '', pass)}</div>`
+      + `<div class="m9-g">${it('', 'arcade', '', false, 'arcade')}${it('', this.T('settings', 'einstellungen'), '', false, 'settings')}${it('', this.T('how to play', 'anleitung'), '', false, 'help')}${it('', this.T('stats', 'statistik'), '', false, 'stats')}</div>`;
   },
   render() {
     try {
       this.build(); if (!this.el) return;
       const h = document.documentElement; h.classList.add('v9'); h.classList.toggle('inmenu', App.mode === 'menu');
-      const d = Store.d, md = Home.mode() || HOME_MODES[0], key = md.key, S = d.solo, df = clamp(S.difficulty | 0, 0, 6);
-      const map = MAPS.find(m => m.id === S.mapId) || MAPS[0];
-      const plain = ['classic', 'teams', 'chaos', 'nukes', 'blitz'].includes(key);
+      const d = Store.d, r = Ranked.d();
       const lc = (s) => String(s).toLowerCase();
-      const modeName = key === 'classic' ? this.T('classic', 'klassisch') : lc(tr(md.name));
-      const set = (id, v) => { const e = document.getElementById(id); if (e && e._h !== v) { e._h = v; e.innerHTML = v; } };
-      const it = (k, label, sub, dot, act) => `<button class="m9-it" ${act ? `data-act="${act}"` : `data-m9="${k}"`}><span class="m9-l">${esc(label)}${dot ? '<i class="m9-dot"></i>' : ''}</span>${sub ? `<small>${sub}</small>` : ''}</button>`;
-      const link = (k, txt) => `<u data-m9="${k}">${esc(txt)}</u>`;
-      let playSub;
-      if (plain) playSub = `${link('modes', modeName)} · ${link('map', lc(tr(map.name)))} · ${link('diff', lc(tr(DIFF[df].name)))} · ${link('more', this.T('more', 'mehr'))}`;
-      else if (key === 'real') playSub = `${link('modes', modeName)} · ${link('diff', lc(tr(DIFF[df].name)))} · ${link('more', this.T('more', 'mehr'))}`;
-      else playSub = `${link('modes', key === 'ranked' ? 'ranked' : modeName)}`;
-      const r = Ranked.d(), pass = (() => { try { return Pass.claimable().length > 0; } catch (e) { return false; } })();
-      set('m9List',
-        `<div class="m9-g">${it('play', this.T('play', 'spielen'), playSub)}${it('ranked', 'ranked', esc(lc(Ranked.label())))}${it('online', 'online', esc(this.T('public matches', 'öffentliche matches')))}${it('friends', this.T('friends', 'freunde'), `<u data-act="createParty">${esc(this.T('create party', 'party erstellen'))}</u> · <u data-act="joinParty">${esc(this.T('join with code', 'mit code'))}</u>`)}</div>`
-        + `<div class="m9-g">${it('', 'shop', '', this.dot('shopDot'), 'shop')}${it('', this.T('inventory', 'inventar'), '', false, 'inventory')}${it('', this.T('crates', 'kisten'), '', this.dot('crateDot'), 'crates')}${it('', 'arsenal', '', false, 'arsenal')}${it('', this.T('daily', 'täglich'), '', this.dot('dailyDot'), 'daily')}${it('pass', 'battle pass', '', pass)}</div>`
-        + `<div class="m9-g">${it('', 'arcade', '', false, 'arcade')}${it('', this.T('settings', 'einstellungen'), '', false, 'settings')}${it('', this.T('how to play', 'anleitung'), '', false, 'help')}${it('', this.T('stats', 'statistik'), '', false, 'stats')}</div>`);
+      const set = (id, v) => { const e = document.getElementById(id); if (e && e._h !== v) { e._h = v; e.innerHTML = v; return true; } return false; };
+      const list = document.getElementById('m9List'); list.dataset.view = this.view;
+      if (set('m9List', this.listHTML())) requestAnimationFrame(() => this.fit());
       const mm = $('#menuMusic');
-      set('m9Top', `<button data-act="shop" class="m9-coins">${COIN}<b>${fmtInt(d.coins)}</b></button><button data-act="editName" class="m9-name notr">${esc(lc(d.name || 'player'))}</button><button data-act="lang" class="m9-ic notr">${esc(String(I18N.lang || 'en'))}</button><button data-act="music" class="m9-ic">${mm ? mm.innerHTML : ''}</button>`);
+      set('m9Top', `<button data-act="shop" class="m9-coins">${COIN}<b>${fmtInt(d.coins)}</b></button><button data-act="editName" class="m9-name">${esc(lc(d.name || 'player'))}</button><button data-act="lang" class="m9-ic">${esc(String(I18N.lang || 'en'))}</button><button data-act="music" class="m9-ic">${mm ? mm.innerHTML : ''}</button>`);
       // the promo card: the running event, otherwise your rank
       const s = Season._cur;
       let promo;
       if (s) {
         const sk = Season.skins(s)[0];
-        promo = `<span class="m9-pr-img" style="--ev-a:${s.a};--ev-b:${s.b}"><span data-skin9="${sk ? sk.key : ''}"></span></span><span class="m9-pr-t"><b class="notr">${esc((I18N.lang === 'de' ? s.de : tr(s.en)).toUpperCase())}</b><em class="notr">${esc(this.T('LIMITED EVENT', 'NUR FÜR KURZE ZEIT'))}</em><small class="notr">${esc(sk ? Season.skinName(sk) + ' · ' + this.T('free after 3 matches', 'gratis nach 3 matches') : '')}</small><span class="m9-clock" id="m9Clock"></span></span>${Season.claimable() ? '<i class="m9-dot"></i>' : ''}`;
+        promo = `<span class="m9-pr-img" style="--ev-a:${s.a};--ev-b:${s.b}"><span data-skin9="${sk ? sk.key : ''}"></span></span><span class="m9-pr-t"><b>${esc((I18N.lang === 'de' ? s.de : tr(s.en)).toUpperCase())}</b><em>${esc(this.T('LIMITED EVENT', 'NUR FÜR KURZE ZEIT'))}</em><small>${esc(sk ? Season.skinName(sk) + ' · ' + this.T('free after 3 matches', 'gratis nach 3 matches') : '')}</small><span class="m9-clock" id="m9Clock"></span></span>${Season.claimable() ? '<i class="m9-dot"></i>' : ''}<i class="m9-shine"></i>`;
         this.el.querySelector('#m9Promo').dataset.m9 = 'event';
       } else {
-        promo = `<span class="m9-pr-img rk">${Ranked.emblem(Ranked.league(Ranked.tierOf(r.pts)), 70)}</span><span class="m9-pr-t"><b>RANKED</b><small class="notr">${esc(lc(Ranked.label()))}</small></span>`;
+        promo = `<span class="m9-pr-img rk">${Ranked.emblem(Ranked.league(Ranked.tierOf(r.pts)), 70)}</span><span class="m9-pr-t"><b>RANKED</b><small>${esc(lc(Ranked.label()))}</small></span><i class="m9-shine"></i>`;
         this.el.querySelector('#m9Promo').dataset.m9 = 'ranked';
       }
       const pe = document.getElementById('m9Promo');
@@ -20358,12 +20536,108 @@ const V9 = {
         const sp = pe.querySelector('[data-skin9]'); if (sp && sp.dataset.skin9) { const cv = Menus.skinCanvas(sp.dataset.skin9, 96); sp.replaceWith(cv); }
       }
       this.promoClock();
-      set('m9Foot', `<a href="https://www.tiktok.com/@mrsunshine_original" target="_blank" rel="noopener noreferrer">made by <b>MrSunshine</b></a> · ${esc(this.T('maps & nations', 'karten & nationen'))}: <a href="https://openfront.io" target="_blank" rel="noopener noreferrer">OpenFront</a> (CC BY-SA 4.0) · v9.0.0`);
+      set('m9Foot', `<a href="https://www.tiktok.com/@mrsunshine_original" target="_blank" rel="noopener noreferrer">made by <b>MrSunshine</b></a> · ${esc(this.T('maps & nations', 'karten & nationen'))}: <a href="https://openfront.io" target="_blank" rel="noopener noreferrer">OpenFront</a> (CC BY-SA 4.0) · v10.0.0`);
     } catch (e) { console.warn('v9', e); }
   },
 };
 Intro.progress = function (p) { V9.introProgress(p); };
 Intro.outro = function () { V9.introOutro(); };
+V9.introStart();
+
+// ============================================================================
+//  the loading screen between menu and match: the same black screen as the opening, the tile spins,
+//  "loading map 0/N" counts up, a tip underneath; "complete", and the map comes in through the static
+// ============================================================================
+const NL = {
+  on: false, N: 0, shown: 0, target: 0, fin: false, raf: 0, t0: 0, onDone: null,
+  TIPS: [
+    ['Build cities early: more room for troops.', 'Bau früh Städte: mehr Platz für Truppen.'],
+    ['Attack the weak neighbour first, not the strongest.', 'Greif zuerst den schwachen Nachbarn an, nicht den stärksten.'],
+    ['Ports open the sea: trade and boats.', 'Häfen öffnen das Meer: Handel und Boote.'],
+    ['Alliances buy you time. Use it.', 'Bündnisse verschaffen dir Zeit. Nutze sie.'],
+    ['Defence posts stop sudden attacks on your border.', 'Verteidigungsposten stoppen plötzliche Angriffe an der Grenze.'],
+    ['Long-press the map for quick actions.', 'Lange auf die Karte drücken für schnelle Aktionen.'],
+    ['Do not spread your troops too thin.', 'Verteil deine Truppen nicht zu dünn.'],
+    ['Gold comes from land and cities: grow first, fight later.', 'Gold kommt von Land und Städten: erst wachsen, dann kämpfen.'],
+  ],
+  el() {
+    let e = document.getElementById('nfLoad'); if (e) return e;
+    e = document.createElement('div'); e.id = 'nfLoad'; e.className = 'notr';
+    e.innerHTML = `<i class="nl-vhs"></i><div class="nl-c"><span class="nl-tile"><span class="nl-spin" id="nlSpin">${NF_TILE}</span></span><span class="nl-t" id="nlTxt"></span></div><p class="nl-map" id="nlMap"></p><p class="nl-tip" id="nlTip"></p><canvas id="nlStatic" width="160" height="90"></canvas>`;
+    document.body.appendChild(e); return e;
+  },
+  show(mapName, kind) {
+    if (Intro.reduce && Intro.reduce()) return;
+    const e = this.el(); clearTimeout(this._safe); clearTimeout(this._h1); clearTimeout(this._h2);
+    this.on = true; this.fin = false; this.shown = 0; this.target = 0; this.t0 = performance.now(); this.kind = kind || 'map';
+    this.N = kind === 'menu' ? 96 : 300 + ((Math.random() * 900) | 0);
+    const tip = this.TIPS[(Math.random() * this.TIPS.length) | 0];
+    document.getElementById('nlMap').textContent = mapName ? String(mapName).toLowerCase() : '';
+    document.getElementById('nlTip').textContent = kind === 'menu' ? '' : `tip — ${T6(tip[0], tip[1])}`;
+    const sp = document.getElementById('nlSpin'); sp.style.animation = ''; sp.style.transform = ''; sp.style.transition = '';
+    e.classList.remove('hidden', 'out', 'done'); void e.offsetWidth; e.classList.add('in');
+    V9.static(140, document.getElementById('nlStatic'));
+    this.loop();
+    this._safe = setTimeout(() => this.hide(), 20000);   // never stuck
+  },
+  loop() {
+    if (this.raf) return;
+    const step = () => {
+      const t = document.getElementById('nlTxt');
+      if (!this.fin) this.target = Math.min(this.N * 0.88, this.target + this.N / 140); else this.target = this.N;
+      this.shown += Math.max(this.fin ? this.N / 30 : 0.4, (this.target - this.shown) * (this.fin ? 0.2 : 0.08));
+      if (this.shown > this.target) this.shown = this.target;
+      if (t && !this._cmp) t.innerHTML = `${this.kind === 'menu' ? 'loading menu' : 'loading map'} <b>${Math.round(this.shown)}</b>/${this.N}`;
+      if (this.fin && this.shown >= this.N && performance.now() - this.t0 > (this.kind === 'menu' ? 650 : 1250)) { this.raf = 0; this.land(); return; }
+      this.raf = this.on ? requestAnimationFrame(step) : 0;
+    };
+    this.raf = requestAnimationFrame(step);
+  },
+  done(cb) { if (!this.on) { if (cb) cb(); return; } this.fin = true; this.onDone = cb || null; this.loop(); },
+  land() {
+    const e = this.el(), t = document.getElementById('nlTxt'), sp = document.getElementById('nlSpin');
+    let a = 0; try { const m = new DOMMatrix(getComputedStyle(sp).transform); a = Math.atan2(m.b, m.a) * 180 / Math.PI; } catch (x) { }
+    if (a < 0) a += 360;
+    sp.style.animation = 'none'; sp.style.transform = `rotate(${a}deg)`; void sp.offsetWidth;
+    sp.style.transition = 'transform .45s cubic-bezier(.2, .8, .3, 1)'; sp.style.transform = 'rotate(360deg)';
+    this._cmp = true; t.classList.add('swap');
+    setTimeout(() => { t.textContent = 'complete'; t.classList.remove('swap'); }, 130);
+    this._h1 = setTimeout(() => { e.classList.add('done'); V9.static(260, document.getElementById('nlStatic')); const cb = this.onDone; this.onDone = null; if (cb) try { cb(); } catch (x) { console.error(x); } }, this.kind === 'menu' ? 260 : 620);
+    this._h2 = setTimeout(() => this.hide(), this.kind === 'menu' ? 760 : 1150);
+  },
+  hide() {
+    const e = document.getElementById('nfLoad'); this.on = false; this._cmp = false; clearTimeout(this._safe);
+    if (this.raf) { cancelAnimationFrame(this.raf); this.raf = 0; }
+    if (e) { e.classList.remove('in', 'done'); e.classList.add('hidden'); }
+  },
+};
+{
+  const mapName = (id) => { const m = MAPS.find(x => x.id === id); return m ? tr(m.name) : ''; };
+  // the dawn over the battlefield starts again when the curtain lifts
+  const dawn = () => { try { const g = App.game; if (!g || g.phase !== 0 || g.real || App.catchup) return; App.r.fit(false, true); const c = App.r.cam, z = c.z; App.r.setCam(c.x, c.y, z * 1.9, false); App.r.setCam(c.x, c.y, z, true, 1700); } catch (e) { } };
+  const wrap = (name, idOf) => {
+    const f0 = App[name]; if (!f0) return;
+    App[name] = async function () {
+      let id = null; try { id = idOf.apply(null, arguments); } catch (e) { }
+      NL.show(mapName(id));
+      try { const out = await f0.apply(this, arguments); NL.done(dawn); return out; }
+      catch (e) { NL.hide(); throw e; }
+    };
+  };
+  wrap('startSolo', (s) => s && (s.rules === 'real' ? 'world' : s.mapId));
+  wrap('resumeSolo', (sv) => sv && sv.cfg && sv.cfg.mapId);
+  wrap('startNetGame', (cfg) => cfg && cfg.mapId);
+  // an error window must never sit behind the curtain
+  const ne = Menus.netError; if (ne) Menus.netError = function () { NL.hide(); return ne.apply(this, arguments); };
+  const bf = window.bootFail; if (bf) window.bootFail = function () { NL.hide(); return bf.apply(this, arguments); };
+}
+
+// the auto daily window stays away: the red dot at 'daily' shows the reward
+{
+  const dr0 = Menus.dailyRewards;
+  Menus.dailyRewards = function (auto) { if (auto === true) return; return dr0.apply(this, arguments); };
+}
+
 {
   const r0 = Home.render;
   Home.render = function () { const out = r0.apply(this, arguments); V9.render(); return out; };
@@ -20375,9 +20649,15 @@ Intro.outro = function () { V9.introOutro(); };
   App.setGame = function () { const out = sg.apply(this, arguments); document.documentElement.classList.toggle('inmenu', App.mode === 'menu'); return out; };
   const tm = App.toMenu;
   App.toMenu = function () {
+    const fromGame = Intro.ran && App.mode !== 'menu' && App.mode !== 'boot';
+    if (fromGame) NL.show('', 'menu');
     const out = tm.apply(this, arguments);
-    const h = document.documentElement; h.classList.toggle('inmenu', App.mode === 'menu'); V9.render();
-    if (Intro.ran && !Intro.reduce()) { h.classList.remove('v9-in'); void h.offsetWidth; h.classList.add('v9-in'); V9.static(260); }
+    const h = document.documentElement; h.classList.toggle('inmenu', App.mode === 'menu');
+    V9.view = 'main'; V9.render();
+    if (Intro.ran && !Intro.reduce()) {
+      const enter = () => { h.classList.remove('v9-in'); void h.offsetWidth; h.classList.add('v9-in'); V9.static(260); V9.fit(); };
+      if (fromGame) { h.classList.remove('v9-in'); NL.done(enter); } else enter();
+    }
     return out;
   };
   setInterval(() => { if (App.mode === 'menu' && !document.hidden) V9.render(); }, 2500);
