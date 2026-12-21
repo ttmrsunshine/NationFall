@@ -5879,6 +5879,89 @@ html.v11-hudin #bottom { animation: v11up .7s .18s cubic-bezier(.16, 1, .3, 1) b
 @media (max-width: 640px) and (min-height: 601px) { .m9-pr-t b { font-size: 14px; } .m9-promo { width: 156px; } }
 </style>
 
+<style id="nf-v12-css">
+/* ============================================================================
+   v12 — login rewards, the typed name, bigger moments, a calmer ranked screen
+   ============================================================================ */
+/* the name: letters are shown by JS, one after the other */
+.m9-title span { animation: none !important; opacity: 0; transition: opacity .06s linear; }
+.m9-title span.on { opacity: 1; }
+.m9-site u { text-decoration: none; border-bottom: 1px dotted currentColor; }
+.m9-foot a.m9-site { color: #c9ced8; }
+.m9-foot a.m9-site:hover { color: #fff; }
+
+/* ---------- login rewards ---------- */
+.lg { padding: 14px 18px 18px; display: flex; flex-direction: column; gap: 14px; }
+.lg-top { display: flex; align-items: center; gap: 16px; }
+.lg-fl { flex: none; display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; align-items: center; column-gap: 8px; padding: 10px 14px; border-radius: 14px; background: linear-gradient(180deg, rgba(255,140,40,.2), rgba(255,140,40,.06)); box-shadow: inset 0 0 0 1px rgba(255,160,60,.35); }
+.lg-flame { grid-row: span 2; width: 34px; height: 34px; color: #ffb547; animation: lgflick 1.4s ease-in-out infinite; }
+.lg-flame svg { width: 100%; height: 100%; }
+@keyframes lgflick { 0%, 100% { transform: scale(1) rotate(-3deg); filter: drop-shadow(0 0 6px rgba(255,170,60,.6)); } 50% { transform: scale(1.12) rotate(3deg); filter: drop-shadow(0 0 14px rgba(255,170,60,.9)); } }
+.lg-fl b { font: 900 26px/1 var(--f); color: #fff; } .lg-fl small { font: 700 11px/1 var(--f); color: #ffcf8a; letter-spacing: .04em; }
+.lg-top p { margin: 0; font-size: 13.5px; line-height: 1.45; color: #c6cbd5; }
+.lg-g { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+.lg-d { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 6px 9px; border-radius: 12px; background: rgba(255,255,255,.045); box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); text-align: center; animation: v9item .45s cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc(var(--i) * .03s); min-width: 0; }
+.lg-d small { font: 800 10px/1 var(--f); letter-spacing: .08em; color: #8f96a3; }
+.lg-p { height: 50px; display: grid; place-items: center; }
+.lg-p .crate, .lg-p svg { max-height: 50px; }
+.lg-ic { width: 40px; height: 40px; display: block; } .lg-ic svg { width: 100%; height: 100%; }
+.lg-ic.mega { color: #c08bff; }
+.lg-sk canvas { border-radius: 8px; box-shadow: 0 0 0 2px rgba(255,214,90,.7), 0 0 18px rgba(255,214,90,.35); }
+.lg-l { display: flex; flex-direction: column; gap: 1px; line-height: 1.15; min-width: 0; }
+.lg-l b { font: 800 12px/1.15 var(--f); color: #fff; overflow-wrap: anywhere; } .lg-l em { font-style: normal; font-size: 10.5px; color: #9aa1ad; }
+.lg-d.gold { background: linear-gradient(180deg, rgba(255,208,74,.16), rgba(255,208,74,.04)); box-shadow: inset 0 0 0 1px rgba(255,208,74,.4); }
+.lg-d.got { opacity: .55; } .lg-d.got .lg-p { filter: grayscale(.6); }
+.lg-ok { position: absolute; top: 6px; right: 6px; width: 18px; height: 18px; border-radius: 99px; background: #22c55e; color: #fff; display: grid; place-items: center; } .lg-ok svg { width: 12px; height: 12px; }
+.lg-lock { position: absolute; top: 6px; right: 6px; width: 14px; height: 14px; color: #6b7280; } .lg-lock svg { width: 100%; height: 100%; }
+.lg-d.later { opacity: .78; }
+.lg-d.now { background: linear-gradient(180deg, rgba(255,200,60,.28), rgba(255,140,40,.12)); box-shadow: inset 0 0 0 2px #ffcf4a, 0 0 26px rgba(255,190,60,.45); animation: v9item .45s both, lgnow 1.4s .5s ease-in-out infinite; }
+.lg-d.now small { color: #ffd76a; }
+@keyframes lgnow { 50% { transform: translateY(-4px) scale(1.04); box-shadow: inset 0 0 0 2px #ffe28a, 0 0 40px rgba(255,190,60,.7); } }
+.lg-d.next { box-shadow: inset 0 0 0 1px rgba(255,207,74,.4); }
+.lg-d.claim { animation: lgclaim .7s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes lgclaim { 0% { transform: scale(1); } 35% { transform: scale(1.25) rotate(-4deg); filter: brightness(1.8); } 100% { transform: scale(1); filter: none; opacity: .6; } }
+.lg-bot { display: flex; justify-content: center; }
+.lg-go { min-width: 280px; animation: lgpulse 1.6s ease-in-out infinite; }
+@keyframes lgpulse { 50% { transform: scale(1.04); filter: brightness(1.1); } }
+.lg-wait { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; padding: 10px 16px; border-radius: 12px; background: rgba(255,255,255,.05); color: #c6cbd5; font-size: 13.5px; }
+.lg-wait svg { width: 18px; height: 18px; } .lg-wait b { color: #fff; font-variant-numeric: tabular-nums; }
+.lg-keep { color: #ff9b7a; } .lg-keep b { color: #ffb59c; }
+.lg-conf, .v12-conf { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9995; }
+@media (max-width: 700px) { .lg-g { grid-template-columns: repeat(4, 1fr); } .lg-top { flex-direction: column; align-items: flex-start; } }
+
+/* ---------- rank ups and crates: a shockwave and a shake ---------- */
+.v12-wave { position: fixed; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; border: 6px solid rgba(255,255,255,.9); pointer-events: none; z-index: 9994; animation: v12wave .8s cubic-bezier(.2, .8, .3, 1) forwards; }
+.v12-wave.big { border-color: #ffd54a; animation-duration: 1.1s; }
+@keyframes v12wave { from { transform: scale(.5); opacity: 1; } to { transform: scale(40); opacity: 0; border-width: 1px; } }
+.v12-shake > *:first-child { animation: v12shake .45s cubic-bezier(.36, .07, .19, .97); }
+@keyframes v12shake { 10%, 90% { translate: -2px 1px; } 20%, 80% { translate: 4px -2px; } 30%, 50%, 70% { translate: -7px 3px; } 40%, 60% { translate: 7px -3px; } }
+
+/* ---------- the ranked screen: the emblem lives, the bar fills, the play button shines ---------- */
+#rkScr.v6 .r6-me { position: relative; overflow: hidden; }
+#rkScr.v6 .r6-me::before { content: ''; position: absolute; left: 50%; top: 42%; width: 520px; height: 520px; margin: -260px 0 0 -260px; background: repeating-conic-gradient(from 0deg, rgba(255,214,120,.07) 0 8deg, transparent 8deg 20deg); border-radius: 50%; animation: joyrays 30s linear infinite; mask: radial-gradient(circle, #000 18%, transparent 62%); -webkit-mask: radial-gradient(circle, #000 18%, transparent 62%); pointer-events: none; }
+#rkScr.v6 .r6-me::after { content: ''; position: absolute; left: 50%; top: 42%; width: 260px; height: 260px; margin: -130px 0 0 -130px; border-radius: 50%; background: radial-gradient(circle, rgba(255,190,90,.22), transparent 65%); animation: v12glow 3.2s ease-in-out infinite; pointer-events: none; }
+@keyframes v12glow { 50% { transform: scale(1.15); opacity: .7; } }
+#rkScr.v6 .r6-me > * { position: relative; z-index: 1; }
+#rkScr.v6 .r6-em { animation: v12float 4s ease-in-out infinite, v12emin .8s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes v12float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+@keyframes v12emin { from { transform: scale(.4) rotate(-12deg); opacity: 0; } to { transform: none; opacity: 1; } }
+#rkScr.v6 .r6-nm { animation: v11rise .5s .25s cubic-bezier(.16, 1, .3, 1) both; }
+#rkScr.v6 .r6-bar i { animation: v12bar 1.1s .35s cubic-bezier(.16, 1, .3, 1) both; position: relative; overflow: hidden; }
+#rkScr.v6 .r6-bar i::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent); transform: translateX(-100%); animation: v12sweep 2.6s 1.5s ease-in-out infinite; }
+@keyframes v12bar { from { width: 0; } }
+@keyframes v12sweep { 60%, 100% { transform: translateX(100%); } }
+#rkScr.v6 .r6-play { position: relative; overflow: hidden; }
+#rkScr.v6 .r6-play::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.45) 50%, transparent 65%); transform: translateX(-120%); animation: v10shine 3.5s 1s ease-in-out infinite; pointer-events: none; }
+#rkScr.v6 .r6-card { animation: v11rise .5s cubic-bezier(.16, 1, .3, 1) both; } #rkScr.v6 .r6-next { animation-delay: .08s; }
+#rkScr.v6 .r6-leagues > * { animation: v11rise .45s cubic-bezier(.16, 1, .3, 1) both; }
+#rkScr.v6 .r6-leagues > *:nth-child(2) { animation-delay: .03s; } #rkScr.v6 .r6-leagues > *:nth-child(3) { animation-delay: .06s; } #rkScr.v6 .r6-leagues > *:nth-child(4) { animation-delay: .09s; }
+#rkScr.v6 .r6-leagues > *:nth-child(5) { animation-delay: .12s; } #rkScr.v6 .r6-leagues > *:nth-child(6) { animation-delay: .15s; } #rkScr.v6 .r6-leagues > *:nth-child(7) { animation-delay: .18s; } #rkScr.v6 .r6-leagues > *:nth-child(8) { animation-delay: .21s; }
+#rkScr.v6 .r6-leagues > button { transition: transform .2s cubic-bezier(.16, 1, .3, 1); }
+@media (hover: hover) { #rkScr.v6 .r6-leagues > button:not(.lock):hover { transform: translateY(-4px); } }
+#rkScr.v6 .r6-map img { transition: transform 6s ease-out; } #rkScr.v6 .r6-map:hover img { transform: scale(1.06); }
+@media (prefers-reduced-motion: reduce) { #rkScr.v6 .r6-me::before, #rkScr.v6 .r6-em, .lg-go, .lg-d.now { animation: none !important; } }
+</style>
+
 </head>
 <body>
 <canvas id="gl"></canvas>
@@ -5892,6 +5975,23 @@ html.v11-hudin #bottom { animation: v11up .7s .18s cubic-bezier(.16, 1, .3, 1) b
   <div class="loadbar"><i id="loadfill"></i></div>
   <div id="loadtxt">Loading the world map…</div>
 </div>
+<script>
+// the loading screen counts and the tile turns from the very first frame, before the big game script starts
+(function () {
+  var P = 108792, el = document.getElementById('v9Lt'), shown = 0, stop = false, t0 = (window.performance && performance.now()) || 0;
+  window.__nfLoad = { t0: t0, shown: 0, stop: function () { stop = true; } };
+  var raf = window.requestAnimationFrame || function (f) { return setTimeout(f, 16); };
+  function step() {
+    if (stop) return;
+    var age = ((window.performance && performance.now()) || 0) - t0, target = Math.min(1, age / 4600) * P * 0.94;
+    shown += Math.max(P * 0.0002, (target - shown) * 0.12); if (shown > target) shown = target;
+    window.__nfLoad.shown = shown;
+    if (el) el.innerHTML = 'loading assets <b>' + Math.round(shown) + '</b>/' + P;
+    raf(step);
+  }
+  raf(step);
+})();
+</script>
 <script>
 // Runs even if the main script below is damaged (e.g. a cut-off upload) and explains what to do.
 window.__sfStarted = false;
@@ -6060,7 +6160,7 @@ const MAPS=[{"id":"world","name":"World","desc":"The classic. 72 nations fight f
 //  only + - * / Math.sqrt Math.floor Math.imul and integer ops. No Math.random,
 //  no Math.pow/sin/cos/exp/log/hypot inside the simulation.
 // ============================================================================
-const VERSION = 'sf-11.0.0';
+const VERSION = 'sf-12.0.0';
 // pacing: shorter matches run a faster economy so a 10-minute game still feels complete
 const TIME_LIMITS = [300, 600, 900, 1200, 1800, 2700];
 const PACE = (sec) => 1;   // normal speed for every match length (short matches used to run faster: too hectic)
@@ -6322,7 +6422,7 @@ const DAILY_HOURS = 20, DAILY_KEEP_HOURS = 48;
 // codes from Mr. Sunshine's TikTok: each works once per player
 // redeem codes live here only as salted hashes: the page never contains the codes themselves
 const codeHash = (c) => { let h1 = 0xdeadbeef ^ 0x5f3a, h2 = 0x41c6ce57 ^ 0x5f3a; const s = 'nf-codes|' + c; for (let i = 0; i < s.length; i++) { const ch = s.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); } h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909); return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36); };
-const CODES = { '29kiuoh8rty': { coins: 1000 }, '24fcb1t9t8v': { coins: 1000 }, '2cn8ti770wn': { coins: 1000 }, 'xipf00167e': { coins: 1000 }, 'cgzdk4oae5': { coins: 50000 }, '25x67xecmha': { coins: 1000000 } };
+const CODES = { 's1argsgs36': { coins: 10000 }, '25u2jnt9amw': { coins: 100000 }, '92nn72z94w': { coins: 1000000 } };
 const normCode = (s) => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 const SKIN_COINS = { Common: 400, Uncommon: 700, Rare: 1200, Epic: 2500, Legendary: 5000, Ultra: 10000 };
 const CRATE_PRICE = 2000, SKIN_CRATE_PRICE = 450, PREMIUM_CRATE_PRICE = 2500;
@@ -10260,12 +10360,23 @@ void main(){
           f /= 1.0 + 0.12 * sin(uTime * 4.0 + hash(c) * 6.0); f.y = -f.y + 0.25;
           float a = f.x * f.x + f.y * f.y - 1.0;
           fc = mix(vec3(1.0, 0.76, 0.83), vec3(0.95, 0.16, 0.36), step(a * a * a - f.x * f.x * f.y * f.y * f.y, 0.0));
-        } else {                                                                                           // Phoenix
+        } else if (pat < 75.5) {                                                                           // Phoenix
           float n = vnoise(vec2(t.x * 0.06, t.y * 0.04 + uTime * 0.9)) * 0.7 + vnoise(vec2(t.x * 0.15, t.y * 0.12 + uTime * 1.8)) * 0.3;
           float w = abs(sin(t.x * 0.04 + n * 3.0));
           fc = mix(vec3(0.36, 0.02, 0.05), vec3(1.0, 0.36, 0.05), smoothstep(0.3, 0.7, n + w * 0.3));
           fc = mix(fc, vec3(1.0, 0.86, 0.36), smoothstep(0.75, 0.95, n + w * 0.2));
           fc += vec3(1.0, 0.7, 0.2) * step(0.992, hash(floor(vec2(t.x, t.y + uTime * 18.0) / 2.0)));
+        } else if (pat < 76.5) {                                                                           // v12 Royal (login day 14)
+          vec2 q = t / 12.0; vec2 f = fract(q) - 0.5, c = floor(q);
+          float dia = step(abs(f.x) + abs(f.y), 0.32);
+          float sh = pow(max(0.0, sin((t.x - t.y) * 0.05 + uTime * 2.2)), 10.0);
+          fc = mix(vec3(0.22, 0.04, 0.32), vec3(0.36, 0.08, 0.5), step(0.5, mod(c.x + c.y, 2.0)));
+          fc = mix(fc, vec3(1.0, 0.8, 0.25) * (0.75 + 0.25 * sin(uTime * 3.0 + hash(c) * 6.0)), dia) + vec3(1.0, 0.85, 0.4) * sh * 0.45;
+        } else {                                                                                           // Blue Flame (login day 7)
+          float n = vnoise(vec2(t.x * 0.08, t.y * 0.08 + uTime * 1.4)) * 0.65 + vnoise(vec2(t.x * 0.2, t.y * 0.2 + uTime * 2.4)) * 0.35;
+          float k = clamp(n * 1.3 - (1.0 - fract(t.y / 26.0)) * 0.5 + 0.2, 0.0, 1.0);
+          fc = mix(vec3(0.02, 0.05, 0.2), vec3(0.1, 0.45, 1.0), smoothstep(0.2, 0.55, k));
+          fc = mix(fc, vec3(0.78, 0.95, 1.0), smoothstep(0.62, 0.9, k));
         }
       }
       if (pat > 0.5 && pat < 199.5) fc = mix(vec3(dot(fc, vec3(0.299, 0.587, 0.114))), fc, 0.82) * 0.94 + fill.rgb * 0.06;   // v5: skins a bit calmer
@@ -13086,7 +13197,7 @@ const Store = {
     this.d.flags = (Array.isArray(this.d.flags) ? this.d.flags : []).filter(isFlag);
     if (!this.d.flags.includes(this.d.flag)) this.d.flag = '';
     this.d.codes = (Array.isArray(this.d.codes) ? this.d.codes : []).filter(c => typeof c === 'string');
-    if (!(this.d.dailyDay >= 0 && this.d.dailyDay < 7)) this.d.dailyDay = 0;
+    if (!(this.d.dailyDay >= 0 && this.d.dailyDay < 14)) this.d.dailyDay = 0;
     if (!(this.d.dailyAt >= 0)) this.d.dailyAt = 0;
     if (!(this.d.level >= 1)) this.d.level = 1;
     if (!(this.d.xp >= 0)) this.d.xp = 0;
@@ -21333,6 +21444,7 @@ const V11 = { noFly: false };
     m.querySelector('#rwGo').onclick = (e) => { const b = e.currentTarget; const r = b.getBoundingClientRect(); const ghost = { getBoundingClientRect: () => r }; claim(ghost); Menus.close(); };
   };
   setTimeout(show, 1500);
+  Menus.reworkWin = show;
 }
 // every window: its content arrives line by line the moment it opens
 {
@@ -21354,6 +21466,242 @@ const V11 = { noFly: false };
     return out;
   };
 }
+// ============================================================================
+//  v12 — login rewards every 10 hours (miss 24 hours and you are back at day 1), new codes, a sturdier opening
+//  (5 seconds, the tile turns from the very first frame), the name always typed out in full, more cosmetics,
+//  bigger moments in rank ups and crate openings, a calmer ranked screen, and a link to MrSunshine's page.
+// ============================================================================
+SKINS.push({ key: 'royal', id: 76, name: 'Royal', rarity: 'Ultra', wins: 0, weight: 0, login: 14 }, { key: 'blueflame', id: 77, name: 'Blue Flame', rarity: 'Legendary', wins: 0, weight: 0, login: 7 });
+FXS.push(
+  { key: 'candy', name: 'Candy Pop', rarity: 'Uncommon', premium: 30, colors: [0xff7ab6, 0xffffff, 0x7dffd0] },
+  { key: 'ocean', name: 'Deep Ocean', rarity: 'Rare', premium: 24, colors: [0x1e90ff, 0x38e1ff, 0xe0fbff] },
+  { key: 'toxic', name: 'Toxic', rarity: 'Rare', premium: 24, colors: [0x7dff4a, 0x1aff8c, 0xe8ff9a] },
+  { key: 'sunset', name: 'Sunset', rarity: 'Epic', premium: 16, colors: [0xff7a3d, 0xff3d8b, 0x9b5cff] },
+  { key: 'frostfx', name: 'Frostbite', rarity: 'Epic', premium: 16, colors: [0xffffff, 0x9be7ff, 0x4fa3ff] },
+  { key: 'bloodmoon', name: 'Blood Moon', rarity: 'Legendary', premium: 8, colors: [0xff2a2a, 0x8b0000, 0xffb199] },
+  { key: 'rainbowfx', name: 'Rainbow', rarity: 'Ultra', premium: 4, colors: [0xff3b3b, 0xffd23b, 0x3bff7a, 0x3bb8ff, 0xb33bff] },
+);
+BANNERS.push(
+  { key: 'heart', name: 'Love', rarity: 'Common', icon: 'heart', c1: 0xbe185d, c2: 0xffffff, coins: 300 },
+  { key: 'mountain', name: 'Summit', rarity: 'Uncommon', icon: 'mountain', c1: 0x334155, c2: 0xe2e8f0, coins: 600 },
+  { key: 'wave', name: 'Tide', rarity: 'Uncommon', icon: 'wave', c1: 0x075985, c2: 0x7dd3fc, coins: 600 },
+  { key: 'bolt', name: 'Thunder', rarity: 'Rare', icon: 'bolt', c1: 0x1e1b4b, c2: 0xfde047, coins: 1200 },
+  { key: 'compass', name: 'Explorer', rarity: 'Rare', icon: 'compass', c1: 0x14532d, c2: 0xfef08a, coins: 1200 },
+  { key: 'tower', name: 'Fortress', rarity: 'Epic', icon: 'tower', c1: 0x44403c, c2: 0xfbbf24, coins: 2500 },
+  { key: 'rocket', name: 'Rocket', rarity: 'Epic', icon: 'rocket', c1: 0x0f172a, c2: 0xf97316, coins: 2500 },
+  { key: 'swords', name: 'Warlord', rarity: 'Legendary', icon: 'swords', c1: 0x450a0a, c2: 0xfca5a5, coins: 5000 },
+  { key: 'sun', name: 'Sunshine', rarity: 'Legendary', icon: 'sun', c1: 0xea580c, c2: 0xfff7cc, coins: 5000 },
+  { key: 'bloodstar', name: 'Blood Star', rarity: 'Ultra', icon: 'star', c1: 0x0a0a0a, c2: 0xef4444, coins: 9000 },
+);
+{
+  const DE = {
+    'Royal': 'Königlich', 'Blue Flame': 'Blaue Flamme', 'Candy Pop': 'Zuckerknall', 'Deep Ocean': 'Tiefsee', 'Toxic': 'Giftig', 'Sunset': 'Sonnenuntergang',
+    'Frostbite': 'Frostbiss', 'Blood Moon': 'Blutmond', 'Rainbow': 'Regenbogen', 'Love': 'Liebe', 'Summit': 'Gipfel', 'Tide': 'Flut', 'Thunder': 'Donner',
+    'Explorer': 'Entdecker', 'Fortress': 'Festung', 'Rocket': 'Rakete', 'Warlord': 'Kriegsherr', 'Sunshine': 'Sonnenschein', 'Blood Star': 'Blutstern',
+  };
+  try {
+    const en = I18N_DATA.en, have = new Map(en.map((s, i) => [s, i])), langs = Object.keys(I18N_DATA).filter(l => l !== 'en');
+    for (const [k, v] of Object.entries(DE)) { const i = have.get(k); if (i != null) { if (!I18N_DATA.de[i]) I18N_DATA.de[i] = v; continue; } en.push(k); for (const l of langs) I18N_DATA[l].push(l === 'de' ? v : ''); }
+  } catch (e) { }
+}
+
+// ---------------------------------------------------------------- the opening: at least 5 seconds, it carries on from the tiny loader
+{
+  const E = window.__nfLoad;
+  if (V9.ld.raf) { cancelAnimationFrame(V9.ld.raf); V9.ld.raf = 0; }
+  if (E) { V9.ld.t0 = E.t0; V9.ld.shown = E.shown || 0; V9.ld.target = Math.max(V9.ld.target, V9.ld.shown); try { E.stop(); } catch (e) { } }
+  V9.introStart = function () {
+    const L = this.ld, P = this.PK; if (L.raf) return; L.t0 = L.t0 || performance.now();
+    const step = () => {
+      const el = document.getElementById('v9Lt'), age = performance.now() - L.t0;
+      // the counter is paced to the clock: about five seconds from the first frame to "complete"
+      const pace = Math.min(1, age / 4600) * P;
+      L.target = L.fin ? Math.max(L.target, pace) : Math.min(P * 0.94, Math.max(L.target, pace * 0.94));
+      L.shown += Math.max(P * 0.0002, (L.target - L.shown) * 0.12);
+      if (L.shown > L.target) L.shown = L.target;
+      if (el && !Intro.done9) el.innerHTML = `loading assets <b>${Math.round(L.shown)}</b>/${P}`;
+      if (L.fin && L.shown >= P - 1 && age > 4800) { L.raf = 0; const cb = L.cb; L.cb = null; if (cb) cb(); return; }
+      L.raf = requestAnimationFrame(step);
+    };
+    L.raf = requestAnimationFrame(step);
+  };
+  V9.introStart();
+}
+// the name types itself letter by letter (in JS, so no browser ever leaves letters out)
+{
+  const typeIt = () => {
+    const t = document.getElementById('m9Title'); if (!t) return;
+    const sp = [...t.querySelectorAll('span')]; sp.forEach(s => s.classList.remove('on'));
+    clearTimeout(V9._ty); let i = 0;
+    const next = () => { if (i < sp.length) { sp[i++].classList.add('on'); V9._ty = setTimeout(next, 60); } };
+    V9._ty = setTimeout(next, 220);
+  };
+  let was = false;
+  new MutationObserver(() => { const on = document.documentElement.classList.contains('v9-in'); if (on && !was) typeIt(); was = on; }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  // whatever happens, after a moment every letter is there
+  setInterval(() => { if (document.documentElement.classList.contains('v9-in')) { const t = document.getElementById('m9Title'); if (t && performance.now() - (V9._tyAt || 0) > 1500) t.querySelectorAll('span:not(.on)').forEach(s => s.classList.add('on')); } }, 1200);
+  new MutationObserver(() => { V9._tyAt = performance.now(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+}
+// the credit line: MrSunshine's page
+{
+  const r0 = V9.render.bind(V9);
+  V9.render = function () {
+    const out = r0();
+    try {
+      const f = document.getElementById('m9Foot');
+      const html = `<a href="https://ttmrsunshine.github.io/-/" target="_blank" rel="noopener noreferrer" class="m9-site">made by <b>MrSunshine</b> · <u>ttmrsunshine.github.io/-</u></a> · ${esc(this.T('maps & nations', 'karten & nationen'))}: <a href="https://openfront.io" target="_blank" rel="noopener noreferrer">OpenFront</a> (CC BY-SA 4.0) · v12.0.0`;
+      if (f && !f.querySelector('.m9-site')) { f._h = html; f.innerHTML = html; }
+    } catch (e) { }
+    return out;
+  };
+}
+
+// ---------------------------------------------------------------- login rewards: a new day every 10 hours, miss 24 hours and it starts again
+const LOGIN = {
+  HOURS: 10, KEEP: 24,
+  DAYS: [
+    { coins: 150 }, { coins: 250 }, { crate: 'skin' }, { coins: 400 }, { crate: 'weapon' }, { coins: 600 }, { skin: 'blueflame', coins: 500 },
+    { coins: 700 }, { crate: 'premium' }, { coins: 900 }, { mega: 1 }, { coins: 1200 }, { crate: 'skin', n: 2 }, { skin: 'royal', coins: 1500, mega: 1 },
+  ],
+  state() {
+    const d = Store.d, now = Date.now(), since = now - (d.dailyAt || 0);
+    const broken = !!d.dailyAt && since > this.KEEP * 3600e3;
+    const day = broken ? 0 : ((d.dailyDay | 0) % this.DAYS.length);
+    return { day, ready: !d.dailyAt || broken || since >= this.HOURS * 3600e3, wait: Math.max(0, this.HOURS * 3600e3 - since), left: d.dailyAt && !broken ? Math.max(0, this.KEEP * 3600e3 - since) : 0, broken, streak: broken ? 0 : (d.loginStreak | 0) };
+  },
+  fmt(ms) { const s = Math.ceil(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return `${h}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}`; },
+  pic(r, big) {
+    const sz = big ? 64 : 46;
+    if (r.skin) return `<span class="lg-sk" data-lsk="${r.skin}" style="--s:${sz}px"></span>`;
+    if (r.mega) return `<span class="lg-ic mega">${svgIcon('megabox')}</span>`;
+    if (r.crate) return Menus.crateHtml(Menus.CRATES[r.crate], sz);
+    return `<span class="lg-ic coin">${COIN}</span>`;
+  },
+  label(r) {
+    if (r.skin) { const s = SKINS.find(x => x.key === r.skin); return `<b>${esc(tr(s ? s.name : r.skin))}</b><em>${T6('exclusive skin', 'exklusiver Skin')}</em>`; }
+    if (r.mega) return `<b>Megabox</b>${r.coins ? `<em>+${fmtInt(r.coins)}</em>` : ''}`;
+    if (r.crate) return `<b>${r.n > 1 ? r.n + 'x ' : ''}${esc(tr(Menus.CRATES[r.crate].name))}</b>`;
+    return `<b>${fmtInt(r.coins)}</b><em>${T6('coins', 'Münzen')}</em>`;
+  },
+  open() {
+    const st = this.state(), D = this.DAYS;
+    const tiles = D.map((r, i) => {
+      const s = i < st.day ? 'got' : i === st.day ? (st.ready ? 'now' : 'next') : 'later';
+      return `<div class="lg-d ${s} ${r.skin ? 'gold' : ''}" style="--i:${i}"><small>${T6('DAY', 'TAG')} ${i + 1}</small><span class="lg-p">${this.pic(r)}</span><span class="lg-l">${this.label(r)}</span>${s === 'got' ? `<i class="lg-ok">${svgIcon('check')}</i>` : ''}${s === 'later' || s === 'next' ? `<i class="lg-lock">${svgIcon('lock')}</i>` : ''}</div>`;
+    }).join('');
+    const m = Menus.open(Menus.head(T6('Login rewards', 'Login-Belohnungen')) + `<div class="lg">
+      <div class="lg-top"><div class="lg-fl"><span class="lg-flame">${svgIcon('bolt')}</span><b>${st.streak}</b><small>${T6('day streak', 'Tage Serie')}</small></div>
+        <p>${esc(T6('A new day unlocks every 10 hours. Miss 24 hours and you are back at day 1. Day 7 and day 14 give exclusive skins.', 'Alle 10 Stunden wird ein neuer Tag frei. Verpasst du 24 Stunden, startest du wieder bei Tag 1. Tag 7 und Tag 14 geben exklusive Skins.'))}</p></div>
+      <div class="lg-g">${tiles}</div>
+      <div class="lg-bot">${st.ready ? `<button class="btn big gold lg-go" id="lgGo">${svgIcon('gift')} ${esc(T6('Claim day', 'Tag'))} ${st.day + 1} ${esc(T6('', 'abholen'))}</button>` : `<div class="lg-wait">${svgIcon('clock')} <span>${T6('Next day in', 'Nächster Tag in')} <b id="lgT">${this.fmt(st.wait)}</b></span>${st.left ? `<span class="lg-keep">${T6('streak ends in', 'Serie endet in')} <b id="lgK">${this.fmt(st.left)}</b></span>` : ''}</div>`}</div>
+      ${Menus.missionsHtml ? Menus.missionsHtml() : ''}</div>`, { kind: 'login', wide: true });
+    m.querySelectorAll('[data-lsk]').forEach(e => { const c = Menus.skinCanvas(e.dataset.lsk, parseInt(getComputedStyle(e).getPropertyValue('--s')) || 46); e.appendChild(c); });
+    const go = m.querySelector('#lgGo'); if (go) go.onclick = () => this.claim(go);
+    clearInterval(this._iv);
+    this._iv = setInterval(() => { const t = document.getElementById('lgT'), k = document.getElementById('lgK'); if (!t && !k) { clearInterval(this._iv); return; } const s = this.state(); if (s.ready) { clearInterval(this._iv); this.open(); return; } if (t) t.textContent = this.fmt(s.wait); if (k) k.textContent = this.fmt(s.left); }, 1000);
+    const now = m.querySelector('.lg-d.now'); if (now) setTimeout(() => now.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }), 400);
+  },
+  claim(btn) {
+    const st = this.state(); if (!st.ready) return;
+    const d = Store.d, r = this.DAYS[st.day];
+    let coins = r.coins || 0, got = [];
+    if (r.skin) { if (d.skins.includes(r.skin)) coins += r.skin === 'royal' ? 4000 : 2000; else { d.skins.push(r.skin); got.push('skin'); } }
+    if (r.crate) d.freeCrates[r.crate] = (d.freeCrates[r.crate] || 0) + (r.n || 1);
+    if (r.mega) { try { Mega.add(r.mega); } catch (e) { } }
+    d.coins += coins; d.dailyDay = (st.day + 1) % this.DAYS.length; d.dailyAt = Date.now(); d.loginStreak = st.streak + 1;
+    V11.noFly = true; Store.save();
+    const tile = document.querySelector('.lg-d.now');
+    if (tile) { tile.classList.remove('now'); tile.classList.add('claim'); }
+    Audio2.play('reveal'); try { Cine.flash(0.35); } catch (e) { }
+    if (tile) { const c = document.createElement('canvas'); c.className = 'lg-conf'; document.body.appendChild(c); Joy.confetti(c); setTimeout(() => c.remove(), 3000); }
+    setTimeout(() => { if (coins) Joy.coins(coins, tile || btn); V11.noFly = false; try { Menus.refreshCoins(); Menus.updateDaily(); } catch (e) { } }, 450);
+    if (r.skin && got.length) setTimeout(() => Joy.burst(T6('NEW SKIN', 'NEUER SKIN'), tr((SKINS.find(s => s.key === r.skin) || {}).name || ''), 'lvl', 2600), 900);
+    setTimeout(() => { if (!$('#modalWrap').classList.contains('hidden')) this.open(); }, r.skin && got.length ? 3600 : 1300);
+  },
+};
+Store.daily = function () { const s = LOGIN.state(); return { day: s.day, ready: s.ready, wait: s.wait }; };
+Menus.dailyRewards = function (auto) { if (auto === true) return; LOGIN.open(); };
+// it opens by itself once per visit when a day is waiting (after the rework window)
+{
+  let shown = false, ready0 = 0;
+  const tryOpen = () => {
+    if (shown) return;
+    if (!Intro.done9 || App.mode !== 'menu' || !$('#modalWrap').classList.contains('hidden') || (typeof NL !== 'undefined' && NL.on) || !$('#loading').classList.contains('hidden') || !document.documentElement.classList.contains('v9-in') || (Store.d && Store.d.rwGift > 0)) { ready0 = 0; setTimeout(tryOpen, 700); return; }
+    if (!ready0) { ready0 = performance.now(); setTimeout(tryOpen, 1600); return; }
+    if (performance.now() - ready0 < 1500) { setTimeout(tryOpen, 300); return; }
+    shown = true;
+    if (LOGIN.state().ready && !(typeof Dev !== 'undefined' && Dev.on())) LOGIN.open();
+  };
+  setTimeout(tryOpen, 4000);
+}
+
+// ---------------------------------------------------------------- bigger moments: rank ups and crate openings get confetti, a shockwave and a shake
+{
+  const c0 = Ranked.cine.bind(Ranked);
+  Ranked.cine = function (x, done) {
+    const out = c0(x, done);
+    try {
+      const L = this.league(x.tt), at = L >= 5 ? 1250 : 950, ov = document.getElementById('rkUp');
+      if (ov) setTimeout(() => {
+        if (!ov.isConnected) return;
+        const c = document.createElement('canvas'); c.className = 'v12-conf'; ov.appendChild(c); Joy.confetti(c);
+        const w = document.createElement('i'); w.className = 'v12-wave'; ov.appendChild(w);
+        ov.classList.add('v12-shake'); setTimeout(() => ov.classList.remove('v12-shake'), 500);
+      }, at);
+    } catch (e) { }
+    return out;
+  };
+  // crate films: when the rarity slams in, the screen celebrates in the rarity's size
+  new MutationObserver((ms) => {
+    for (const m of ms) for (const n of m.addedNodes) if (n.id === 'reveal') {
+      let fired = false;
+      new MutationObserver((ms2) => {
+        if (fired) return;
+        let bn = null; for (const m2 of ms2) for (const x of m2.addedNodes) if (x.classList && x.classList.contains('rv-banner')) bn = x;
+        if (!bn) return;
+        fired = true;
+        const txt = (bn.textContent || '').toUpperCase(), big = /ULTRA|LEGEND/.test(txt), mid = /EPI/.test(txt);
+        if (big || mid) { const c = document.createElement('canvas'); c.className = 'v12-conf'; n.appendChild(c); Joy.confetti(c); if (big) setTimeout(() => Joy.confetti(c), 500); }
+        const w = document.createElement('i'); w.className = 'v12-wave' + (big ? ' big' : ''); n.appendChild(w); setTimeout(() => w.remove(), 1200);
+        n.classList.add('v12-shake'); setTimeout(() => n.classList.remove('v12-shake'), 500);
+      }).observe(n, { childList: true, subtree: true });
+    }
+  }).observe(document.body, { childList: true });
+}
+
+// ---------------------------------------------------------------- the developer panel can play every new moment
+{
+  const p0 = Dev.panel.bind(Dev);
+  Dev.panel = function () {
+    const out = p0.apply(this, arguments);
+    try {
+      const box = document.querySelector('#modal .dv'); if (!box || box.querySelector('.v12-dv')) return out;
+      const b = (a, label) => `<button class="btn" data-v12="${a}">${label}</button>`;
+      box.insertAdjacentHTML('beforeend', `<div class="v12-dv"><h4>Neue Momente (v12)</h4><div class="dv-g">
+        ${b('intro', 'Opening nochmal')}${b('load', 'Ladebildschirm (Match)')}${b('lvl', 'Level-Up')}${b('luck', 'Glücksfund')}${b('streak', 'Siegesserie')}
+        ${b('coins', 'Münzen fliegen')}${b('mile', 'Meilenstein 25%')}${b('kill', 'Doppelschlag')}${b('login', 'Login-Belohnung bereit')}${b('login0', 'Serie verpasst (Tag 1)')}
+        ${b('rework', 'Rework-Fenster')}${b('skin', 'Neuer-Skin-Moment')}</div></div>`);
+      box.addEventListener('click', (e) => {
+        const x = e.target.closest('[data-v12]'); if (!x) return; e.stopPropagation(); Audio2.play('click');
+        const d = Store.d, a = x.dataset.v12;
+        if (a === 'intro') { Menus.close(); location.reload(); }
+        else if (a === 'load') { Menus.close(); NL.show('Welt'); setTimeout(() => NL.done(), 1800); }
+        else if (a === 'lvl') { Menus.close(); Joy.burst('LEVEL UP', 'Level ' + ((d.level | 0) + 1) + ' · +150 Münzen', 'lvl', 2600); }
+        else if (a === 'luck') Joy.toast(`<b>${T6('LUCKY DROP', 'GLÜCKSFUND')}</b><span>${T6('a free skin crate!', 'eine gratis Skin-Kiste!')}</span>`, 'luck');
+        else if (a === 'streak') Joy.toast(`<b>3 ${T6('WINS IN A ROW', 'SIEGE IN FOLGE')}</b><span>${T6('keep the streak alive', 'halte die Serie am Leben')}</span>`, 'streak');
+        else if (a === 'coins') { d.coins += 2500; V11.noFly = true; Store.save(); Joy.coins(2500, x); setTimeout(() => { V11.noFly = false; Menus.refreshCoins(); }, 300); }
+        else if (a === 'mile') { Menus.close(); Cine.big(`25% ${T6('OF THE WORLD', 'DER WELT')}`, T6('Keep growing', 'Wachse weiter'), 'gold'); }
+        else if (a === 'kill') { Menus.close(); Cine.big(T6('DOUBLE STRIKE', 'DOPPELSCHLAG'), `2 ${T6('nations in a row', 'Nationen am Stück')}`, 'gold'); }
+        else if (a === 'login') { d.dailyAt = Date.now() - 11 * 3600e3; Store.save(); LOGIN.open(); }
+        else if (a === 'login0') { d.dailyAt = Date.now() - 30 * 3600e3; d.dailyDay = 5; Store.save(); LOGIN.open(); }
+        else if (a === 'rework') { d.rwGift = 10000; Menus.close(); setTimeout(() => { try { Menus.reworkWin && Menus.reworkWin(); } catch (x2) { } }, 100); UI.toast('Rework-Fenster erscheint gleich'); }
+        else if (a === 'skin') { Menus.close(); Joy.burst(T6('NEW SKIN', 'NEUER SKIN'), tr('Royal'), 'lvl', 2600); }
+      });
+    } catch (e) { console.warn('v12 dev', e); }
+    return out;
+  };
+}
+
 // start right away (the script sits at the end of <body>, the DOM is ready) — don't wait for fonts
 BOOT.watch = setTimeout(() => { if (!BOOT.done) bootFail('Loading is taking unusually long.', true); }, 20000);
 try { App.boot().catch(e => bootFail(e && e.message ? e.message : String(e))); } catch (e) { bootFail(e && e.message ? e.message : String(e)); }
@@ -21367,7 +21715,7 @@ try { App.boot().catch(e => bootFail(e && e.message ? e.message : String(e))); }
     var e = document.createElement('script'); e.text = s.textContent; s.parentNode.removeChild(s); document.body.appendChild(e);
   };
   var raf = window.requestAnimationFrame || function (f) { return setTimeout(f, 16); };
-  raf(function () { raf(function () { setTimeout(go, 20); }); });
+  raf(function () { raf(function () { setTimeout(go, 900); }); });
 })();
 </script>
 </body>
