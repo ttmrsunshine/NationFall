@@ -4442,7 +4442,6 @@ html.v9-in .m9-promo .m9-pr-img canvas { animation: v10float 4s ease-in-out infi
 @keyframes v10float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-4px) rotate(-2deg); } }
 
 /* ---------- windows switch on like an old screen ---------- */
-html.v9.inmenu #modal:not(.hidden) { animation: v10crt .32s cubic-bezier(.16, 1, .3, 1) both !important; }
 @keyframes v10crt { 0% { transform: scale(1, .02); filter: brightness(3); opacity: .6; } 45% { transform: scale(1, 1.02); filter: brightness(1.3); opacity: 1; } 100% { transform: none; filter: none; } }
 
 /* ---------- the loading screen between menu and match ---------- */
@@ -4701,6 +4700,119 @@ html:has(#endCine.on) .joy-toast { white-space: nowrap; top: auto; bottom: calc(
 .ms-r.wk { flex-wrap: wrap; } .ms-r .wk-p { flex: 1 0 100%; height: 4px; border-radius: 2px; background: rgba(0,0,0,.35); overflow: hidden; } .ms-r .wk-p i { display: block; height: 100%; background: var(--gbtn); border-radius: 2px; }
 .diary td small { display: block; margin-top: 2px; color: var(--text-3); font-weight: 600; font-size: 11px; } .diary .w { color: var(--gold); } .diary-e { padding: 12px; border-radius: 10px; background: rgba(255,255,255,.04); color: var(--text-2); font-size: 13px; }
 </style>
+<style id="nf-v15-css">
+/* ============================================================================
+   v15 — motion you can see
+   ============================================================================ */
+#nfWarp, #nfSparks { position: fixed; inset: 0; width: 100%; height: 100%; display: none; pointer-events: none; }
+#nfWarp { z-index: 9995; pointer-events: auto; } #nfSparks { z-index: 9994; }
+#nfWarpN { position: fixed; z-index: 9996; left: 50%; top: 50%; width: 92px; height: 92px; margin: -46px 0 0 -46px; pointer-events: none; opacity: 0; } #nfWarpN svg { width: 100%; height: 100%; display: block; }
+#nfWarpN.in { animation: nf15n .62s cubic-bezier(.2, 1.3, .4, 1) both; } #nfWarpN.out { animation: nf15no .42s cubic-bezier(.5, 0, .9, .4) both; }
+@keyframes nf15n { 0%, 20% { opacity: 0; transform: rotate(-200deg) scale(.2); } 100% { opacity: 1; transform: none; } }
+@keyframes nf15no { from { opacity: 1; transform: none; } to { opacity: 0; transform: rotate(120deg) scale(2.6); } }
+#nlMapC { width: min(440px, 80vw); height: auto; aspect-ratio: 2 / 1; margin-bottom: 26px; image-rendering: pixelated; transform-origin: 50% 50%; }
+#nfLoad.dive #nlMapC { transform: scale(5); opacity: 0; transition: transform .5s cubic-bezier(.6, 0, .9, .5), opacity .22s .26s ease-in; }
+#nfLoad.dive .nl-c, #nfLoad.dive .nl-map, #nfLoad.dive .nl-tip { opacity: 0; transition: opacity .2s; }
+
+/* windows: in with a swing, out the same way */
+#modal.nf15in { animation: nf15win .52s cubic-bezier(.16, 1.12, .3, 1) both !important; }
+@keyframes nf15win { 0% { opacity: 0; transform: perspective(1100px) translate(90px, 34px) rotateY(-16deg) scale(.86); filter: brightness(2.2); } 55% { opacity: 1; filter: none; } 100% { transform: none; } }
+#modal.nf15in .mh h2 { animation: nf15h .5s .1s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes nf15h { from { opacity: 0; transform: translateX(34px); } to { opacity: 1; transform: none; } }
+.nf-ghost, .nf-ghost * { animation: none !important; pointer-events: none !important; }
+.nf-ghost #modal { transition: transform .27s cubic-bezier(.5, 0, .8, .4), opacity .24s ease-in; } .nf-ghost { transition: background-color .27s; }
+.nf-ghost.go { background: transparent !important; } .nf-ghost.go #modal { transform: translate(110px, 24px) scale(.88); opacity: 0; }
+#modal.v11-new .mh ~ * > * { animation-name: nf15rise; animation-duration: .5s; }
+@keyframes nf15rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+
+/* the menu makes room: list to the left, card down, and everything comes back */
+#m9 .m9-head, #m9 .m9-list, #m9 .m9-promo, #m9 .m9-top, #m9 .m9-foot { transition: transform .5s cubic-bezier(.16, 1, .3, 1), opacity .3s; }
+html.nf-modal #m9 .m9-list { translate: -46px 0; } html.nf-modal #m9 .m9-promo { translate: 0 50px; } html.nf-modal #m9 .m9-top { translate: 0 -24px; }
+#m9 .m9-list, #m9 .m9-promo, #m9 .m9-top, #m9 .m9-head, #m9 .m9-foot { transition: translate .55s cubic-bezier(.16, 1, .3, 1), opacity .3s; translate: 0 0; }
+html.rk-open #m9 { pointer-events: none; } html.rk-open #m9 > * { pointer-events: none; opacity: 0 !important; }
+html.rk-open #m9 .m9-list { translate: -320px 0; } html.rk-open #m9 .m9-promo { translate: 0 220px; } html.rk-open #m9 .m9-top { translate: 0 -80px; } html.rk-open #m9 .m9-head { translate: -60px 0; }
+html.v9-in .m9-it { animation-name: nf15it; animation-duration: .62s; } .m9-list.in .m9-it, .m9-list.in .m9-crumb { animation-name: nf15it; animation-duration: .56s; }
+@keyframes nf15it { 0% { opacity: 0; transform: translateX(-70px) skewX(14deg); } 60% { opacity: 1; } 100% { transform: none; } }
+.m9-list.out .m9-it, .m9-list.out .m9-crumb { animation-name: nf15out !important; } @keyframes nf15out { to { opacity: 0; transform: translateX(80px) skewX(-14deg); } }
+html.v9-in .m9-promo { animation-name: nf15pr; animation-duration: .8s; } @keyframes nf15pr { 0% { opacity: 0; transform: translateY(150px) rotate(9deg); } 100% { opacity: 1; transform: none; } }
+.m9-g:first-child .m9-it:first-child .m9-l { background: linear-gradient(100deg, currentColor 42%, #ffd97a 50%, currentColor 58%) 0 0 / 300% 100%; }
+/* PLAY breathes: a light runs through the word */
+#m9 .m9-list[data-view="main"] .m9-g:first-child .m9-it:first-child .m9-l, #rkScr.v15 .m9-it.rk .m9-l { -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; background-image: linear-gradient(100deg, var(--a, #fff) 44%, var(--b, #ffcb5c) 50%, var(--a, #fff) 56%); background-size: 320% 100%; animation: nf15shine 4.2s 1.6s ease-in-out infinite; }
+#rkScr.v15 .m9-it.rk .m9-l { --a: #f3d27a; --b: #ffffff; }
+@keyframes nf15shine { 0%, 35% { background-position: 100% 0; } 75%, 100% { background-position: 0% 0; } }
+
+/* ---------- ranked: part of the menu ---------- */
+#rkScr.v15 { position: fixed; inset: 0; z-index: 38; opacity: 1; background: none; transition: none; color: #c9ced8; font-family: var(--f); isolation: isolate; overflow: hidden; --uiz: var(--uiset); }
+body.uiz #rkScr.v15 { zoom: var(--uiz); }
+#rkScr.v15 .m9-shade { background: radial-gradient(90% 90% at 66% 46%, transparent 20%, rgba(0,0,0,.6) 100%), linear-gradient(90deg, rgba(0,0,0,.6), rgba(0,0,0,.12) 60%, rgba(0,0,0,.35)); }
+#rkScr.v15 .m9-shade::after { content: ''; position: absolute; inset: 0; background: radial-gradient(50% 50% at 62% 44%, color-mix(in srgb, var(--c2, #6a7fa6) 46%, transparent), transparent 70%); opacity: .5; transition: background .4s; }
+.rk-w { position: absolute; inset: 0; padding: calc(40px + var(--safe-t, 0px)) calc(28px + var(--safe-r, 0px)) calc(20px + var(--safe-b, 0px)) calc(44px + var(--safe-l, 0px)); display: grid; grid-template-columns: minmax(230px, 30%) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: 14px 20px; }
+#rkScr.v15 .rk-head { position: relative; left: 0; top: 0; grid-column: 1 / -1; gap: 12px; } .rk-head small { align-self: flex-end; margin: 0 0 9px 8px; font: 500 12.5px/1 var(--f); color: #8d939e; }
+#rkScr.v15 .rk-list { position: relative; left: 4px; top: 10px; }
+.rk-list .m9-it.cur .m9-l { color: #fff; } .rk-list .m9-it.cur .m9-l::before { opacity: 1; transform: none; }
+.rk-hero { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; touch-action: pan-y; min-height: 0; }
+.rk-em { width: 200px; height: 200px; display: grid; place-items: center; filter: drop-shadow(0 18px 26px rgba(0,0,0,.6)); animation: nf15fl 4s ease-in-out infinite; }
+@keyframes nf15fl { 50% { translate: 0 -13px; rotate: 1.6deg; } }
+.rk-rays, .rk-pul { position: absolute; left: 50%; top: 36%; pointer-events: none; z-index: -1; border-radius: 50%; }
+.rk-rays { width: 620px; height: 620px; margin: -310px 0 0 -310px; background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--c1, #dfe8ff) 17%, transparent) 0 7deg, transparent 7deg 20deg); -webkit-mask: radial-gradient(circle, #000 16%, transparent 64%); mask: radial-gradient(circle, #000 16%, transparent 64%); animation: joyrays 26s linear infinite; }
+.rk-pul { width: 220px; height: 220px; margin: -110px 0 0 -110px; border: 2px solid var(--c1, #dfe8ff); animation: nf15pul 2.8s ease-out infinite; } @keyframes nf15pul { from { transform: scale(.7); opacity: .7; } to { transform: scale(2.3); opacity: 0; } }
+.rk-nm { margin: 0; font: 800 46px/1 var(--f); letter-spacing: -.02em; color: #fff; text-shadow: 0 3px 14px rgba(0,0,0,.6); } .rk-nm em { font-style: normal; font-variant-numeric: tabular-nums; }
+.rk-bar { width: min(360px, 90%); height: 8px; background: rgba(255,255,255,.14); overflow: hidden; border-radius: 2px; } .rk-bar i { display: block; height: 100%; width: 100%; transform: scaleX(var(--w)); transform-origin: 0 50%; background: linear-gradient(90deg, var(--c2, #8fa3c7), var(--c1, #dfe8ff)); animation: nf15bar 1.1s .35s cubic-bezier(.16, 1, .3, 1) both; } @keyframes nf15bar { from { transform: scaleX(0); } }
+.rk-steps { display: flex; gap: 26px; font: 700 17px/1 var(--f); color: #6e7480; } .rk-steps span { position: relative; } .rk-steps small { margin-left: 5px; font: 500 11.5px/1 var(--f); } .rk-steps .got { color: #c9ced8; } .rk-steps .cur { color: var(--c1, #fff); } .rk-steps .cur::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: currentColor; }
+.rk-sub { margin: 0; font: 500 14px/1.4 var(--f); color: #aeb4bf; } .rk-sub b { color: #fff; }
+.rk-foot { grid-column: 1 / -1; display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; padding-right: 196px; } .rk-stt { margin: 0 0 6px 4px; font: 500 12.5px/1.4 var(--f); color: #8d939e; } .rk-stt b { color: #dfe3ea; }
+.rk-lg { display: flex; gap: 4px; } .rk-lg button { width: 62px; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 4px 0 6px; background: none; border: 0; border-bottom: 2px solid transparent; color: #8d939e; cursor: pointer; transition: transform .3s cubic-bezier(.16, 1.4, .3, 1), opacity .2s, color .2s; } .rk-lg small { font: 600 10.5px/1 var(--f); }
+.rk-lg .lock { opacity: .45; filter: saturate(.5); } .rk-lg .me small { color: var(--c1, #fff); } .rk-lg .on { transform: translateY(-9px) scale(1.18); opacity: 1; color: #fff; filter: none; border-bottom-color: var(--c1, #fff); }
+.rk-next .m9-pr-img { overflow: hidden; } .rk-next img { width: 100%; height: 100%; object-fit: cover; display: block; animation: nf15pan 16s ease-in-out infinite alternate; } @keyframes nf15pan { from { transform: scale(1.1) translateX(-3%); } to { transform: scale(1.45) translateX(6%); } }
+.rk-pane { overflow-y: auto; min-height: 0; padding: 4px 6px 10px 0; -webkit-overflow-scrolling: touch; } .rk-pane > p { margin: 0 0 16px; font: 500 13.5px/1.5 var(--f); color: #aeb4bf; }
+.rk-rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 26px; align-content: center; } .rk-rules > div { display: flex; gap: 13px; font: 500 13.5px/1.5 var(--f); color: #aeb4bf; } .rk-rules b { color: #fff; } .rk-rules .ic { width: 24px; height: 24px; flex: none; color: var(--gold, #f6b13c); }
+/* coming in */
+#rkScr.v15.enter .rk-head { animation: nf15it .5s .04s cubic-bezier(.16, 1, .3, 1) both; } #rkScr.v15.enter .m9-title span { animation: v10type .01s steps(1) both; animation-delay: calc(.16s + var(--i) * .055s); }
+#rkScr.v15.enter .rk-em { animation: nf15em .85s .12s cubic-bezier(.2, 1.35, .4, 1) both, nf15fl 4s 1s ease-in-out infinite; } @keyframes nf15em { 0% { opacity: 0; transform: translateX(240px) rotate(70deg) scale(.3); } 40% { opacity: 1; } 100% { transform: none; } }
+#rkScr.v15.enter .rk-nm { animation: nf15st .55s .42s cubic-bezier(.2, 1.3, .4, 1) both; } @keyframes nf15st { from { opacity: 0; transform: scale(2.1); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+#rkScr.v15:is(.enter, .swl, .swr) :is(.rk-steps, .rk-sub) { animation: nf15rise .5s .55s cubic-bezier(.16, 1, .3, 1) both; }
+#rkScr.v15.enter .rk-lg button { animation: nf15lg .55s cubic-bezier(.2, 1.4, .4, 1) backwards; animation-delay: calc(.4s + var(--i) * .05s); } @keyframes nf15lg { from { opacity: 0; transform: translateY(70px); } }
+#rkScr.v15.enter .rk-next { animation: nf15pr .8s .5s cubic-bezier(.16, 1, .3, 1) both; } #rkScr.v15.enter .rk-stt { animation: v9fadein2 .6s .8s both; }
+#rkScr.v15:not(.enter):not(.swv) .rk-list * { animation: none; }
+/* another league: the old one is gone, the new one swings in from its side */
+#rkScr.v15.swr .rk-em { animation: nf15r .55s cubic-bezier(.2, 1.3, .4, 1) both, nf15fl 4s .6s ease-in-out infinite; } #rkScr.v15.swl .rk-em { animation: nf15l .55s cubic-bezier(.2, 1.3, .4, 1) both, nf15fl 4s .6s ease-in-out infinite; }
+@keyframes nf15r { from { opacity: 0; transform: translateX(260px) rotate(50deg) scale(.4); } to { opacity: 1; transform: none; } } @keyframes nf15l { from { opacity: 0; transform: translateX(-260px) rotate(-50deg) scale(.4); } to { opacity: 1; transform: none; } }
+#rkScr.v15:is(.swl, .swr) .rk-nm { animation: nf15st .4s .14s cubic-bezier(.2, 1.3, .4, 1) both; }
+#rkScr.v15 .rk-rules > div, #rkScr.v15 .rkcb { animation: nf15r2 .55s cubic-bezier(.16, 1.1, .3, 1) both; animation-delay: calc(.06s + var(--i) * .055s); } @keyframes nf15r2 { from { opacity: 0; transform: translateX(90px) rotate(4deg); } to { transform: none; } }
+#rkScr.v15.still .rkcb { animation: none; }
+/* going out, and into the match */
+#rkScr.v15.bye > *, #rkScr.v15.bye .rk-w > * { transition: transform .28s cubic-bezier(.5, 0, .8, .4), opacity .24s; } #rkScr.v15.bye { pointer-events: none; } #rkScr.v15.bye :is(.rk-list, .rk-head) { transform: translateX(-160px); opacity: 0; } #rkScr.v15.bye :is(.rk-hero, .rk-pane) { transform: translateX(220px) scale(.7); opacity: 0; } #rkScr.v15.bye :is(.rk-foot, .rk-next) { transform: translateY(140px); opacity: 0; } #rkScr.v15.bye > .m9-shade { opacity: 0; }
+#rkScr.v15.launch .rk-em { animation: nf15go .6s cubic-bezier(.6, 0, .9, .5) both; } @keyframes nf15go { 30% { transform: scale(.82) rotate(-6deg); } 100% { transform: scale(5) rotate(14deg); opacity: 0; } }
+@media (max-width: 700px) and (min-height: 601px) {
+  .rk-w { padding: calc(26px + var(--safe-t, 0px)) 18px calc(18px + var(--safe-b, 0px)) 22px; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 8px; }
+  .rk-head small { display: none; } .rk-em { width: 150px; height: 150px; } .rk-em svg { width: 145px; height: 145px; } .rk-nm { font-size: 34px; } .rk-hero { gap: 9px; justify-content: flex-start; } .rk-rays { width: 440px; height: 440px; margin: -220px 0 0 -220px; top: 30%; }
+  .rk-foot { padding-right: 0; flex-direction: column-reverse; align-items: stretch; gap: 8px; } .rk-lg { justify-content: space-between; } .rk-lg button { width: 40px; } .rk-lg svg { width: 32px; height: 32px; } .rk-lg small { font-size: 8.5px; } .rk-next { display: none; } .rk-rules { grid-template-columns: 1fr; gap: 14px; align-content: start; }
+  #rkScr.v15 .rk-list { top: 4px; } #rkScr.v15 .rk-list .m9-g + .m9-g { margin-top: -6px; }
+}
+@media (max-height: 600px) {
+  .rk-w { padding: calc(14px + var(--safe-t, 0px)) calc(16px + var(--safe-r, 0px)) 10px calc(20px + var(--safe-l, 0px)); gap: 4px 16px; } #rkScr.v15 .rk-head { gap: 8px; } #rkScr.v15 .rk-list { flex-direction: column; gap: 8px; top: 4px; }
+  .rk-em { width: 100px; height: 100px; } .rk-em svg { width: 98px; height: 98px; } .rk-nm { font-size: 27px; } .rk-hero { gap: 7px; } .rk-foot { padding-right: 170px; } .rk-stt { display: none; } .rk-foot { justify-content: center; } .rk-lg svg { width: 28px; height: 28px; } .rk-lg button { width: 50px; } .rk-rays { width: 360px; height: 360px; margin: -180px 0 0 -180px; }
+}
+
+/* ---------- in the match ---------- */
+.nf15sh { position: absolute; inset: 0; display: block; background: linear-gradient(90deg, transparent, rgba(255,255,255,.6), transparent); transform: translateX(-100%); } #trFill { position: relative; overflow: hidden; }
+#popup:not(.hidden) { animation: nf15pop .34s cubic-bezier(.16, 1.35, .3, 1) both; transform-origin: 0 50%; } #popup.sheet:not(.hidden) { animation-name: nf15sheet; }
+@keyframes nf15pop { from { opacity: 0; transform: scale(.7) translateY(14px); } to { opacity: 1; transform: none; } } @keyframes nf15sheet { from { opacity: 0; transform: translateY(110px); } to { opacity: 1; transform: none; } }
+#feed .msg { animation: nf15msg .5s cubic-bezier(.16, 1.2, .3, 1) both; } @keyframes nf15msg { from { opacity: 0; transform: translateX(-120px); } to { opacity: 1; transform: none; } } #feed .msg.out { animation: nf15mo .3s ease-in both; } @keyframes nf15mo { to { opacity: 0; transform: translateX(-90px); } }
+#buildBar button:not(.poor):not(.locked) .ic { transition: transform .3s cubic-bezier(.2, 1.6, .4, 1); } #buildBar button:active .ic { transform: scale(1.35) rotate(-10deg); }
+html.v11-hudin #hud .toolbar, html.v11-hudin #mini { animation-duration: .9s; } html.v11-hudin #bottom { animation: nf15up .95s .2s cubic-bezier(.16, 1.1, .3, 1) both; } @keyframes nf15up { from { transform: translateY(260px); } to { transform: none; } }
+.floaty { animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
+@media (prefers-reduced-motion: reduce) { .rk-rays, .rk-pul, .rk-em, .rk-next img { animation: none !important; } }
+#rkScr.v15 .m9-title span { opacity: 1; } #rkScr.v15.enter .m9-title span { animation: v10type .01s steps(1) both !important; animation-delay: calc(.16s + var(--i) * .055s) !important; }
+#rkScr.v15:not(.enter) .rk-next { animation: none; }
+#rkScr.v15 .m9-shade::before { content: ''; position: absolute; inset: 0; background: radial-gradient(34% 40% at 65% 52%, rgba(4,6,11,.62), transparent 100%), linear-gradient(0deg, rgba(4,6,11,.72), transparent 26%); }
+#rkScr.v15.sub .m9-shade::before { background: linear-gradient(90deg, rgba(4,6,11,.35), rgba(4,6,11,.78) 34%); }
+#rkScr.v15 .rk-rules > div { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; } #rkScr.v15 .rk-rules { background: none; border: 0; padding: 4px 6px 10px 0; } #rkScr.v15 .rk-rules::before, #rkScr.v15 .rk-rules::after { content: none; }
+#rkScr.v15 .rk-lg small { text-shadow: 0 1px 3px #000; color: #aeb4bf; } #rkScr.v15 .rk-lg .lock { opacity: .62; }
+#rkScr.v15 .rk-steps { color: #aeb4bf; } #rkScr.v15 .rk-sub { color: #d3d7df; }
+#rkScr.v15 .rk-rules { align-content: safe center; }
+@media (max-width: 700px) and (min-height: 601px) { #rkScr.v15 .rk-hero { margin-top: 34px; } #rkScr.v15 .rk-pane { margin-top: 12px; } }
+</style>
 
 </head>
 <body>
@@ -4715,6 +4827,31 @@ html:has(#endCine.on) .joy-toast { white-space: nowrap; top: auto; bottom: calc(
   <div class="loadbar"><i id="loadfill"></i></div>
   <div id="loadtxt">Loading the world map…</div>
 </div>
+<script id="nf-motion">
+// motion: many phones and tablets have "reduce motion" switched on without their owner knowing it. Every animation of
+// the game hung on that switch. Now the player decides: all animations, or less motion (asked once, also in the settings).
+window.NFM = {
+  os: false, mode: '',
+  init: function () {
+    try { this.os = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { }
+    try { this.mode = localStorage.getItem('nf-motion') || ''; } catch (e) { }
+    this.rules = [];
+    for (var i = 0; i < document.styleSheets.length; i++) {
+      var r; try { r = document.styleSheets[i].cssRules; } catch (e) { continue; }
+      for (var k = 0; r && k < r.length; k++) if (r[k].media && /prefers-reduced-motion/.test(r[k].media.mediaText)) this.rules.push(r[k]);
+    }
+    this.apply();
+  },
+  less: function () { return this.mode === 'less' || (this.mode !== 'full' && this.os); },
+  apply: function () {
+    var on = this.less();
+    for (var i = 0; i < this.rules.length; i++) try { this.rules[i].media.mediaText = on ? 'all' : 'not all'; } catch (e) { }
+    document.documentElement.classList.toggle('nf-less', on);
+  },
+  set: function (m) { this.mode = m; try { localStorage.setItem('nf-motion', m); } catch (e) { } this.apply(); },
+};
+try { NFM.init(); } catch (e) { }
+</script>
 <script>
 // the loading screen counts and the tile turns from the very first frame, before the big game script starts
 (function () {
@@ -4902,9 +5039,9 @@ const MAPS=[{"id":"world","name":"World","desc":"The classic. 72 nations fight f
 //  only + - * / Math.sqrt Math.floor Math.imul and integer ops. No Math.random,
 //  no Math.pow/sin/cos/exp/log/hypot inside the simulation.
 // ============================================================================
-const VERSION = 'sf-14.0.0';
+const VERSION = 'sf-15.0.0';
 // saved matches of these versions still replay to the same moment (nothing in their rules changed)
-const SAVE_OK = new Set(['sf-13.0.0', VERSION]);
+const SAVE_OK = new Set(['sf-13.0.0', 'sf-14.0.0', VERSION]);
 // pacing: shorter matches run a faster economy so a 10-minute game still feels complete
 const TIME_LIMITS = [300, 600, 900, 1200, 1800, 2700];
 const PACE = (sec) => 1;   // normal speed for every match length (short matches used to run faster: too hectic)
@@ -10160,6 +10297,7 @@ class Renderer {
     }
     } catch (e) { this.layerError(e); }
     try { if (g.phase >= 1 && z >= 0.7) this.drawFronts(ctx, ox, oy, z, now); } catch (e) { this.layerError(e); }
+    try { if (g.phase === 1 && App.mode !== 'menu') this.drawMarch(ctx, ox, oy, z, now); } catch (e) { this.layerError(e); }
     try {
     // ---- mobiles
     for (const u of g.mobiles) {
@@ -10216,6 +10354,90 @@ class Renderer {
     // ---- arrows at the screen edge for boats and nukes coming at you from off-screen
     try { this.drawThreats(ctx, ox, oy, z, now); } catch (e) { this.layerError(e); }
     ctx.restore();
+  }
+  // one pixel soldier per colour, two steps, drawn once and kept
+  soldier(c, big) {
+    const K = c * 2 + (big ? 1 : 0), B = this._sold || (this._sold = new Map()); let cv = B.get(K); if (cv) return cv;
+    cv = document.createElement('canvas'); cv.width = 14; cv.height = 9; const X = cv.getContext('2d');
+    const P = [['.HHH.', 'HHHHH', '.FFG.', 'BBBBG', 'BBBBG', '.B.B.', '.D.D.'], ['.HHH.', 'HHHHH', '.FFG.', 'BBBBG', 'BBBBG', 'BB.B.', 'D..D.']], C = { H: rgbStr(shade(c, 0.5)), F: '#f1c9a0', B: rgbStr(shade(c, 0.86)), G: '#2a2f3a', D: '#1b2030' };
+    for (let k = 0; k < 2; k++) {
+      X.fillStyle = big ? '#ffffff' : 'rgba(255,255,255,.8)';
+      for (let y = 0; y < 7; y++) for (let x = 0; x < 5; x++) if (P[k][y][x] !== '.') X.fillRect(k * 7 + x, y, 3, 3);
+      for (let y = 0; y < 7; y++) for (let x = 0; x < 5; x++) if (P[k][y][x] !== '.') { X.fillStyle = C[P[k][y][x]]; X.fillRect(k * 7 + x + 1, y + 1, 1, 1); }
+    }
+    if (B.size > 300) B.clear(); B.set(K, cv); return cv;
+  }
+  // the armies you see: small columns march from each attacker to its front, as long as the attack lasts.
+  // Pure picture: nothing here touches the match.
+  drawMarch(ctx, ox, oy, z, now) {
+    const g = this.game, w = this.map.w, me = this.myId, less = NFM.less();
+    const M = this._mg === g ? this._march : (this._mg = g, this._march = new Map());
+    let budget = less ? 0 : 230;
+    const S = z > 4 ? 9 : 7;
+    for (const a of g.attacks) {
+      if (a.done || !a.heap || !a.heap.v.length || !a.att) continue;
+      const A = g.players[a.att]; if (!A || A.type === PT.TRIBE) continue;
+      let m = M.get(a.id);
+      if (!m || now - m.t > 500) {
+        const v = a.heap.v, L = this.labels.get(a.att), T = a.def ? this.labels.get(a.def) : null;
+        if (!L) continue;
+        // the middle of the front, moved onto a real front tile (a front can be a ring)
+        let sx = 0, sy = 0; const n = Math.min(12, v.length);
+        for (let i = 0; i < n; i++) { const t = v[(i * v.length / n) | 0]; sx += t % w; sy += (t / w) | 0; }
+        sx /= n; sy /= n; let bx = sx, by = sy, bd = 1e9;
+        for (let i = 0; i < n; i++) { const t = v[(i * v.length / n) | 0], x = t % w, y = (t / w) | 0, d = (x - sx) ** 2 + (y - sy) ** 2; if (d < bd) { bd = d; bx = x + 0.5; by = y + 0.5; } }
+        const nw = { fx: bx, fy: by, lx: L.x, ly: L.y, t: now, dx: 0, dy: 0 };
+        let dx = T ? T.x - bx : bx - L.x, dy = T ? T.y - by : by - L.y; const q = Math.hypot(dx, dy) || 1; nw.dx = dx / q; nw.dy = dy / q;
+        nw.o = []; for (let i = 1; i < 3; i++) { const t = v[((i * 0.37 + 0.06) * v.length) | 0]; nw.o.push(t % w + 0.5, ((t / w) | 0) + 0.5); }
+        if (m) { for (let i = 0; i < 4; i++) nw.o[i] = m.o[i] + (nw.o[i] - m.o[i]) * 0.35; nw.fx = m.fx + (nw.fx - m.fx) * 0.5; nw.fy = m.fy + (nw.fy - m.fy) * 0.5; }
+        M.set(a.id, m = nw);
+      }
+      const mine = a.att === me, hit = me && a.def === me;
+      const fx = m.fx * z + ox, fy = m.fy * z + oy;
+      if (fx < -160 || fy < -160 || fx > this.W + 160 || fy > this.H + 160) continue;
+      const big = Math.log10(Math.max(10, a.troops)), rows = mine || hit ? 2 : 1, n = clamp(Math.round((big - 1) * (mine || hit ? 1.7 : 1.5)), 2, mine || hit ? 7 : 5);
+      const c = A.color == null ? 0x888888 : A.color, sm = ctx.imageSmoothingEnabled; ctx.imageSmoothingEnabled = false;
+      for (let q = 0; q < (mine || hit ? 3 : 1); q++) {
+      const tx = q ? m.o[q * 2 - 2] * z + ox : fx, ty = q ? m.o[q * 2 - 1] * z + oy : fy;
+      let vx = m.lx * z + ox - tx, vy = m.ly * z + oy - ty; const d = Math.hypot(vx, vy) || 1, len = clamp(d, 26, mine || hit ? 170 : 120), nn = clamp(Math.min(n, Math.round(len / S / 1.5)), 1, 11); vx = vx / d * len; vy = vy / d * len;
+      const nx = -vy / len, ny = vx / len, bend = ((a.id + q) & 1 ? 1 : -1) * len * 0.16;
+      for (let r = 0; r < (len > 60 ? rows : 1); r++) for (let i = 0; i < nn && budget > 0; i++) {
+        budget--;
+        const u = (now / (1500 + len * 6) + i / nn + a.id * 0.137 + q * 0.21) % 1, k = 1 - u, arc = Math.sin(u * Math.PI) * bend;
+        const x = tx + vx * k + nx * (arc + (r - (rows - 1) / 2) * S * 1.7), y = ty + vy * k + ny * (arc + (r - (rows - 1) / 2) * S * 1.7) - Math.abs(Math.sin(now / 95 + i * 1.7 + r)) * S * 0.35;
+        ctx.globalAlpha = Math.min(1, u * 6, (1 - u) * 7) * (mine || hit ? 1 : 0.85);
+        const sp = this.soldier(c, mine || hit), px = z > 4 ? 2 : 1.5, st = ((now / 150 + i + r) | 0) & 1, X = Math.round(x - 3.5 * px), Y = Math.round(y - 5 * px);
+        if (vx > 0) { ctx.save(); ctx.translate(X + 7 * px, Y); ctx.scale(-1, 1); ctx.drawImage(sp, st * 7, 0, 7, 9, 0, 0, 7 * px, 9 * px); ctx.restore(); } else ctx.drawImage(sp, st * 7, 0, 7, 9, X, Y, 7 * px, 9 * px);
+      } }
+      // where they arrive: a clash that flashes
+      if (!less) {
+        const p = (now / 620 + a.id * 0.31) % 1, R = S * (1.2 + p * 3);
+        ctx.globalAlpha = (1 - p) * 0.9; ctx.strokeStyle = hit ? '#ff6b6b' : mine ? '#ffd36a' : '#fff'; ctx.lineWidth = 2;
+        for (let i = 0; i < 6; i++) { const an = i * 1.047 + a.id, c0 = Math.cos(an), s0 = Math.sin(an); ctx.beginPath(); ctx.moveTo(fx + c0 * R * 0.5, fy + s0 * R * 0.5); ctx.lineTo(fx + c0 * R, fy + s0 * R); ctx.stroke(); }
+      }
+      ctx.globalAlpha = 1; ctx.imageSmoothingEnabled = sm;
+    }
+    if (M.size > 60) for (const [k, m] of M) if (now - m.t > 3000) M.delete(k);
+    // your capital beats like a heart, so you always find home
+    const P = g.players[me];
+    if (P && P.alive && P.capital >= 0 && !less) {
+      const x = (P.capital % w + 0.5) * z + ox, y = (((P.capital / w) | 0) + 0.5) * z + oy;
+      if (x > -40 && y > -40 && x < this.W + 40 && y < this.H + 40) for (let i = 0; i < 2; i++) {
+        const p = ((now + i * 260) % 2600) / 1300; if (p > 1) continue;
+        ctx.globalAlpha = (1 - p) * 0.75; ctx.strokeStyle = rgbStr(shade(P.color == null ? 0xffffff : P.color, 1.5)); ctx.lineWidth = 2.5 * (1 - p) + 0.5;
+        ctx.beginPath(); ctx.arc(x, y, 7 + p * 30, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    }
+    // trade: every ship of yours that arrives leaves a coin that hops
+    if (this._coins && this._coins.length) {
+      this._coins = this._coins.filter(c => now - c.t < 1100);
+      for (const c of this._coins) {
+        const p = (now - c.t) / 1100, x = (c.x + 0.5) * z + ox, y = (c.y + 0.5) * z + oy - Math.sin(Math.min(1, p * 1.5) * Math.PI / 2) * 30, wd = Math.abs(Math.cos(now / 90)) * 6 + 1.5;
+        ctx.globalAlpha = p > 0.7 ? (1 - p) / 0.3 : 1; ctx.fillStyle = '#7a4b08'; ctx.beginPath(); ctx.ellipse(x, y, wd + 1.6, 8.6, 0, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#ffc93c'; ctx.beginPath(); ctx.ellipse(x, y, wd, 7, 0, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
   }
   // flickering sparks along the front of every visible attack: you see where the fighting is
   drawFronts(ctx, ox, oy, z, now) {
@@ -14155,7 +14377,7 @@ const Menus = {
         ${row('setClean', 'eye', 'Clean look', d.clean !== false, 'Fewer sparkles, glows and film grain')}
         ${row('setShake', 'bolt', 'Screen shake', d.shake !== false, 'When bombs land near you')}
         ${row('setQuality', 'eye', 'Sharp graphics', d.quality >= 1, 'Uses more battery')}
-        ${row('setSaver', 'bolt', 'Battery saver', !!d.saver, 'Half the frames: much less battery and heat')}</div>
+        ${row('setMotion', 'play', T6('All animations', 'Alle Animationen'), !NFM.less(), T6('Transitions, marching troops, living menus', 'Übergänge, marschierende Truppen, lebendige Menüs'))}${row('setSaver', 'bolt', 'Battery saver', !!d.saver, 'Half the frames: much less battery and heat')}</div>
       <h4>Interface</h4><div class="sgroup"><div class="srow uis"><span class="si">${svgIcon('eye')}</span><span class="st"><b>Interface size</b><small>Auto: bigger on large monitors</small></span><b class="num uiz" id="uiZv">${Math.round(UIS.z * 100)}%</b></div>
         <div class="seg" data-uiseg="1">${[['s', 'Smaller'], ['a', 'Auto'], ['l', 'Larger'], ['xl', 'Largest']].map(([v, l]) => `<button data-ui="${v}" class="${(d.uiSize || 'a') === v ? 'on' : ''}">${l}</button>`).join('')}</div></div>
       <p class="skeys">1–7 build · 8 9 0 nukes · Q E troop share · Space find yourself · Tab leaderboard · Esc cancel</p></div>`, { kind: 'settings' });
@@ -14170,6 +14392,7 @@ const Menus = {
     on('#setNames', el => { d.names = el.checked; App.r.showNames = d.names; });
     on('#setIcons', el => { d.icons = el.checked; App.r.showIcons = d.icons; });
     on('#setQuality', el => { d.quality = el.checked ? 1 : 0; App.r.quality = d.quality; App.r.resize(); });
+    on('#setMotion', el => { NFM.set(el.checked ? 'full' : 'less'); try { FX6.set(Season._cur && Store.d.evfx !== false ? Season._cur.fx : null); } catch (e) { } });
     on('#setSaver', el => { d.saver = el.checked; App.r.resize(); });
     on('#setDay', el => { d.daynight = el.checked; });
     on('#setShake', el => { d.shake = el.checked; });
@@ -14410,7 +14633,7 @@ const Menus = {
       <label class="so-off"><input type="checkbox" id="soOff"> Do not show this again</label>`, { kind: 'offer' });
     this.paintSkins(m); this.stagger(m);
     const off = () => { if (m.querySelector('#soOff').checked) { d.noOffer = true; Store.save(); } };
-    m.querySelector('#soAll').onclick = () => { off(); UI.endHide = true; App.leaveMatch && this.closeEnd(); App.leaveMatch(); setTimeout(() => this.shop('skins'), 60); };
+    m.querySelector('#soAll').onclick = () => { off(); UI.endHide = true; App.leaveMatch && this.closeEnd(); App.leaveMatch(); setTimeout(() => this.shop('skins'), NFM.less() ? 60 : 1500); };
     m.querySelector('#soNo').onclick = () => { off(); this.close(); };
     m.querySelectorAll('[data-so]').forEach(b => b.onclick = () => {
       const x = SKINS.find(q => q.key === b.dataset.so), price = SKIN_COINS[x.rarity];
@@ -15546,6 +15769,17 @@ const Menus = {
 // ============================================================================
 //  App: boot, main loop, sessions (menu demo / solo / host / client)
 // ============================================================================
+// the map behind the menu is a place: every menu looks at another part of it, and the camera travels there
+const MenuCam = {
+  z: 1, x: 0, y: 0, tz: 1, tx: 0, ty: 0, f: 0, px: 0.47, py: 0.42,
+  // the ranked menu flies to the place where the next match is played
+  PL: { northamerica: [0.21, 0.3], southamerica: [0.31, 0.66], africa: [0.52, 0.52], europeclassic: [0.53, 0.24], asia: [0.74, 0.32] },
+  V: { main: [1, 0, 0], play: [1.42, 0.05, -0.05], online: [1.85, -0.12, 0.05], ranked: [2.5, 0, 0], window: [1.22, 0.02, 0.02] },
+  view: 'main',
+  go(v) { if (v === 'ranked') { let q = null; try { q = this.PL[Ranked.nextMap()]; } catch (e) { } q = q || [0.52, 0.42]; this.px = q[0] - 0.05; this.py = q[1]; } const t = this.V[v] || this.V.main; this.view = v; this.tz = t[0]; this.tx = t[1]; this.ty = t[2]; if (NFM.less()) { this.z = this.tz; this.x = this.tx; this.y = this.ty; this.f = v === 'ranked' ? 1 : 0; } try { Perf.lastInput = performance.now(); App.wake(); } catch (e) { } },
+  moving() { return Math.abs(this.tz - this.z) > 0.004 || Math.abs(this.tx - this.x) + Math.abs(this.ty - this.y) > 0.0008; },
+  step(dt) { const k = 1 - Math.exp(-Math.min(80, dt) / 230); this.z += (this.tz - this.z) * k; this.x += (this.tx - this.x) * k; this.y += (this.ty - this.y) * k; this.f += ((this.view === 'ranked' ? 1 : 0) - this.f) * k; },
+};
 const App = {
   r: null, input: null,
   mode: 'boot', game: null, demo: null, myId: 0,
@@ -15906,11 +16140,11 @@ const App = {
           try { this.demo = this.game = this.newDemo(g.map); this.r.setGame(this.demo, 0); this.acc = 0; } catch (e) { }
         }, 4000);
         // slow drifting camera
-        const mc = this.menuCam; mc.t += dt / 1000;
+        const mc = this.menuCam; mc.t += dt / 1000; MenuCam.step(dt);
         const m = g.map;
-        this.r.cam.x = m.w * (0.5 + 0.28 * Math.sin(mc.t * 0.021));
-        this.r.cam.y = m.h * (0.45 + 0.12 * Math.sin(mc.t * 0.017 + 1));
-        this.r.cam.z = Math.max(this.r.W / m.w, this.r.H / m.h) * (1.25 + 0.2 * Math.sin(mc.t * 0.013));
+        this.r.cam.x = m.w * ((0.5 + 0.28 * Math.sin(mc.t * 0.021)) * (1 - MenuCam.f) + (MenuCam.px + 0.02 * Math.sin(mc.t * 0.13)) * MenuCam.f + MenuCam.x);
+        this.r.cam.y = m.h * ((0.45 + 0.12 * Math.sin(mc.t * 0.017 + 1)) * (1 - MenuCam.f) + (MenuCam.py + 0.02 * Math.sin(mc.t * 0.17)) * MenuCam.f + MenuCam.y);
+        this.r.cam.z = Math.max(this.r.W / m.w, this.r.H / m.h) * (1.25 + 0.2 * Math.sin(mc.t * 0.013)) * MenuCam.z;
         { const c = this.r.cam, hw = this.r.W / 2 / c.z, hh = this.r.H / 2 / c.z; c.x = clamp(c.x, hw, m.w - hw); c.y = clamp(c.y, hh, m.h - hh); }
       } else if (this.mode === 'solo' && this.catchup) {
         this.doCatchup(); alpha = 1;
@@ -18349,13 +18583,13 @@ const Perf = {
     if (now - this.covT < 200) return this.cov;
     this.covT = now;
     const mw = document.getElementById('modalWrap');
-    this.cov = !!(document.getElementById('bigMap') || (mw && mw.classList.contains('page') && !mw.classList.contains('hidden')) || document.getElementById('rkUp') || document.getElementById('mgFilm') || document.getElementById('rwPop') || document.getElementById('rkScr'));
+    this.cov = !!(document.getElementById('bigMap') || (mw && mw.classList.contains('page') && !mw.classList.contains('hidden')) || document.getElementById('rkUp') || document.getElementById('mgFilm') || document.getElementById('rwPop') );
     return this.cov;
   },
   // ms that must lie between two drawn frames
   gap(now, menu) {
     const idle = now - this.lastInput, cam = !!(App.r && App.r.tcam), save = this.saver();
-    if (menu) return idle > 45000 ? 100 : save ? 66 : 50;                       // the map behind the menu only drifts
+    if (menu) return MenuCam.moving() ? 14 : idle > 60000 ? 80 : save ? 50 : 31;       // the map behind the menu drifts, and flies when you change menus
     if (App.paused && App.mode === 'solo' && idle > 500 && !cam) return 250;     // paused: the picture stands still
     if (cam || idle < 1800) return save ? 31 : 14;                              // you touch the map or the camera flies
     return save ? 41 : 31;
@@ -19153,74 +19387,62 @@ Ranked.refreshMenu = function () {
 };
 
 // ---------------------------------------------------------------- the ranked screen
+// v15: part of the menu, not a page of its own. The same map keeps moving behind it, the same logo, letters and list.
 Ranked.screen = function (view, browse) {
   Menus.close();
   const r = this.d(), D = Store.d, S = this.season(), ti = this.tierOf(r.pts), myL = this.league(ti), pro = this.isPro(r.pts);
-  const L = browse != null ? clamp(browse, 0, 7) : myL, C = RK_LEAGUES[L];
+  const L = browse != null ? clamp(browse, 0, 7) : myL;
   view = view || 'rank';
-  let el = $('#rkScr');
-  if (!el) { el = document.createElement('div'); el.id = 'rkScr'; document.body.appendChild(el); requestAnimationFrame(() => el.classList.add('on')); }
-  el.className = 'on v6';
+  let el = $('#rkScr'); const fresh = !el || el.classList.contains('bye'), was = el && el._L, wasV = el && el._v;
+  if (fresh) { if (el) el.remove(); el = document.createElement('div'); el.id = 'rkScr'; }
   el.setAttribute('style', this.cssVars(L));
-  const flag = D.flags.includes(D.flag) ? D.flag : '';
-  const nm = (l) => esc(tr(RK_LEAGUES[l].name));
-  const diff = tr(DIFF[this.diffFor(myL)].name);
-  // ---- left: where you stand
-  let hero;
-  if (L === myL && pro) {
-    const e = this.elo(r.pts), et = this.eloTier(e), nx = this.eloNext(e), lo = nx <= 11000 ? RK_ELO0 : [11000, 12000, 13000, 15000, 20000, 25000].filter(x => x < nx).pop() || RK_ELO0;
-    hero = `<div class="r6-em">${this.emblem(7, 132)}</div>
-      <div class="r6-nm notr">PRO</div>
-      <div class="r6-elo notr" style="--ec:${et.c}"><b>${fmtInt(e)}</b><span>Elo</span><em>${esc(et.n)}</em></div>
-      <div class="r6-bar"><i style="width:${clamp((e - lo) / (nx - lo), 0, 1) * 100}%"></i></div>
-      <div class="r6-sub notr">${T6('Next milestone', 'Nächstes Ziel')}: <b>${fmtInt(nx)} Elo</b> · ${T6('best', 'Bestwert')} ${fmtInt(Math.max(r.eloBest || 0, e))}</div>`;
-  } else {
-    const here = L === myL;
-    const lo = RK_T[L * 3], hi = L < 7 ? RK_T[L * 3 + 3] : RK_T[21];
-    const fill = here ? clamp((r.pts - lo) / Math.max(1, hi - lo), 0, 1) : L < myL ? 1 : 0;
-    const steps = L < 7 ? [0, 1, 2].map(k => { const i = L * 3 + k, got = r.pts >= RK_T[i]; return `<span class="${got ? 'got' : ''} ${here && ti === i ? 'cur' : ''}"><b>${RK_NUM[k]}</b><small>${fmtInt(RK_T[i])}</small></span>`; }).join('') : '';
-    const line = here ? `<b>${fmtInt(r.pts)}</b> ${T6('pts', 'Pkt.')}${ti < 21 ? ` · ${T6('next', 'nächster Rang')} <b>${esc(this.tierName(ti + 1))}</b> (+${fmtInt(RK_T[ti + 1] - r.pts)})` : ''}`
-      : L > myL ? `${T6('Unlocks at', 'Ab')} <b>${fmtInt(RK_T[L * 3])}</b> ${T6('pts', 'Pkt.')}` : `${svgIcon('check')} ${T6('Done', 'Geschafft')}`;
-    hero = `<div class="r6-em">${this.emblem(L, 132)}</div>
-      <div class="r6-nm notr">${here ? esc(this.tierName(ti)) : nm(L)}</div>
-      <div class="r6-bar"><i style="width:${fill * 100}%"></i></div>
-      ${steps ? `<div class="r6-steps">${steps}</div>` : ''}
-      <div class="r6-sub notr">${line}</div>`;
-  }
-  // ---- right: the next match
+  const flag = D.flags.includes(D.flag) ? D.flag : '', lc = (x) => String(x).toLowerCase();
+  const nm = (l) => esc(tr(RK_LEAGUES[l].name)), diff = tr(DIFF[this.diffFor(myL)].name);
   const nid = this.nextMap(), md = MAPS.find(m => m.id === nid) || MAPS[0];
-  const poolHtml = RK_POOL.filter(([id]) => MAPS.some(m => m.id === id)).map(([id]) => `<span class="${id === nid ? 'on' : ''}">${esc((MAPS.find(m => m.id === id) || {}).name || id)}</span>`).join('');
-  const next = `<div class="r6-card r6-next">
-      <div class="r6-h">${T6('Next match', 'Nächstes Match')}</div>
-      <div class="r6-map"><img src="${md.th}" alt=""><div><b>${esc(tr(md.name))}</b><small>${(md.n || []).length} ${T6('nations', 'Nationen')}</small></div></div>
-      <div class="r6-facts"><span>${svgIcon('clock')} 15 ${T6('min', 'Min.')}</span><span>${svgIcon('swords')} ${T6('Bots', 'Bots')}: ${esc(diff)}</span><span>${svgIcon('globe')} ${T6('Classic', 'Klassisch')}</span></div>
-      <div class="r6-pool"><small>${T6('Map pool', 'Kartenpool')}</small><div>${poolHtml}</div></div>
-      <button class="r6-play" data-rkt="play">${svgIcon('play')} <span>${esc(T6('Play ranked', 'Ranked spielen').toUpperCase())}</span></button>
-    </div>`;
-  const stats = `<div class="r6-stats"><span><b>${fmtInt(r.games)}</b>${T6('Matches', 'Spiele')}</span><span><b>${fmtInt(r.wins)}</b>${T6('Wins', 'Siege')}</span><span><b>${r.games ? Math.round(100 * r.wins / r.games) : 0}%</b>${T6('Win rate', 'Siegquote')}</span><span><b class="notr">${esc(this.label(r.best))}</b>${T6('Best', 'Bester Rang')}</span></div>`;
-  const leagues = `<div class="r6-leagues">${RK_LEAGUES.map((c, l) => `<button data-rkl="${l}" class="${l === L ? 'on' : ''} ${l === myL ? 'me' : ''} ${l > myL ? 'lock' : ''}" style="${this.cssVars(l)}">${this.emblem(l, 38)}<small>${nm(l)}</small></button>`).join('')}</div>`;
-  let body;
-  if (view === 'cards') {
-    const cards = RK_LEAGUES.map((c, l) => {
-      const own = r.cards.includes(l), on = this.cardLeague(r) === l;
-      return `<button class="rkcb ${own ? '' : 'lock'} ${on ? 'on' : ''}" data-card="${l}">${this.card({ league: l, tier: l * 3 + (l === myL ? ti % 3 : 2), name: D.name, avatar: D.avatar, color: D.color, flag, w: 128, label: tr(c.name) })}<span class="rkcb-t">${own ? (on ? T6('Equipped', 'Ausgerüstet') : T6('Equip', 'Ausrüsten')) : svgIcon('lock') + ' ' + nm(l)}</span></button>`;
-    }).join('');
-    body = `<div class="r6-pane"><p>${T6('You get a card the first time you reach a league. Everyone sees it before a match.', 'Du bekommst eine Karte, wenn du eine Liga zum ersten Mal erreichst. Alle sehen sie vor dem Match.')}</p><div class="r6-cg">${cards}</div></div>`;
-  } else if (view === 'info') {
-    const it = (ic, b, x) => `<div>${svgIcon(ic)}<span><b>${b}</b> ${x}</span></div>`;
-    body = `<div class="r6-pane r6-rules">
-      ${it('trophy', T6('Win to climb.', 'Gewinnen bringt dich nach oben.'), T6('A victory gives 50 points in Bronze and a little less in every league after it. From Masters on, only victories move you up.', 'Ein Sieg gibt in Bronze 50 Punkte, in jeder höheren Liga etwas weniger. Ab Masters bringen nur noch Siege Punkte.'))}
-      ${it('crown', T6('Pro counts Elo.', 'Ab Pro zählt Elo.'), T6('You start at 10,000 Elo. Victories add Elo, bad places cost Elo. There is no ceiling: 13,000 and more is possible.', 'Du startest bei 10.000 Elo. Siege bringen Elo, schlechte Plätze kosten Elo. Nach oben gibt es keine Grenze: 13.000 und mehr ist möglich.'))}
-      ${it('clock', T6('No resets.', 'Keine Saison-Resets.'), T6('Your rank stays. The season ends in 99999 days.', 'Dein Rang bleibt. Die Saison endet in 99999 Tagen.'))}
-      ${it('globe', T6('Fair maps.', 'Faire Karten.'), T6('Ranked only plays balanced maps, the world map most often, and never the same map twice in a row.', 'Ranked spielt nur ausgewogene Karten, die Weltkarte am häufigsten, und nie dieselbe Karte zweimal hintereinander.'))}
-      ${it('shield', T6('Losing costs points', 'Verlieren kostet Punkte'), T6('from Silver on. Bronze never loses points.', 'ab Silber. In Bronze verlierst du nie Punkte.'))}
-      ${it('megabox', T6('Every new league gives a Mega box.', 'Jede neue Liga gibt eine Mega-Box.'), T6('Every rank gives coins.', 'Jeder Rang gibt Münzen.'))}
-    </div>`;
-  } else body = `<div class="r6-grid"><div class="r6-card r6-me">${hero}</div>${next}</div>${leagues}${stats}`;
-  el.innerHTML = `<div class="r6-top"><button class="r6-ib" data-rkt="${view === 'rank' ? 'back' : 'rank'}" aria-label="Back">${svgIcon('play')}</button>
-      <div class="r6-tt"><b>${view === 'cards' ? T6('Battle cards', 'Kampfkarten') : view === 'info' ? T6('How ranked works', 'So funktioniert Ranked') : 'Ranked'}</b><small class="notr">${T6('Season', 'Saison')} ${S.n} · ${esc(this.endsTxt())}</small></div>
-      <div class="r6-tb"><button class="r6-pill ${view === 'cards' ? 'on' : ''}" data-rkt="${view === 'cards' ? 'rank' : 'cards'}">${svgIcon('cards')}<span>${T6('Battle cards', 'Kampfkarten')}</span></button><button class="r6-pill" data-rkt="party">${svgIcon('users')}<span>${T6('Ranked online', 'Ranked online')}</span></button><button class="r6-ib ${view === 'info' ? 'on' : ''}" data-rkt="${view === 'info' ? 'rank' : 'info'}" aria-label="?">${svgIcon(view === 'info' ? 'close' : 'help')}</button></div></div>
-    <div class="r6-body">${body}</div>`;
+  // ---- where you stand
+  let name, bar, sub, steps = '';
+  if (L === myL && pro) {
+    const e = this.elo(r.pts), nx = this.eloNext(e), lo = nx <= 11000 ? RK_ELO0 : [11000, 12000, 13000, 15000, 20000, 25000].filter(x => x < nx).pop() || RK_ELO0;
+    name = `pro <em style="color:${this.eloTier(e).c}">${fmtInt(e)}</em>`; bar = clamp((e - lo) / (nx - lo), 0, 1);
+    sub = `${T6('next milestone', 'nächstes ziel')} <b>${fmtInt(nx)}</b> · ${T6('best', 'bestwert')} <b>${fmtInt(Math.max(r.eloBest || 0, e))}</b>`;
+  } else {
+    const here = L === myL, lo = RK_T[L * 3], hi = L < 7 ? RK_T[L * 3 + 3] : RK_T[21];
+    name = here ? esc(lc(this.tierName(ti))) : lc(nm(L)); bar = here ? clamp((r.pts - lo) / Math.max(1, hi - lo), 0, 1) : L < myL ? 1 : 0;
+    if (L < 7) steps = [0, 1, 2].map(k => { const i = L * 3 + k; return `<span class="${r.pts >= RK_T[i] ? 'got' : ''} ${here && ti === i ? 'cur' : ''}">${RK_NUM[k]}<small>${fmtInt(RK_T[i])}</small></span>`; }).join('');
+    sub = here ? `<b>${fmtInt(r.pts)}</b> ${T6('pts', 'pkt.')}${ti < 21 ? ` · ${T6('next', 'als nächstes')} <b>${esc(lc(this.tierName(ti + 1)))}</b> +${fmtInt(RK_T[ti + 1] - r.pts)}` : ''}`
+      : L > myL ? `${T6('unlocks at', 'ab')} <b>${fmtInt(RK_T[L * 3])}</b> ${T6('pts', 'pkt.')}` : T6('done', 'geschafft');
+  }
+  const it = (a, t, s, c) => `<button class="m9-it ${c || ''}" data-rkt="${a}"><span class="m9-l">${esc(t)}</span>${s ? `<small>${s}</small>` : ''}</button>`;
+  let main;
+  if (view === 'cards') main = `<section class="rk-pane"><p>${T6('You get a card the first time you reach a league. Everyone sees it before a match.', 'Du bekommst eine Karte, wenn du eine Liga zum ersten Mal erreichst. Alle sehen sie vor dem Match.')}</p><div class="r6-cg">${RK_LEAGUES.map((c, l) => {
+    const own = r.cards.includes(l), on = this.cardLeague(r) === l;
+    return `<button class="rkcb ${own ? '' : 'lock'} ${on ? 'on' : ''}" data-card="${l}" style="--i:${l}">${this.card({ league: l, tier: l * 3 + (l === myL ? ti % 3 : 2), name: D.name, avatar: D.avatar, color: D.color, flag, w: 128, label: tr(c.name) })}<span class="rkcb-t">${own ? (on ? T6('Equipped', 'Ausgerüstet') : T6('Equip', 'Ausrüsten')) : svgIcon('lock') + ' ' + nm(l)}</span></button>`;
+  }).join('')}</div></section>`;
+  else if (view === 'info') {
+    const q = (ic, b, x, i) => `<div style="--i:${i}">${svgIcon(ic)}<span><b>${b}</b> ${x}</span></div>`;
+    main = `<section class="rk-pane rk-rules">
+      ${q('trophy', T6('Win to climb.', 'Gewinnen bringt dich nach oben.'), T6('A victory gives 50 points in Bronze and a little less in every league after it. From Masters on, only victories move you up.', 'Ein Sieg gibt in Bronze 50 Punkte, in jeder höheren Liga etwas weniger. Ab Masters bringen nur noch Siege Punkte.'), 0)}
+      ${q('crown', T6('Pro counts Elo.', 'Ab Pro zählt Elo.'), T6('You start at 10,000 Elo. Victories add Elo, bad places cost Elo. There is no ceiling: 13,000 and more is possible.', 'Du startest bei 10.000 Elo. Siege bringen Elo, schlechte Plätze kosten Elo. Nach oben gibt es keine Grenze: 13.000 und mehr ist möglich.'), 1)}
+      ${q('clock', T6('No resets.', 'Keine Saison-Resets.'), T6('Your rank stays. The season ends in 99999 days.', 'Dein Rang bleibt. Die Saison endet in 99999 Tagen.'), 2)}
+      ${q('globe', T6('Fair maps.', 'Faire Karten.'), T6('Ranked only plays balanced maps, the world map most often, and never the same map twice in a row.', 'Ranked spielt nur ausgewogene Karten, die Weltkarte am häufigsten, und nie dieselbe Karte zweimal hintereinander.') + ' ' + esc(RK_POOL.map(([id]) => (MAPS.find(m => m.id === id) || {}).name).filter(Boolean).map(x => tr(x)).join(', ')) + '.', 3)}
+      ${q('shield', T6('Losing costs points', 'Verlieren kostet Punkte'), T6('from Silver on. Bronze never loses points.', 'ab Silber. In Bronze verlierst du nie Punkte.'), 4)}
+      ${q('megabox', T6('Every new league gives a Mega box.', 'Jede neue Liga gibt eine Mega-Box.'), T6('Every rank gives coins.', 'Jeder Rang gibt Münzen.'), 5)}</section>`;
+  } else main = `<section class="rk-hero" data-rkhero="1"><i class="rk-rays"></i><i class="rk-pul"></i><div class="rk-em">${this.emblem(L, 190)}</div>
+      <h2 class="rk-nm">${name}</h2><div class="rk-bar"><i style="--w:${bar.toFixed(3)}"></i></div>${steps ? `<div class="rk-steps">${steps}</div>` : ''}<p class="rk-sub">${sub}</p></section>`;
+  const list = `<nav class="m9-list rk-list in" data-view="play"><button class="m9-crumb" data-rkt="${view === 'rank' ? 'back' : 'rank'}"><i>‹</i>${esc(view === 'rank' ? T6('back', 'zurück') : 'ranked')}</button>
+    <div class="m9-g m9-big">${it('play', T6('play', 'spielen'), `${esc(lc(tr(md.name)))} · 15 ${T6('min', 'min.')} · bots ${esc(lc(diff))}`, 'rk')}</div>
+    <div class="m9-g">${it('cards', T6('battle cards', 'kampfkarten'), '', view === 'cards' ? 'cur' : '')}${it('party', T6('ranked online', 'ranked online'), '')}${it('info', T6('how it works', 'so funktioniert es'), '', view === 'info' ? 'cur' : '')}</div></nav>`;
+  const lg = `<div class="rk-lg">${RK_LEAGUES.map((c, l) => `<button data-rkl="${l}" class="${l === L && view === 'rank' ? 'on' : ''} ${l === myL ? 'me' : ''} ${l > myL ? 'lock' : ''}" style="--i:${l};${this.cssVars(l)}">${this.emblem(l, 40)}<small>${lc(nm(l))}</small></button>`).join('')}</div>`;
+  const st = `<p class="rk-stt"><b>${fmtInt(r.games)}</b> ${T6('matches', 'spiele')} · <b>${fmtInt(r.wins)}</b> ${T6('wins', 'siege')} · <b>${r.games ? Math.round(100 * r.wins / r.games) : 0}%</b> · ${T6('best', 'bester rang')} <b>${esc(lc(this.label(r.best)))}</b></p>`;
+  const card = `<button class="m9-promo rk-next" data-rkt="play"><span class="m9-pr-img"><img src="${md.th}" alt=""></span><span class="m9-pr-t"><b>${esc(tr(md.name)).toUpperCase()}</b><small>${T6('next map', 'nächste karte')} · ${(md.n || []).length} ${T6('nations', 'nationen')}</small></span><i class="m9-shine"></i></button>`;
+  // switching league or page only moves what changes
+  el.className = 'v15 notr' + (fresh ? ' enter' : was !== L && wasV === view ? (L > was ? ' swr' : ' swl') : wasV !== view ? ' swv' : ' still') + (view === 'rank' ? '' : ' sub');
+  el._L = L; el._v = view;
+  el.innerHTML = `<i class="m9-shade"></i><i class="m9-vhs"></i><div class="rk-w"><header class="m9-head rk-head"><span class="m9-tile"><span class="m9-tw">${NF_TILE}</span></span><h1 class="m9-title">${[...'ranked'].map((c, i) => `<span style="--i:${i}">${c}</span>`).join('')}</h1><small>${T6('season', 'saison')} ${S.n} · ${esc(lc(this.endsTxt()))}</small></header>${list}${main}<footer class="rk-foot">${st}${lg}</footer></div>${view === 'rank' ? card : ''}`;
+  if (fresh) {
+    document.body.appendChild(el); document.documentElement.classList.add('rk-open');
+    MenuCam.go('ranked'); if (!NFM.less()) { V9.static(240); try { Audio2.play('whoosh', 0.7); } catch (e) { } }
+  } else if (was !== L && view === 'rank') { MenuCam.x += (L > was ? 1 : -1) * 0.05; try { App.wake(); } catch (e) { } }
   el.onclick = (e) => {
     const b = e.target.closest('[data-rkt],[data-card],[data-rkl]'); if (!b || b.disabled) return;
     Audio2.play('click');
@@ -19232,11 +19454,22 @@ Ranked.screen = function (view, browse) {
     }
     const a = b.dataset.rkt;
     if (a === 'back') { this.closeScreen(); this.refreshMenu(); try { Home.render(); } catch (x) { } }
-    else if (a === 'play') { this.closeScreen(); this.play(); }
-    else if (a === 'party') { this.closeScreen(); Store.d.hmode = 'ranked'; Store.d.rkWhere = 'pub'; Store.save(); Home.quickPublic(true); }
-    else this.screen(a);
+    else if (a === 'play') { el.classList.add('launch'); this.play(); setTimeout(() => { if (!NL.on && App.mode === 'menu') el.classList.remove('launch'); }, 2500); }
+    else if (a === 'party') { this.closeScreen(); D.hmode = 'ranked'; D.rkWhere = 'pub'; Store.save(); Home.quickPublic(true); }
+    else this.screen(a === view ? 'rank' : a);
   };
-  if (!this._esc6) { this._esc6 = true; document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('#rkScr')) this.closeScreen(); }); }
+  // swipe over the emblem to look at the other leagues
+  const hero = el.querySelector('[data-rkhero]');
+  if (hero) { let x0 = null; hero.onpointerdown = (e) => { x0 = e.clientX; }; hero.onpointerup = (e) => { if (x0 == null) return; const d = e.clientX - x0; x0 = null; if (Math.abs(d) > 40) this.screen('rank', clamp(L + (d < 0 ? 1 : -1), 0, 7)); }; }
+  if (!this._esc6) { this._esc6 = true; document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('#rkScr') && $('#modalWrap').classList.contains('hidden')) this.closeScreen(); }); }
+};
+Ranked.closeScreen = function () {
+  const el = $('#rkScr'); if (!el || el.classList.contains('bye')) return;
+  const go = () => { el.remove(); };
+  document.documentElement.classList.remove('rk-open');
+  if (App.mode === 'menu' && !NL.on) MenuCam.go(V9.view || 'main');
+  if (NFM.less() || NL.on) { go(); return; }
+  el.classList.add('bye'); V9.static(140); setTimeout(go, 300);
 };
 
 // ============================================================================
@@ -19356,7 +19589,7 @@ const Season = {
 const FX6 = {
   cv: null, x: null, kind: null, ps: [], raf: 0, last: 0, bursts: [],
   set(kind) {
-    if (matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) kind = null;
+    if (NFM.less()) kind = null;
     this.kind = kind;
     clearTimeout(this.tm); cancelAnimationFrame(this.raf); this.raf = 0;
     if (!kind) { if (this.cv) this.cv.style.display = 'none'; return; }
@@ -19546,7 +19779,7 @@ const V6 = {
 // ---- the intro
 const Intro = {
   ran: false,
-  reduce() { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } },
+  reduce() { return NFM.less(); },
   init() {
     const L = document.getElementById('loading'); if (!L || this.ran) return;
     L.classList.add('v8');
@@ -19846,7 +20079,7 @@ const NL = {
   el() {
     let e = document.getElementById('nfLoad'); if (e) return e;
     e = document.createElement('div'); e.id = 'nfLoad'; e.className = 'notr';
-    e.innerHTML = `<i class="nl-vhs"></i><div class="nl-c"><span class="nl-tile"><span class="nl-spin" id="nlSpin">${NF_TILE}</span></span><span class="nl-t" id="nlTxt"></span></div><p class="nl-map" id="nlMap"></p><p class="nl-tip" id="nlTip"></p><canvas id="nlStatic" width="160" height="90"></canvas>`;
+    e.innerHTML = `<i class="nl-vhs"></i><canvas id="nlMapC" width="440" height="220"></canvas><div class="nl-c"><span class="nl-tile"><span class="nl-spin" id="nlSpin">${NF_TILE}</span></span><span class="nl-t" id="nlTxt"></span></div><p class="nl-map" id="nlMap"></p><p class="nl-tip" id="nlTip"></p><canvas id="nlStatic" width="160" height="90"></canvas>`;
     document.body.appendChild(e); return e;
   },
   show(mapName, kind) {
@@ -19858,8 +20091,9 @@ const NL = {
     document.getElementById('nlMap').textContent = mapName ? String(mapName).toLowerCase() : '';
     document.getElementById('nlTip').textContent = kind === 'menu' ? '' : `tip — ${T6(tip[0], tip[1])}`;
     const sp = document.getElementById('nlSpin'); sp.style.animation = ''; sp.style.transform = ''; sp.style.transition = '';
-    e.classList.remove('hidden', 'out', 'done'); void e.offsetWidth; e.classList.add('in');
+    e.classList.remove('hidden', 'out', 'done', 'dive'); void e.offsetWidth; e.classList.add('in');
     V9.static(140, document.getElementById('nlStatic'));
+    MapTiles.start(kind === 'menu' ? null : this.mapId);
     this.loop();
     this._safe = setTimeout(() => this.hide(), 20000);   // never stuck
   },
@@ -19870,8 +20104,9 @@ const NL = {
       if (!this.fin) this.target = Math.min(this.N * 0.88, this.target + this.N / 140); else this.target = this.N;
       this.shown += Math.max(this.fin ? this.N / 30 : 0.4, (this.target - this.shown) * (this.fin ? 0.2 : 0.08));
       if (this.shown > this.target) this.shown = this.target;
+      MapTiles.draw(this.shown / this.N);
       if (t && !this._cmp) t.innerHTML = `${this.kind === 'menu' ? 'loading menu' : 'loading map'} <b>${Math.round(this.shown)}</b>/${this.N}`;
-      if (this.fin && this.shown >= this.N && performance.now() - this.t0 > (this.kind === 'menu' ? 650 : 1250)) { this.raf = 0; this.land(); return; }
+      if (this.fin && this.shown >= this.N && performance.now() - this.t0 > (this.kind === 'menu' ? 650 : 1500)) { this.raf = 0; this.land(); return; }
       this.raf = this.on ? requestAnimationFrame(step) : 0;
     };
     this.raf = requestAnimationFrame(step);
@@ -19885,13 +20120,13 @@ const NL = {
     sp.style.transition = 'transform .45s cubic-bezier(.2, .8, .3, 1)'; sp.style.transform = 'rotate(360deg)';
     this._cmp = true; t.classList.add('swap');
     setTimeout(() => { t.textContent = 'complete'; t.classList.remove('swap'); }, 130);
-    this._h1 = setTimeout(() => { e.classList.add('done'); V9.static(260, document.getElementById('nlStatic')); const cb = this.onDone; this.onDone = null; if (cb) try { cb(); } catch (x) { console.error(x); } }, this.kind === 'menu' ? 260 : 620);
-    this._h2 = setTimeout(() => this.hide(), this.kind === 'menu' ? 760 : 1150);
+    this._h1 = setTimeout(() => { Warp.fill(); this.hide(); Warp.open(); const cb = this.onDone; this.onDone = null; if (cb) try { cb(); } catch (x) { console.error(x); } }, this.kind === 'menu' ? 260 : 620);
+    if (this.kind !== 'menu') setTimeout(() => e.classList.add('dive'), 180);
   },
   hide() {
     const e = document.getElementById('nfLoad'); this.on = false; this._cmp = false; clearTimeout(this._safe);
     if (this.raf) { cancelAnimationFrame(this.raf); this.raf = 0; }
-    if (e) { e.classList.remove('in', 'done'); e.classList.add('hidden'); }
+    if (e) { e.classList.remove('in', 'done', 'dive'); e.classList.add('hidden'); }
   },
 };
 {
@@ -19902,7 +20137,8 @@ const NL = {
     const f0 = App[name]; if (!f0) return;
     App[name] = async function () {
       let id = null; try { id = idOf.apply(null, arguments); } catch (e) { }
-      NL.show(mapName(id));
+      if (!NL.on) await Warp.cover();
+      NL.mapId = id; NL.show(mapName(id)); Warp.drop();
       try { const out = await f0.apply(this, arguments); NL.done(dawn); return out; }
       catch (e) { NL.hide(); throw e; }
     };
@@ -20459,7 +20695,7 @@ BANNERS.push(
     const out = r0();
     try {
       const f = document.getElementById('m9Foot');
-      const html = `<a href="https://ttmrsunshine.github.io/-/" target="_blank" rel="noopener noreferrer" class="m9-site">made by <b>MrSunshine</b> · <u>ttmrsunshine.github.io/-</u></a> · ${esc(this.T('maps & nations', 'karten & nationen'))}: <a href="https://openfront.io" target="_blank" rel="noopener noreferrer">OpenFront</a> (CC BY-SA 4.0) · v14.0.0 · sounds: Kenney (CC0)`;
+      const html = `<a href="https://ttmrsunshine.github.io/-/" target="_blank" rel="noopener noreferrer" class="m9-site">made by <b>MrSunshine</b> · <u>ttmrsunshine.github.io/-</u></a> · ${esc(this.T('maps & nations', 'karten & nationen'))}: <a href="https://openfront.io" target="_blank" rel="noopener noreferrer">OpenFront</a> (CC BY-SA 4.0) · v15.0.0 · sounds: Kenney (CC0)`;
       if (f && !f.querySelector('.m9-site')) { f._h = html; f.innerHTML = html; }
     } catch (e) { }
     return out;
@@ -20900,6 +21136,218 @@ const WEEK = {
     } catch (e) { console.warn('v14 stats', e); }
     return out;
   };
+}
+
+// ============================================================================
+//  v15 — motion you can see: the menu is one place with a camera, tiles carry you into a match and back, windows fly in
+//  and out, buttons throw sparks, armies march on the map
+// ============================================================================
+const TapAt = { x: innerWidth / 2, y: innerHeight / 2 };
+addEventListener('pointerdown', (e) => { TapAt.x = e.clientX; TapAt.y = e.clientY; }, { capture: true, passive: true });
+
+// ---------------------------------------------------------------- the tile curtain: the squares of the logo close over the picture and open again
+const Warp = {
+  cv: null, x: null, cells: [], on: false, tk: 0,
+  COL: ['#c4473d', '#3b5aa0', '#d9962f', '#2c9c8f'],
+  size() {
+    if (!this.cv) { this.cv = document.createElement('canvas'); this.cv.id = 'nfWarp'; this.cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(this.cv); this.x = this.cv.getContext('2d'); this.n = document.createElement('div'); this.n.id = 'nfWarpN'; this.n.innerHTML = NF_TILE; document.body.appendChild(this.n); }
+    const W = innerWidth, H = innerHeight, d = Math.min(1.5, devicePixelRatio || 1); this.W = W; this.H = H; this.d = d;
+    this.cv.width = Math.round(W * d); this.cv.height = Math.round(H * d);
+    const c = clamp(Math.sqrt(W * H / 190), 38, 96); this.c = c; this.cells = [];
+    for (let y = 0; y < Math.ceil(H / c); y++) for (let x = 0; x < Math.ceil(W / c); x++) this.cells.push({ x: (x + 0.5) * c, y: (y + 0.5) * c, r: Math.random(), k: Math.random() < 0.42 ? this.COL[(Math.random() * 4) | 0] : '#0b0f18', d: 0 });
+  },
+  show() { this.cv.style.display = 'block'; this.on = true; },
+  drop() { this.tk++; this.on = false; if (this.cv) { this.cv.style.display = 'none'; this.n.className = ''; } },
+  fill() { if (NFM.less()) return; this.size(); this.x.setTransform(1, 0, 0, 1, 0, 0); this.x.fillStyle = '#05070b'; this.x.fillRect(0, 0, this.cv.width, this.cv.height); this.show(); },
+  // t runs from 0 to 1 over all tiles; each tile has its own moment, further away from the origin = later
+  play(ms, x0, y0, each) {
+    const me = ++this.tk, X = this.x, far = Math.max(...this.cells.map(c => { c.d = Math.hypot(c.x - x0, c.y - y0); return c.d; })) || 1;
+    for (const c of this.cells) c.s = (c.d / far) * 0.62 + c.r * 0.1;
+    return new Promise((res) => {
+      const t0 = performance.now(); let done = false; const end = () => { if (!done) { done = true; res(me === this.tk); } };
+      setTimeout(end, ms + 500);                         // a sleeping tab never blocks a match
+      const f = () => {
+        if (me !== this.tk || done) { end(); return; }
+        const T = (performance.now() - t0) / ms;
+        X.setTransform(this.d, 0, 0, this.d, 0, 0); X.clearRect(0, 0, this.W, this.H);
+        for (const c of this.cells) each(X, c, clamp((T - c.s) / 0.28, 0, 1));
+        if (T < 1) requestAnimationFrame(f); else end();
+      };
+      f();
+    });
+  },
+  async cover() {
+    if (NFM.less() || document.hidden) return;
+    this.size(); this.show(); this.n.className = 'in'; try { Audio2.play('whoosh'); } catch (e) { }
+    const c0 = this.c;
+    await this.play(520, TapAt.x, TapAt.y, (X, c, k) => {
+      if (k <= 0) return; const s = c0 * 1.03 * (k < 1 ? 1 - Math.pow(1 - k, 3) * Math.cos(k * 5) : 1);
+      X.save(); X.translate(c.x, c.y); X.rotate((1 - k) * (c.r - 0.5) * 2.6); X.fillStyle = c.k; X.fillRect(-s / 2, -s / 2, s, s);
+      const dk = clamp((k - 0.62) / 0.38, 0, 1); if (dk > 0) { X.globalAlpha = dk; X.fillStyle = '#05070b'; X.fillRect(-s / 2, -s / 2, s, s); } else { X.fillStyle = 'rgba(255,255,255,.14)'; X.fillRect(-s / 2, -s / 2, s, s * 0.12); }
+      X.restore();
+    });
+  },
+  async open(x, y) {
+    if (NFM.less() || !this.on) { this.drop(); return; }
+    this.n.className = 'out'; const c0 = this.c;
+    const ok = await this.play(760, x == null ? innerWidth / 2 : x, y == null ? innerHeight / 2 : y, (X, c, k) => {
+      if (k >= 1) return; const e = k * k, s = c0 * 1.03 * (1 - e);
+      X.save(); X.translate(c.x, c.y + e * 26); X.rotate(e * (c.r - 0.5) * 3); X.fillStyle = k > 0.05 ? c.k === '#0b0f18' ? '#0b0f18' : c.k : '#05070b'; X.fillRect(-s / 2, -s / 2, s, s); X.restore();
+    });
+    if (ok) this.drop();
+  },
+};
+
+// ---------------------------------------------------------------- while a map loads you watch it being laid, tile by tile
+const MapTiles = {
+  img: null, got: 0, ord: [],
+  start(id) {
+    const c = document.getElementById('nlMapC'); if (!c) return;
+    c.style.display = id ? '' : 'none'; this.got = 0; this.img = null; if (!id) return;
+    const X = c.getContext('2d'); X.clearRect(0, 0, 440, 220);
+    const m = MAPS.find(q => q.id === id) || MAPS[0], im = new Image(); im.onload = () => { this.img = im; }; im.src = m.th;
+    this.ord = []; for (let y = 0; y < 11; y++) for (let x = 0; x < 22; x++) this.ord.push({ x, y, s: Math.hypot(x - 11, (y - 5.5) * 1.6) + Math.random() * 7, t: 0 });
+    this.ord.sort((a, b) => a.s - b.s);
+  },
+  draw(p) {
+    const c = document.getElementById('nlMapC'); if (!c || !this.img || c.style.display === 'none') return;
+    const X = c.getContext('2d'), now = performance.now(), n = Math.min(this.ord.length, Math.floor(p * this.ord.length + 0.5)), w = this.img.width / 22, h = this.img.height / 11;
+    while (this.got < n) this.ord[this.got++].t = now;
+    X.clearRect(0, 0, 440, 220); X.imageSmoothingEnabled = false;
+    for (let i = 0; i < this.got; i++) {
+      const o = this.ord[i], k = clamp((now - o.t) / 260, 0, 1), s = 20 * (k < 1 ? 1 + Math.sin(k * Math.PI) * 0.5 - (1 - k) * 0.7 : 1), g = 20 - 1.2 * (1 - p), q = Math.min(s, k < 1 ? 40 : g), x = o.x * 20 + 10, y = o.y * 20 + 10 - (1 - k) * 16;
+      X.globalAlpha = Math.min(1, k * 3); X.drawImage(this.img, o.x * w, o.y * h, w, h, x - q / 2, y - q / 2, q, q);
+      if (k < 1) { X.globalAlpha = (1 - k) * 0.7; X.fillStyle = Warp.COL[(o.x + o.y * 3) & 3]; X.fillRect(x - q / 2, y - q / 2, q, q); }
+    }
+    X.globalAlpha = 1;
+  },
+};
+
+// ---------------------------------------------------------------- sparks: every button answers, troops fly out of your army when you attack
+const Sparks = {
+  cv: null, p: [], raf: 0,
+  add(q) { if (NFM.less() || this.p.length > 260) return; this.p.push(q); if (!this.raf) { this.raf = 1; this.last = performance.now(); this.fit(); requestAnimationFrame((t) => this.tick(t)); } },
+  fit() { if (!this.cv) { this.cv = document.createElement('canvas'); this.cv.id = 'nfSparks'; this.cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(this.cv); this.x = this.cv.getContext('2d'); } this.cv.style.display = 'block'; const d = this.d = Math.min(1.5, devicePixelRatio || 1); if (this.cv.width !== Math.round(innerWidth * d) || this.cv.height !== Math.round(innerHeight * d)) { this.cv.width = Math.round(innerWidth * d); this.cv.height = Math.round(innerHeight * d); } },
+  tick(t) {
+    const dt = Math.min(0.05, (t - this.last) / 1000), X = this.x; this.last = t; X.setTransform(this.d, 0, 0, this.d, 0, 0); X.clearRect(0, 0, innerWidth, innerHeight);
+    this.p = this.p.filter(q => (q.a += dt) < q.l);
+    for (const q of this.p) {
+      if (q.a < 0) continue; const k = q.a / q.l; let x, y;
+      if (q.to) { const e = k * k * (3 - 2 * k), m = 1 - e; x = m * m * q.x + 2 * m * e * q.cx + e * e * q.to[0]; y = m * m * q.y + 2 * m * e * q.cy + e * e * q.to[1]; }
+      else { q.vy += 520 * dt; q.x += q.vx * dt; q.y += q.vy * dt; x = q.x; y = q.y; }
+      const s = q.s * (q.to ? 1 : 1 - k * 0.6); X.globalAlpha = q.to ? Math.min(1, k * 8, (1 - k) * 6) : 1 - k * k;
+      if (q.sp) { X.imageSmoothingEnabled = false; const h = Math.abs(Math.sin(q.a * 16 + q.x)) * 3; X.drawImage(q.sp, ((q.a * 9) & 1) * 7, 0, 7, 9, Math.round(x - 7), Math.round(y - 9 - h), 14, 18); continue; }
+      X.fillStyle = q.c; X.fillRect(x - s / 2, y - s / 2, s, s);
+    }
+    X.globalAlpha = 1;
+    if (this.p.length) requestAnimationFrame((n) => this.tick(n)); else { this.raf = 0; this.cv.style.display = 'none'; }
+  },
+  pop(x, y, cols, n) { for (let i = 0; i < (n || 9); i++) { const a = Math.random() * Math.PI * 2, v = 70 + Math.random() * 190; this.add({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 90, a: 0, l: 0.32 + Math.random() * 0.3, s: 4 + Math.random() * 5, c: cols[(Math.random() * cols.length) | 0] }); } },
+  fly(x0, y0, x1, y1, c, n, sp) { const dx = x1 - x0, dy = y1 - y0; for (let i = 0; i < n; i++) { const o = (Math.random() - 0.5) * 0.7; this.add({ x: x0 + (Math.random() - 0.5) * 50, y: y0 + (Math.random() - 0.5) * 12, to: [x1 + (Math.random() - 0.5) * 26, y1 + (Math.random() - 0.5) * 26], cx: x0 + dx / 2 - dy * o, cy: y0 + dy / 2 + dx * o - 60, a: -i * 0.035, l: 0.78, s: 7, c, sp }); } },
+};
+document.addEventListener('click', (e) => {
+  const b = e.target.closest && e.target.closest('button, .btn, [data-act]'); if (!b || b.disabled || !(e.clientX || e.clientY)) return;
+  const gold = b.matches('.gold, .primary, .r6-play, .on, .rk'), red = b.matches('.danger');
+  Sparks.pop(e.clientX, e.clientY, red ? ['#ff7b72', '#ffd0cc'] : gold ? ['#ffc24d', '#fff0c4', '#ff9d2e'] : Warp.COL.concat('#ffffff'), 10);
+}, true);
+
+// ---------------------------------------------------------------- the menu: every list and every window is another place on the map
+{
+  const g0 = V9.go;
+  V9.go = function (v) { const was = this.view; const out = g0.apply(this, arguments); if (was !== v && !this._bad) { MenuCam.go(v); if (!NFM.less()) V9.static(120); } return out; };
+  const sync = () => { if (App.mode !== 'menu' || $('#rkScr')) return; const open = !$('#modalWrap').classList.contains('hidden'); MenuCam.go(open ? 'window' : V9.view || 'main'); };
+  new MutationObserver(sync).observe($('#modalWrap'), { attributes: true, attributeFilter: ['class'] });
+  const tm = App.toMenu;
+  App.toMenu = function () { const first = !Intro.done9, out = tm.apply(this, arguments); if (!first && !NFM.less()) { MenuCam.z = 3.2; MenuCam.x = 0.05; MenuCam.y = 0; } MenuCam.go('main'); const r = $('#rkScr'); if (r) Ranked.closeScreen(); return out; };
+}
+// windows fly in when they open or change, and leave the way they came
+{
+  const o0 = Menus.open, c0 = Menus.close;
+  Menus.open = function (html, opts) {
+    const w = $('#modalWrap'), was = w.classList.contains('hidden') ? null : this.modalKind + '|' + (($('#modal h2') || {}).textContent || ''), m = o0.apply(this, arguments);
+    if (NFM.less() || NL.on) return m;
+    const now = this.modalKind + '|' + (((m.querySelector && m.querySelector('h2')) || {}).textContent || '');
+    if (was !== now) { m.classList.remove('nf15in'); void m.offsetWidth; m.classList.add('nf15in'); clearTimeout(this._inT); this._inT = setTimeout(() => m.classList.remove('nf15in'), 620); }
+    return m;
+  };
+  Menus.close = function () {
+    const w = $('#modalWrap'), vis = !w.classList.contains('hidden') && !NFM.less() && !NL.on && !document.hidden;
+    let g = null;
+    if (vis && w.getElementsByTagName('*').length < 1600) {
+      try {
+        g = w.cloneNode(true); const a = w.querySelectorAll('canvas'), b = g.querySelectorAll('canvas');
+        for (let i = 0; i < a.length && i < 40; i++) try { if (a[i].width && a[i].height) b[i].getContext('2d').drawImage(a[i], 0, 0); } catch (e) { }
+        g.classList.add('nf-ghost'); g._st = $('#modal').scrollTop;
+      } catch (e) { g = null; }
+    }
+    const out = c0.apply(this, arguments);
+    if (g) { document.body.appendChild(g); const m = g.querySelector('#modal'); if (m) m.scrollTop = g._st; void g.offsetWidth; g.classList.add('go'); setTimeout(() => g.remove(), 300); }
+    return out;
+  };
+}
+// leaving a match: the tiles close first, then the menu is built behind them
+{
+  const l0 = App.leaveMatch;
+  App.leaveMatch = function () {
+    if (NFM.less() || this.mode === 'menu' || document.hidden) return l0.apply(this, arguments);
+    if (this._leaving) return; this._leaving = true;
+    Warp.cover().then(() => { this._leaving = false; try { if (this.mode !== 'menu') l0.call(this); } finally { Warp.drop(); } });
+  };
+}
+
+// ---------------------------------------------------------------- the match: the screen reacts to what happens
+{
+  // your troops leave the army and fly to the target you tapped
+  const s0 = App.send;
+  App.send = function (it) {
+    const out = s0.apply(this, arguments);
+    try {
+      if (this.mode !== 'menu' && it && !NFM.less()) {
+        const g = this.game, me = g && g.players[this.myId], bar = document.getElementById('trVal');
+        if ((it.k === 'atk' || it.k === 'boat') && me && bar) {
+          const r = bar.getBoundingClientRect(), n = clamp(Math.round(Math.log10(Math.max(10, me.troops * (it.r || 25) / 100)) * 4), 5, 20), col = rgbStr(me.color == null ? 0xffffff : me.color);
+          let x = UI.popupSX || TapAt.x, y = UI.popupSY || TapAt.y; if (y > r.top - 30) { x = innerWidth / 2; y = innerHeight * 0.42; }
+          Sparks.fly(r.left + r.width / 2, r.top, x, y, col, n, App.r.soldier(me.color == null ? 0x888888 : me.color, true));
+          bar.parentNode.animate && bar.parentNode.animate([{ transform: 'scale(1)' }, { transform: 'scale(.9)', color: '#ff9d8a' }, { transform: 'scale(1)' }], { duration: 420, easing: 'ease-out' });
+        }
+      }
+    } catch (e) { }
+    return out;
+  };
+  const bump = (id, frames, ms) => { const e = document.getElementById(id), t = performance.now(); if (!e || !e.animate || t - (e._b || 0) < 700) return; e._b = t; e.animate(frames, { duration: ms || 460, easing: 'cubic-bezier(.2, 1.3, .4, 1)' }); };
+  const oe = UI.onEvents;
+  UI.onEvents = function (evs) {
+    const out = oe.apply(this, arguments);
+    if (App.mode === 'menu' || NFM.less()) return out;
+    for (const e of evs || []) {
+      if (e.type === 'gold' && e.p === App.myId) { const L = App.r._coins || (App.r._coins = []); if (L.length < 24) L.push({ x: e.x, y: e.y, t: performance.now() }); bump('goldVal', [{ transform: 'scale(1)' }, { transform: 'scale(1.16)', color: '#fff3c4' }, { transform: 'scale(1)' }]); }
+      else if (e.type === 'elim') { const A = App.r.labels.get(e.p); if (A) { App.r.addRing(A.x, A.y, '#ffffff', 14, 900); App.r.addRing(A.x, A.y, '#ff6b5e', 26, 1300); } }
+    }
+    return out;
+  };
+  // a light runs over the troop bar now and then (it used to run all the time and kept the screen awake)
+  setInterval(() => {
+    if (App.mode === 'menu' || App.paused || document.hidden || NFM.less()) return;
+    const b = document.getElementById('trFill'); if (!b || !b.offsetWidth) return;
+    let i = b._sh; if (!i) { i = b._sh = document.createElement('i'); i.className = 'nf15sh'; b.appendChild(i); }
+    if (i.animate) i.animate([{ transform: 'translateX(-100%)' }, { transform: 'translateX(100%)' }], { duration: 900, easing: 'ease-in-out' });
+  }, 3600);
+}
+
+// ---------------------------------------------------------------- the device asks for less motion: let the player choose, once
+{
+  const ask = () => {
+    if (NFM.mode || !NFM.os) return;
+    if (App.mode !== 'menu' || !$('#modalWrap').classList.contains('hidden') || !$('#loading').classList.contains('hidden')) { setTimeout(ask, 500); return; }
+    const m = Menus.open(Menus.head(esc(T6('Show all animations?', 'Alle Animationen zeigen?')), true) + `<p class="notr" style="margin:0 0 16px;font-size:15px;line-height:1.5">${esc(T6('Your device is set to "reduce motion", so NationFall hides almost every animation. You can switch them on just for this game.', 'Auf deinem Gerät ist „Bewegung reduzieren“ an. Deshalb zeigt NationFall fast keine Animationen. Du kannst sie nur für dieses Spiel einschalten.'))}</p>
+      <div class="row2 notr"><button class="btn big" id="mvNo">${esc(T6('Keep it calm', 'Ruhig lassen'))}</button><button class="btn big primary" id="mvYes">${esc(T6('Show everything', 'Alles zeigen'))}</button></div>`, { kind: 'motion' });
+    m.querySelector('#mvNo').onclick = () => { NFM.set('less'); Menus.close(); };
+    m.querySelector('#mvYes').onclick = () => {
+      NFM.set('full'); Menus.close(); const h = document.documentElement;
+      Warp.cover().then(() => { h.classList.remove('v9-in'); void h.offsetWidth; MenuCam.z = 3.2; MenuCam.go('main'); h.classList.add('v9-in'); Warp.open(); try { FX6.set(Season._cur && Store.d.evfx !== false ? Season._cur.fx : null); } catch (e) { } });
+    };
+  };
+  setTimeout(ask, 1200);
 }
 
 // start right away (the script sits at the end of <body>, the DOM is ready) — don't wait for fonts
