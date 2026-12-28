@@ -99,7 +99,7 @@
 .cine-t b { display: block; font-size: clamp(40px, calc(8vw / var(--uiz)), 92px); font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1; color: #fff; text-shadow: 0 4px 0 rgba(0, 0, 0, 0.35), 0 10px 40px rgba(0, 0, 0, 0.75); }
 #bigmsg { position: fixed; left: 50%; top: 30%; transform: translate(-50%, -50%); z-index: 29; pointer-events: none; text-align: center; width: calc(92vw / var(--uiz)); }
 .bigm b { display: block; font-size: clamp(30px, calc(5.6vw / var(--uiz)), 60px); font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: #fff; line-height: 1.05; text-shadow: 0 4px 0 rgba(0, 0, 0, 0.3), 0 8px 30px rgba(0, 0, 0, 0.8); }
-#modal { width: min(560px, 100%); max-height: calc(calc(100vh / var(--uiz)) - 28px); max-height: calc(calc(100dvh / var(--uiz)) - 28px); overflow-y: auto; padding: 18px 20px 20px; animation: pop .22s cubic-bezier(.2, .9, .3, 1.15); background: #0f1320; }
+#modal { width: min(560px, 100%); max-height: calc(calc(100vh / var(--uiz)) - 28px); max-height: calc(calc(100dvh / var(--uiz)) - 28px); overflow-y: auto; padding: 18px 20px 20px; background: #0f1320; }
 .endt { font-weight: 900; font-size: clamp(46px, calc(11vw / var(--uiz)), 82px); line-height: 1; margin: 8px 0 4px; letter-spacing: 0.06em; text-transform: uppercase; }
 
 /* ---------- responsive ---------- */
@@ -2481,7 +2481,7 @@ a { color: var(--amber-2); }
 /* ---------- dialogs ---------- */
 #modalWrap { position: fixed; inset: 0; z-index: 40; display: flex; align-items: center; justify-content: center; background: rgba(4, 6, 12, 0.72); padding: 14px; animation: fadeIn .2s; }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-#modal { width: min(560px, 100%); max-height: calc(100vh - 28px); max-height: calc(100dvh - 28px); overflow-y: auto; padding: 18px 20px 20px; animation: pop .22s cubic-bezier(.2, .9, .3, 1.15); background: #0f1320; }
+#modal { width: min(560px, 100%); max-height: calc(100vh - 28px); max-height: calc(100dvh - 28px); overflow-y: auto; padding: 18px 20px 20px; background: #0f1320; }
 #modal.wide { width: min(860px, 100%); }
 @keyframes pop { from { transform: translateY(10px) scale(0.97); opacity: 0; } to { transform: none; opacity: 1; } }
 .mh { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
@@ -4206,7 +4206,7 @@ html.v8-enter #menu #evPill { animation: v8fromT .7s .5s var(--ease-out) both; }
 #modal.page.tall { height: auto !important; min-height: min(520px, calc(100dvh / var(--uiz, 1) - 56px)); }
 #modal.page > .mh { border-radius: 20px 20px 0 0 !important; padding-top: 8px !important; padding-left: 14px !important; padding-right: 14px !important; min-height: 58px !important; }
 #modal.page > :not(.mh) { width: calc(100% - 36px) !important; }
-#modal, #modal.page { animation: v8win .34s var(--ease-out) both !important; }
+#modal, #modal.page { animation: none !important; }
 @keyframes v8win { from { opacity: 0; transform: translateY(14px) scale(.975); } to { opacity: 1; transform: none; } }
 #modalWrap { animation: v8fade .25s ease-out both !important; }
 @keyframes v8fade { from { opacity: 0; } to { opacity: 1; } }
@@ -4813,6 +4813,95 @@ html.v11-hudin #hud .toolbar, html.v11-hudin #mini { animation-duration: .9s; } 
 #rkScr.v15 .rk-rules { align-content: safe center; }
 @media (max-width: 700px) and (min-height: 601px) { #rkScr.v15 .rk-hero { margin-top: 34px; } #rkScr.v15 .rk-pane { margin-top: 12px; } }
 </style>
+<style id="nf-v16-css">
+/* v16: one window, one entrance */
+#modal.nf-hold, #modal.nf-hold *, #modal.nf-hold *::before, #modal.nf-hold *::after { animation-play-state: paused !important; }
+#modal.nf15in { animation-fill-mode: backwards !important; }
+#modal.v11-new .mh ~ :is(.stag, .spane, .dgrid, .wgrid, .lgrid, .lg-g) > * { animation: tileIn .4s cubic-bezier(.2, 1.1, .4, 1) backwards; animation-delay: calc(var(--i, 0) * 40ms + 90ms); }
+#modal.v11-new .mh ~ .lg-g > .now { animation: tileIn .4s cubic-bezier(.2, 1.1, .4, 1) backwards, lgnow 1.4s .9s ease-in-out infinite; }
+/* the lower bar is centred with transform: its entrance may only use translate, or it stands half outside the screen */
+@keyframes nf15up { from { translate: 0 260px; } to { translate: 0 0; } }
+@keyframes v11up { from { translate: 0 120px; opacity: 0; } to { translate: 0 0; opacity: 1; } }
+
+/* ============================================================================
+   phones: made for the thumb
+   ============================================================================ */
+/* ---------- main menu, upright: big rows, account row at the bottom edge ---------- */
+@media (max-width: 640px) and (min-height: 601px) {
+  .m9-head { left: 20px; top: calc(18px + var(--safe-t, 0px)); } .m9-tile { width: 52px; height: 52px; } .m9-title { font-size: 36px; }
+  .m9-list { left: 24px; top: calc(clamp(86px, 13.5vh, 128px) + var(--safe-t, 0px)); gap: calc(14px * var(--k)); }
+  .m9-it { min-height: calc(43px * max(var(--k), .84)); min-width: 172px; justify-content: center; padding: 0; } .m9-g { gap: 0; }
+  .m9-l { font-size: calc(26px * var(--k)); } .m9-g:first-child .m9-it:first-child .m9-l { font-size: calc(40px * var(--k)); }
+  .m9-list[data-view="main"] .m9-g:first-child .m9-it small { font-size: 14px; margin-top: 3px; } .m9-it small u { padding: 6px 0; }
+  :is(.m9-list[data-view="play"], .m9-list[data-view="online"]) .m9-big .m9-l { font-size: calc(33px * var(--k)) !important; }
+  :is(.m9-list[data-view="play"], .m9-list[data-view="online"]) .m9-big .m9-it { min-height: 66px; margin-bottom: 8px; min-width: min(300px, 80vw); }
+  :is(.m9-list[data-view="play"], .m9-list[data-view="online"]) .m9-big .m9-it small { font-size: 13.5px; max-width: calc(100vw - 48px); }
+  .m9-crumb { font-size: 16px; min-height: 44px; padding-right: 24px; }
+  .m9-top { left: 14px; right: 14px; bottom: calc(6px + var(--safe-b, 0px)); flex-direction: row; align-items: center; justify-content: space-between; gap: 2px; border-top: 1px solid rgba(255,255,255,.09); padding-top: 4px; }
+  .m9-top button { min-height: 46px; min-width: 46px; padding: 0 8px; justify-content: center; font-size: 15px; } .m9-top .m9-coins { margin-right: auto; } .m9-top .m9-name { max-width: 38vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
+  .m9-promo { width: clamp(132px, 38vw, 168px); right: 16px; bottom: calc(68px + var(--safe-b, 0px)); }
+}
+/* ---------- main menu, sideways ---------- */
+@media (max-height: 600px) {
+  .m9-list { gap: clamp(20px, 5vw, 64px); left: calc(26px + var(--safe-l, 0px)); }
+  .m9-it { min-height: calc(40px * var(--k)); justify-content: center; } .m9-g { gap: 0; }
+  .m9-l { font-size: calc(22px * var(--k)); } .m9-g:first-child .m9-it:first-child .m9-l { font-size: calc(32px * var(--k)); }
+  .m9-it small { font-size: 12.5px; }
+  .m9-top { gap: 2px; right: calc(8px + var(--safe-r, 0px)); top: calc(8px + var(--safe-t, 0px)); } .m9-top button { min-height: 44px; min-width: 40px; padding: 0 8px; justify-content: center; }
+  .m9-list[data-view="play"], .m9-list[data-view="online"] { gap: calc(6px * var(--k)); }
+  :is(.m9-list[data-view="play"], .m9-list[data-view="online"]) .m9-big .m9-l { font-size: calc(27px * var(--k)) !important; }
+  :is(.m9-list[data-view="play"], .m9-list[data-view="online"]) .m9-big .m9-it { min-height: calc(58px * var(--k)); margin-bottom: 0; min-width: 260px; }
+  .m9-crumb { min-height: 34px; padding-right: 24px; font-size: 15px; }
+}
+/* a window covers a phone completely: nothing of the menu may peep out below it */
+@media (max-width: 640px), (max-height: 600px) { html.nf-modal #m9 .m9-promo, html.nf-modal #m9 .m9-top { opacity: 0; } }
+
+/* ---------- ranked on short phones ---------- */
+@media (max-width: 700px) and (min-height: 601px) and (max-height: 760px) {
+  #rkScr.v15 .rk-hero { margin-top: 6px; gap: 6px; } .rk-em { width: 104px; height: 104px; } .rk-em svg { width: 102px; height: 102px; } .rk-nm { font-size: 28px; } .rk-steps { font-size: 15px; } #rkScr.v15 .rk-sub { font-size: 13px; } .rk-w { gap: 4px; }
+}
+@media (max-width: 700px), (max-height: 600px) { #rkScr.v15 .rk-list .m9-it { min-height: 38px; } #rkScr.v15 .rk-lg button { min-height: 52px; justify-content: flex-end; } #rkScr.v15 .rk-lg small { font-size: 9.5px; } }
+@media (max-width: 380px) { #rkScr.v15 .rk-lg small { font-size: 8px; letter-spacing: -.02em; } }
+
+/* ---------- in the match, upright ---------- */
+@media (max-width: 640px) and (min-height: 601px) {
+  #status { top: calc(60px + var(--safe-t)); }
+  #bottom #buildBar.v5 { flex-direction: column; gap: 6px; }
+  #buildBar.v5 .bt-tabs { width: 100%; } #buildBar.v5 .bt { flex: 1; width: auto; height: 36px; flex-direction: row; gap: 7px; font-size: 12.5px; } #buildBar.v5 .bt .ic { width: 17px; height: 17px; }
+  #buildBar.v5 .bt-items { flex: none; width: 100%; scroll-snap-type: x proximity; } #bottom #buildBar.v5 .bb { flex: 0 0 calc((100% - 24px) / 4.45) !important; min-width: 72px !important; scroll-snap-align: start; }
+}
+@media (max-height: 520px) and (min-width: 540px) { #spawnBar { left: auto !important; right: calc(8px + var(--safe-r)); top: calc(6px + var(--safe-t)) !important; transform: none; max-width: calc(100vw / var(--uiz, 1) - 320px); animation: dropIn .4s both; } }
+/* the country sheet: a grid of equal buttons instead of loose ones */
+#popup.sheet .acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+#popup.sheet .acts .main, #popup.sheet .acts > :only-child, #popup.sheet .acts > .main + .btn:last-child { grid-column: 1 / -1; }
+#popup.sheet .acts .btn { min-height: 46px; justify-content: center; padding-left: 8px; padding-right: 8px; font-size: 14px; line-height: 1.15; }
+#popup.sheet.side:not(.hidden) { animation-name: sheetSide; } #popup.sheet.side .acts .btn { font-size: 12.5px; min-height: 44px; }
+
+/* ---------- windows ---------- */
+.vtabs.more { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 46px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 46px), transparent); }
+@media (pointer: coarse) { #modal .mh .x { min-width: 44px; min-height: 44px; } #modal .seg button { min-height: 42px; } }
+@media (max-width: 400px) and (min-height: 601px) { .m9-promo { width: 116px; } .m9-pr-img { height: 64px; } }
+@media (max-width: 640px) and (min-height: 601px) and (max-height: 740px) {
+  #buildBar.v5 .bt { height: 31px; } #bottom #buildBar.v5 .bb { height: 55px !important; } #feed .msg:nth-last-child(n+3) { display: none !important; } #bottom { gap: 7px; padding: 9px 10px !important; }
+  #rkScr.v15 .rk-list .m9-l { font-size: 20px; } #rkScr.v15 .rk-list .m9-g:first-child .m9-it .m9-l { font-size: 25px; } #rkScr.v15 .rk-list .m9-it { min-height: 32px; } .rk-em { width: 92px; height: 92px; } .rk-em svg { width: 90px; height: 90px; } #rkScr.v15 .rk-hero { gap: 5px; margin-top: 0; }
+}
+.m9-name { line-height: 1.3 !important; }
+/* large monitors scale the interface: the window has to count in the same units, or its head and close button stand above the screen */
+#modal:not(.page) { max-height: calc(100vh / var(--uiz, 1) - 28px); max-height: calc(100dvh / var(--uiz, 1) - 28px); }
+@media (pointer: coarse) { #bottom #ratios button { min-height: 38px !important; } #buildBar.v5 .bt { min-height: 36px; } #modal .stp button, #modal .switch { min-height: 34px; } }
+/* nobody sees it: rest */
+html.nf-calm #m9 *, html.nf-calm #m9 *::before, html.nf-calm #m9 *::after { animation-play-state: paused !important; }
+/* ---------- tablets: the menu is touched, not clicked ---------- */
+@media (pointer: coarse) and (min-width: 641px) and (min-height: 601px) {
+  .m9-l { font-size: calc(26px * var(--k)); } .m9-g:first-child .m9-it:first-child .m9-l { font-size: calc(38px * var(--k)); } .m9-it { min-height: calc(42px * var(--k)); justify-content: center; } .m9-g { gap: 0; } .m9-it small { font-size: 14px; }
+  :is(.m9-list[data-view="play"], .m9-list[data-view="online"]) .m9-big .m9-l { font-size: calc(33px * var(--k)) !important; } .m9-crumb { min-height: 40px; font-size: 16px; padding-right: 30px; }
+  .m9-top { gap: 4px; top: calc(16px + var(--safe-t, 0px)); right: calc(18px + var(--safe-r, 0px)); } .m9-top button { min-height: 44px; min-width: 44px; padding: 0 10px; justify-content: center; font-size: 15px; }
+}
+#popup:not(.sheet) .acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; } #popup:not(.sheet) .acts :is(.main, .btn:only-child) { grid-column: 1 / -1; } #popup:not(.sheet) .acts > .main + .btn:last-child { grid-column: 1 / -1; }
+#popup:not(.sheet) .acts .btn { justify-content: center; padding-left: 8px; padding-right: 8px; line-height: 1.15; } #popup:not(.sheet) .acts .btn.small { min-height: 36px; font-size: 12px; }
+/* the leaderboard keeps your own line in sight */
+.lb-x { font-style: normal; opacity: .35; } .lb tbody tr.me { position: sticky; bottom: calc(6px - var(--mpb, 20px)); z-index: 2; } .lb tbody tr.me td { background: #2a3350 !important; }
+</style>
 
 </head>
 <body>
@@ -5039,9 +5128,9 @@ const MAPS=[{"id":"world","name":"World","desc":"The classic. 72 nations fight f
 //  only + - * / Math.sqrt Math.floor Math.imul and integer ops. No Math.random,
 //  no Math.pow/sin/cos/exp/log/hypot inside the simulation.
 // ============================================================================
-const VERSION = 'sf-15.0.0';
+const VERSION = 'sf-16.0.0';
 // saved matches of these versions still replay to the same moment (nothing in their rules changed)
-const SAVE_OK = new Set(['sf-13.0.0', 'sf-14.0.0', VERSION]);
+const SAVE_OK = new Set(['sf-13.0.0', 'sf-14.0.0', 'sf-15.0.0', VERSION]);
 // pacing: shorter matches run a faster economy so a 10-minute game still feels complete
 const TIME_LIMITS = [300, 600, 900, 1200, 1800, 2700];
 const PACE = (sec) => 1;   // normal speed for every match length (short matches used to run faster: too hectic)
@@ -10099,9 +10188,10 @@ class Renderer {
       if (g.wars) for (const w of g.wars) if (!w.over && (w.agg === this.myId || g.warMember(w, this.myId))) sig += 'w' + w.b + ':' + w.agg + ',';
       if (sig + '|' + hs !== this._friendSig) { this._friendSig = sig + '|' + hs; this.updatePalette(); }
     }
-    this.night += (this.nightT - this.night) * 0.05; if (Math.abs(this.nightT - this.night) < 0.003) this.night = this.nightT;
-    this.gray += (this.grayT - this.gray) * 0.04; if (Math.abs(this.grayT - this.gray) < 0.003) this.gray = this.grayT;
-    this.warm += (this.warmT - this.warm) * 0.03; if (Math.abs(this.warmT - this.warm) < 0.003) this.warm = this.warmT;
+    const fms = this._fAt ? Math.min(100, Math.max(0, now - this._fAt)) : 16.67; this._fAt = now; this._fms = fms;
+    this.night += (this.nightT - this.night) * per60(0.05, fms); if (Math.abs(this.nightT - this.night) < 0.003) this.night = this.nightT;
+    this.gray += (this.grayT - this.gray) * per60(0.04, fms); if (Math.abs(this.grayT - this.gray) < 0.003) this.gray = this.grayT;
+    this.warm += (this.warmT - this.warm) * per60(0.03, fms); if (Math.abs(this.warmT - this.warm) < 0.003) this.warm = this.warmT;
     if ((this.frameNo & 15) === 0) {
       // targets marked by me or my allies get a red reticle
       const mk = new Set(); const me = this.myId;
@@ -10111,7 +10201,7 @@ class Renderer {
     this.uploadDirty();
     // camera shake
     let shx = 0, shy = 0;
-    if (this.shake > 0.2) { shx = (Math.random() - 0.5) * this.shake; shy = (Math.random() - 0.5) * this.shake; this.shake *= 0.9; } else this.shake = 0;
+    if (this.shake > 0.2) { shx = (Math.random() - 0.5) * this.shake; shy = (Math.random() - 0.5) * this.shake; this.shake *= Math.pow(0.9, fms / 16.67); } else this.shake = 0;
     const gl = this.gl, c = this.cam, dpr = this.dpr;
     if (!gl) {
       const x = this.c2;
@@ -10162,6 +10252,8 @@ class Renderer {
   }
 
   drawOverlay(alpha, now, shx, shy) {
+    if (App.mode === 'menu' && document.documentElement.classList.contains('v9')) { this.frameNo++; if (!this._ovOff) { this._ovOff = true; this.ctx.setTransform(1, 0, 0, 1, 0, 0); this.ctx.clearRect(0, 0, this.ctx.canvas.width, this.ctx.canvas.height); } return; }
+    this._ovOff = false;
     const g = this.game, ctx = this.ctx, c = this.cam, z = c.z, W = this.W, H = this.H, m = this.map;
     this.frameNo++; this.tcMiss = 0;
     if (Math.abs(z - this.lastZ) > this.lastZ * 0.002) { this.lastZ = z; this.zoomT = now; }
@@ -10611,7 +10703,7 @@ class Renderer {
       const p = g.players[pid];
       if (!p || !p.alive) continue;
       // smooth
-      L.x += (L.tx - L.x) * 0.15; L.y += (L.ty - L.y) * 0.15; L.r += (L.tr - L.r) * 0.15;
+      const lq = per60(0.15, this._fms || 16.67); L.x += (L.tx - L.x) * lq; L.y += (L.ty - L.y) * lq; L.r += (L.tr - L.r) * lq;
       const rs = L.r * z;
       const tribe = p.type === PT.TRIBE;
       const human = p.type === PT.HUMAN;
@@ -12707,12 +12799,14 @@ const UI = {
   },
   // ---------------------------------------------------------------- toasts / floaties
   toast(msg, bad) {
-    const t = document.createElement('div'); t.className = 'toast' + (bad ? ' bad' : ''); t.textContent = msg;
-    const host = $('#toast'); host.appendChild(t);
+    if (document.hidden && App.mode !== 'menu') return;
+    const host = $('#toast'); for (const o of host.children) if (o._m === msg && !o._bye) return;
+    const t = document.createElement('div'); t.className = 'toast' + (bad ? ' bad' : ''); t.textContent = msg; t._m = msg; host.appendChild(t);
     while (host.children.length > 3) host.firstChild.remove();
-    setTimeout(() => { t.style.transition = 'opacity .4s'; t.style.opacity = '0'; setTimeout(() => t.remove(), 450); }, 2600);
+    setTimeout(() => { t._bye = 1; t.style.transition = 'opacity .4s'; t.style.opacity = '0'; setTimeout(() => t.remove(), 450); }, 2600);
   },
   floaty(x, y, html) {
+    if (document.hidden) return;
     const f = document.createElement('div'); f.className = 'floaty'; f.innerHTML = html;
     f.style.left = x / UIS.z + 'px'; f.style.top = (y / UIS.z - 14) + 'px';
     $('#floatLayer').appendChild(f);
@@ -12775,7 +12869,7 @@ const UI = {
   startMatch() {
     document.body.classList.remove('final-min');
     { const g = App.game, me = g && g.players[App.myId]; this.buildBar(me && me.premium); }
-    $('#hud').classList.add('hud-in'); setTimeout(() => $('#hud').classList.remove('hud-in'), 1600);
+    if (NFM.less() || !NL.on) { $('#hud').classList.add('hud-in'); clearTimeout(this._hiT); this._hiT = setTimeout(() => $('#hud').classList.remove('hud-in'), 1600); }
     $('#hud').classList.remove('hidden');
     if (this.buildEdge) setTimeout(this.buildEdge, 50);
     setTimeout(() => this.miniSetup(), 60);
@@ -15297,14 +15391,14 @@ const Menus = {
       if (!ov.isConnected) { window.removeEventListener('resize', fit); this.revealing = false; return; }
       raf = requestAnimationFrame(loop);
       this.filmPhase = phase;
-      const dt = 1 / 60;
+      const dt = Math.min(0.05, Math.max(0, (now - (this._crAt || now)) / 1000)); this._crAt = now;
       if (shakeT0) {
         const k = 1 - (now - shakeT0) / shakeDur;
         if (k > 0) { const a = shakeAmp * k; st.style.setProperty('--sx', (Math.random() - 0.5) * 2 * a + 'px'); st.style.setProperty('--sy', (Math.random() - 0.5) * 2 * a + 'px'); }
         else { shakeT0 = 0; st.style.setProperty('--sx', '0px'); st.style.setProperty('--sy', '0px'); }
       }
       rayRot += dt * raySpeed; rays.style.transform = `translate(-50%,-50%) rotate(${rayRot}deg)`;
-      if (lt) { lc = lc.map((v, i) => v + (lt[i] - v) * 0.13); setLight(); }
+      if (lt) { { const q = per60(0.13, dt * 1000); lc = lc.map((v, i) => v + (lt[i] - v) * q); }; setLight(); }
       if (phase === 'drop') {
         const k = Math.min(1, (now - t0) / dropMs);
         crateXf((-LY - 200) * (1 - k * k), 0, 1, 1);
@@ -15421,7 +15515,7 @@ const Menus = {
     const g = App.game; if (!g) return;
     const land = g.map.landCount;
     const list = g.players.filter(p => p && p.type !== PT.TRIBE && (p.alive || p.spawned)).sort((a, b) => (b.alive - a.alive) || g.score(b) - g.score(a) || b.elimTick - a.elimTick);
-    const rows = list.slice(0, 60).map((p, i) => `<tr class="${p.id === App.myId ? 'me' : ''} ${p.alive ? '' : 'dead'}" data-pid="${p.id}"><td class="n">${p.alive ? i + 1 : '–'}</td><td class="nm">${UI.sw(p.id)}${p.flag ? App.r.cflagHtml(p.flag, 13) + ' ' : ''}${esc(p.name)}${i === 0 && p.alive ? `<span class="lead">${svgIcon('crown')}</span>` : ''}${p.id !== App.myId && (g.isAllied(App.myId, p.id) || g.teammates(App.myId, p.id)) ? ' ' + heartIcon(!g.isAllied(App.myId, p.id)) : ''}</td><td class="n">${pct(g.share(p))}</td><td class="n">${fmt(p.troops)}</td><td class="n">${p.id === App.myId || g.isFriendly(App.myId, p.id) ? fmt(p.gold) : ''}</td></tr>`).join('');
+    const rows = list.slice(0, 60).map((p, i) => `<tr class="${p.id === App.myId ? 'me' : ''} ${p.alive ? '' : 'dead'}" data-pid="${p.id}"><td class="n">${p.alive ? i + 1 : '–'}</td><td class="nm">${UI.sw(p.id)}${p.flag ? App.r.cflagHtml(p.flag, 13) + ' ' : ''}${esc(p.name)}${i === 0 && p.alive ? `<span class="lead">${svgIcon('crown')}</span>` : ''}${p.id !== App.myId && (g.isAllied(App.myId, p.id) || g.teammates(App.myId, p.id)) ? ' ' + heartIcon(!g.isAllied(App.myId, p.id)) : ''}</td><td class="n">${pct(g.share(p))}</td><td class="n">${fmt(p.troops)}</td><td class="n">${p.id === App.myId || g.isFriendly(App.myId, p.id) ? fmt(p.gold) : '<i class="lb-x">–</i>'}</td></tr>`).join('');
     const m = this.open(this.head('Leaderboard') + `<table class="lb"><thead><tr><th>Rank</th><th>Nation</th><th>${g.real ? 'Power' : 'Land'}</th><th>Troops</th><th>Gold</th></tr></thead><tbody>${rows}</tbody></table><div class="note">Tap a row to jump to that nation. Gold is shown for you and your allies.</div>`, { kind: 'board' });
     m.querySelector('tbody').onclick = (e) => {
       const tr = e.target.closest('tr'); if (!tr) return;
@@ -15770,6 +15864,8 @@ const Menus = {
 //  App: boot, main loop, sessions (menu demo / solo / host / client)
 // ============================================================================
 // the map behind the menu is a place: every menu looks at another part of it, and the camera travels there
+// a smoothing step made for 60 pictures a second, right for any other rate too
+const per60 = (k, ms) => 1 - Math.pow(1 - k, ms / 16.67);
 const MenuCam = {
   z: 1, x: 0, y: 0, tz: 1, tx: 0, ty: 0, f: 0, px: 0.47, py: 0.42,
   // the ranked menu flies to the place where the next match is played
@@ -18588,8 +18684,8 @@ const Perf = {
   },
   // ms that must lie between two drawn frames
   gap(now, menu) {
-    const idle = now - this.lastInput, cam = !!(App.r && App.r.tcam), save = this.saver();
-    if (menu) return MenuCam.moving() ? 14 : idle > 60000 ? 80 : save ? 50 : 31;       // the map behind the menu drifts, and flies when you change menus
+    const idle = now - this.lastInput, cam = !!(App.r && (App.r.tcam || App.r.fling)), save = this.saver();
+    if (menu) return MenuCam.moving() ? 14 : this._calm && !document.getElementById('rkScr') ? 90 : idle > 60000 ? 80 : save ? 50 : 31;       // the map behind the menu drifts, and flies when you change menus
     if (App.paused && App.mode === 'solo' && idle > 500 && !cam) return 250;     // paused: the picture stands still
     if (cam || idle < 1800) return save ? 31 : 14;                              // you touch the map or the camera flies
     return save ? 41 : 31;
@@ -19917,6 +20013,7 @@ const V9 = {
   // ---------------------------------------------------------------- TV static: a short burst over everything, the picture tears a little
   static(ms, cv) {
     const c = cv || document.getElementById('m9Static'); if (!c || Intro.reduce()) return;
+    const at = performance.now(); if (at - (c._at || -1e9) < Math.max(380, ms + 120)) return; c._at = at;     // never two bursts on top of each other
     const x = c.getContext('2d'), W = c.width, H = c.height, img = x.createImageData(W, H);
     const end = performance.now() + ms; c.classList.add('on');
     if (!cv && this.el) { this.el.classList.add('glitch'); clearTimeout(this._gl); this._gl = setTimeout(() => this.el.classList.remove('glitch'), Math.min(ms, 260)); }
@@ -19973,11 +20070,13 @@ const V9 = {
   },
   // switch between the main list and a sub list: the old lines slide away, the new ones come in one by one
   go(v) {
-    if (this.view === v || this._going) return;
+    if (this._going) { this._want = v; return; }
+    if (this.view === v) return;
+    this._want = v;
     const list = document.getElementById('m9List'); if (!list) { this.view = v; return; }
     this._going = true; list.classList.remove('in'); list.classList.add('out');
     setTimeout(() => {
-      this.view = v; this._going = false;
+      this.view = this._want || v; this._going = false;
       list.classList.remove('out'); list._h = null; this.render();
       void list.offsetWidth; list.classList.add('in');
     }, 190);
@@ -19988,7 +20087,8 @@ const V9 = {
     l.style.setProperty('--k', 1);
     const r = l.getBoundingClientRect(); if (!r.height) return;
     const foot = document.getElementById('m9Foot'), fr = foot && getComputedStyle(foot).display !== 'none' ? foot.getBoundingClientRect() : null;
-    const bottom = (fr && fr.height ? fr.top : innerHeight) - 12 * (UIS.z || 1);
+    let bottom = (fr && fr.height ? fr.top : innerHeight) - 12 * (UIS.z || 1);
+    if (innerWidth <= 640 && innerHeight > 600) { const tp = document.getElementById('m9Top'); if (tp && tp.offsetHeight) bottom = innerHeight - tp.offsetHeight - 14; }
     const k = clamp((bottom - r.top) / r.height, 0.58, 1);
     l.style.setProperty('--k', k.toFixed(3));
   },
@@ -20099,10 +20199,11 @@ const NL = {
   },
   loop() {
     if (this.raf) return;
+    let at = performance.now();
     const step = () => {
-      const t = document.getElementById('nlTxt');
-      if (!this.fin) this.target = Math.min(this.N * 0.88, this.target + this.N / 140); else this.target = this.N;
-      this.shown += Math.max(this.fin ? this.N / 30 : 0.4, (this.target - this.shown) * (this.fin ? 0.2 : 0.08));
+      const t = document.getElementById('nlTxt'), nw = performance.now(), ms = Math.min(60, nw - at), fr = ms / 16.67; at = nw;
+      if (!this.fin) this.target = Math.min(this.N * 0.88, this.target + this.N / 140 * fr); else this.target = this.N;
+      this.shown += Math.max((this.fin ? this.N / 30 : 0.4) * fr, (this.target - this.shown) * per60(this.fin ? 0.2 : 0.08, ms));
       if (this.shown > this.target) this.shown = this.target;
       MapTiles.draw(this.shown / this.N);
       if (t && !this._cmp) t.innerHTML = `${this.kind === 'menu' ? 'loading menu' : 'loading map'} <b>${Math.round(this.shown)}</b>/${this.N}`;
@@ -20181,8 +20282,6 @@ const NL = {
   };
   setInterval(() => { if (App.mode === 'menu' && !document.hidden) V9.render(); }, 2500);
   document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('#m9 [data-act="music"]')) setTimeout(() => V9.render(), 60); });
-  // a window opens with a short flicker, like switching channels
-  new MutationObserver(() => { const w = $('#modalWrap'); if (w && !w.classList.contains('hidden') && App.mode === 'menu') V9.static(110); }).observe($('#modalWrap'), { attributes: true, attributeFilter: ['class'] });
 }
 
 // ============================================================================
@@ -20448,10 +20547,11 @@ const Joy = {
     const W = cv.width = innerWidth, H = cv.height = innerHeight, x = cv.getContext('2d');
     const cols = ['#ffd04a', '#ff5d8f', '#5ad8ff', '#7dff9a', '#b48bff', '#ffffff'], ps = [];
     for (let i = 0; i < 140; i++) { const a = -Math.PI / 2 + (Math.random() - 0.5) * 1.6, v = 6 + Math.random() * 10; ps.push({ x: W / 2, y: H * 0.55, vx: Math.cos(a) * v * (0.6 + Math.random()), vy: Math.sin(a) * v, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4, c: cols[i % cols.length], w: 4 + Math.random() * 5, h: 2 + Math.random() * 3 }); }
-    const t0 = performance.now();
+    const t0 = performance.now(); let at = t0;
     const f = (now) => {
       x.clearRect(0, 0, W, H);
-      for (const p of ps) { p.vy += 0.28; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.r += p.vr; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); x.restore(); }
+      const fr = Math.min(3, Math.max(0, now - at) / 16.67); at = now;
+      for (const p of ps) { p.vy += 0.28 * fr; p.vx *= Math.pow(0.99, fr); p.x += p.vx * fr; p.y += p.vy * fr; p.r += p.vr * fr; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); x.restore(); }
       if (now - t0 < 2800 && cv.isConnected) requestAnimationFrame(f);
     };
     requestAnimationFrame(f);
@@ -20592,23 +20692,12 @@ const V11 = { noFly: false };
   setTimeout(show, 1500);
   Menus.reworkWin = show;
 }
-// every window: its content arrives line by line the moment it opens
-{
-  const w = $('#modalWrap');
-  if (w) new MutationObserver(() => {
-    if (w.classList.contains('hidden')) return;
-    const m = $('#modal'); if (!m) return;
-    m.classList.remove('v11-new'); void m.offsetWidth; m.classList.add('v11-new');
-    clearTimeout(V11._mt); V11._mt = setTimeout(() => m.classList.remove('v11-new'), 750);
-  }).observe(w, { attributes: true, attributeFilter: ['class'] });
-}
-
 // the HUD slides in when the curtain lifts
 {
   const l0 = NL.land.bind(NL);
   NL.land = function () {
     const k = this.kind, out = l0();
-    if (k !== 'menu') setTimeout(() => { const h = document.documentElement; h.classList.remove('v11-hudin'); void h.offsetWidth; h.classList.add('v11-hudin'); setTimeout(() => h.classList.remove('v11-hudin'), 1600); }, 560);
+    if (k !== 'menu') setTimeout(() => { const h = document.documentElement; h.classList.remove('v11-hudin'); void h.offsetWidth; h.classList.add('v11-hudin'); }, 560);
     return out;
   };
 }
@@ -20695,7 +20784,7 @@ BANNERS.push(
     const out = r0();
     try {
       const f = document.getElementById('m9Foot');
-      const html = `<a href="https://ttmrsunshine.github.io/-/" target="_blank" rel="noopener noreferrer" class="m9-site">made by <b>MrSunshine</b> · <u>ttmrsunshine.github.io/-</u></a> · ${esc(this.T('maps & nations', 'karten & nationen'))}: <a href="https://openfront.io" target="_blank" rel="noopener noreferrer">OpenFront</a> (CC BY-SA 4.0) · v15.0.0 · sounds: Kenney (CC0)`;
+      const html = `<a href="https://ttmrsunshine.github.io/-/" target="_blank" rel="noopener noreferrer" class="m9-site">made by <b>MrSunshine</b> · <u>ttmrsunshine.github.io/-</u></a> · ${esc(this.T('maps & nations', 'karten & nationen'))}: <a href="https://openfront.io" target="_blank" rel="noopener noreferrer">OpenFront</a> (CC BY-SA 4.0) · v16.0.0 · sounds: Kenney (CC0)`;
       if (f && !f.querySelector('.m9-site')) { f._h = html; f.innerHTML = html; }
     } catch (e) { }
     return out;
@@ -20744,11 +20833,24 @@ const LOGIN = {
     m.querySelectorAll('[data-lsk]').forEach(e => { const c = Menus.skinCanvas(e.dataset.lsk, parseInt(getComputedStyle(e).getPropertyValue('--s')) || 46); e.appendChild(c); });
     const go = m.querySelector('#lgGo'); if (go) go.onclick = () => this.claim(go);
     clearInterval(this._iv);
-    this._iv = setInterval(() => { const t = document.getElementById('lgT'), k = document.getElementById('lgK'); if (!t && !k) { clearInterval(this._iv); return; } const s = this.state(); if (s.ready) { clearInterval(this._iv); this.open(); return; } if (t) t.textContent = this.fmt(s.wait); if (k) k.textContent = this.fmt(s.left); }, 1000);
+    this._iv = setInterval(() => { const t = document.getElementById('lgT'), k = document.getElementById('lgK'); if (!t && !k) { clearInterval(this._iv); return; } const s = this.state(); if (s.ready) { clearInterval(this._iv); if (Menus.modalKind === 'login') this.open(); return; } if (t) t.textContent = this.fmt(s.wait); if (k) k.textContent = this.fmt(s.left); }, 1000);
     const now = m.querySelector('.lg-d.now'); if (now) setTimeout(() => now.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }), 400);
   },
+  // every reward has a fixed name: the day it belongs to and when the last one was claimed
+  id() { const d = Store.d; return this.state().day + ':' + (d.dailyAt || 0); },
+  // a second tab may have claimed it already: the saved game decides, not the copy in memory
+  sync() {
+    try {
+      const q = JSON.parse(localStorage.getItem('sunfront') || 'null'), d = Store.d;
+      if (q && (q.dailyAt || 0) > (d.dailyAt || 0)) { const gain = q.coins - d.coins; for (const k of ['dailyAt', 'dailyDay', 'loginStreak', 'loginId', 'skins', 'freeCrates']) if (q[k] !== undefined) d[k] = q[k]; if (gain > 0) d.coins = q.coins; return false; }
+    } catch (e) { }
+    return true;
+  },
   claim(btn) {
-    const st = this.state(); if (!st.ready) return;
+    if (this.busy) return;
+    if (!this.sync()) { V11.noFly = true; try { Menus.refreshCoins(); } catch (e) { } V11.noFly = false; this.open(); return; }
+    const st = this.state(), id = this.id(); if (!st.ready || Store.d.loginId === id) return;
+    this.busy = true; Store.d.loginId = id; if (btn) btn.disabled = true;
     const d = Store.d, r = this.DAYS[st.day];
     let coins = r.coins || 0, got = [];
     if (r.skin) { if (d.skins.includes(r.skin)) coins += r.skin === 'royal' ? 4000 : 2000; else { d.skins.push(r.skin); got.push('skin'); } }
@@ -20762,7 +20864,7 @@ const LOGIN = {
     if (tile) { const c = document.createElement('canvas'); c.className = 'lg-conf'; document.body.appendChild(c); Joy.confetti(c); setTimeout(() => c.remove(), 3000); }
     setTimeout(() => { if (coins) Joy.coins(coins, tile || btn); V11.noFly = false; try { Menus.refreshCoins(); Menus.updateDaily(); } catch (e) { } }, 450);
     if (r.skin && got.length) setTimeout(() => Joy.burst(T6('NEW SKIN', 'NEUER SKIN'), tr((SKINS.find(s => s.key === r.skin) || {}).name || ''), 'lvl', 2600), 900);
-    setTimeout(() => { if (!$('#modalWrap').classList.contains('hidden')) this.open(); }, r.skin && got.length ? 3600 : 1300);
+    setTimeout(() => { this.busy = false; if (Menus.modalKind === 'login' && !$('#modalWrap').classList.contains('hidden')) this.open(); }, r.skin && got.length ? 3600 : 1300);
   },
 };
 Store.daily = function () { const s = LOGIN.state(); return { day: s.day, ready: s.ready, wait: s.wait }; };
@@ -20776,7 +20878,7 @@ Menus.dailyRewards = function (auto) { if (auto === true) return; LOGIN.open(); 
     if (!ready0) { ready0 = performance.now(); setTimeout(tryOpen, 1600); return; }
     if (performance.now() - ready0 < 1500) { setTimeout(tryOpen, 300); return; }
     shown = true;
-    if (LOGIN.state().ready && !(typeof Dev !== 'undefined' && Dev.on())) LOGIN.open();
+    if (LOGIN.state().ready && Store.d.loginSeen !== LOGIN.id() && !(typeof Dev !== 'undefined' && Dev.on())) { Store.d.loginSeen = LOGIN.id(); Store.save(); LOGIN.open(); }
   };
   setTimeout(tryOpen, 4000);
 }
@@ -21164,11 +21266,11 @@ const Warp = {
     const me = ++this.tk, X = this.x, far = Math.max(...this.cells.map(c => { c.d = Math.hypot(c.x - x0, c.y - y0); return c.d; })) || 1;
     for (const c of this.cells) c.s = (c.d / far) * 0.62 + c.r * 0.1;
     return new Promise((res) => {
-      const t0 = performance.now(); let done = false; const end = () => { if (!done) { done = true; res(me === this.tk); } };
-      setTimeout(end, ms + 500);                         // a sleeping tab never blocks a match
+      let run = 0, at = performance.now(), done = false; const end = () => { if (!done) { done = true; res(me === this.tk); } };
+      setTimeout(end, ms + 1400);                         // a sleeping tab never blocks a match
       const f = () => {
         if (me !== this.tk || done) { end(); return; }
-        const T = (performance.now() - t0) / ms;
+        const nw = performance.now(); run += Math.min(48, nw - at); at = nw; const T = run / ms;
         X.setTransform(this.d, 0, 0, this.d, 0, 0); X.clearRect(0, 0, this.W, this.H);
         for (const c of this.cells) each(X, c, clamp((T - c.s) / 0.28, 0, 1));
         if (T < 1) requestAnimationFrame(f); else end();
@@ -21260,31 +21362,6 @@ document.addEventListener('click', (e) => {
   const tm = App.toMenu;
   App.toMenu = function () { const first = !Intro.done9, out = tm.apply(this, arguments); if (!first && !NFM.less()) { MenuCam.z = 3.2; MenuCam.x = 0.05; MenuCam.y = 0; } MenuCam.go('main'); const r = $('#rkScr'); if (r) Ranked.closeScreen(); return out; };
 }
-// windows fly in when they open or change, and leave the way they came
-{
-  const o0 = Menus.open, c0 = Menus.close;
-  Menus.open = function (html, opts) {
-    const w = $('#modalWrap'), was = w.classList.contains('hidden') ? null : this.modalKind + '|' + (($('#modal h2') || {}).textContent || ''), m = o0.apply(this, arguments);
-    if (NFM.less() || NL.on) return m;
-    const now = this.modalKind + '|' + (((m.querySelector && m.querySelector('h2')) || {}).textContent || '');
-    if (was !== now) { m.classList.remove('nf15in'); void m.offsetWidth; m.classList.add('nf15in'); clearTimeout(this._inT); this._inT = setTimeout(() => m.classList.remove('nf15in'), 620); }
-    return m;
-  };
-  Menus.close = function () {
-    const w = $('#modalWrap'), vis = !w.classList.contains('hidden') && !NFM.less() && !NL.on && !document.hidden;
-    let g = null;
-    if (vis && w.getElementsByTagName('*').length < 1600) {
-      try {
-        g = w.cloneNode(true); const a = w.querySelectorAll('canvas'), b = g.querySelectorAll('canvas');
-        for (let i = 0; i < a.length && i < 40; i++) try { if (a[i].width && a[i].height) b[i].getContext('2d').drawImage(a[i], 0, 0); } catch (e) { }
-        g.classList.add('nf-ghost'); g._st = $('#modal').scrollTop;
-      } catch (e) { g = null; }
-    }
-    const out = c0.apply(this, arguments);
-    if (g) { document.body.appendChild(g); const m = g.querySelector('#modal'); if (m) m.scrollTop = g._st; void g.offsetWidth; g.classList.add('go'); setTimeout(() => g.remove(), 300); }
-    return out;
-  };
-}
 // leaving a match: the tiles close first, then the menu is built behind them
 {
   const l0 = App.leaveMatch;
@@ -21333,6 +21410,142 @@ document.addEventListener('click', (e) => {
     if (i.animate) i.animate([{ transform: 'translateX(-100%)' }, { transform: 'translateX(100%)' }], { duration: 900, easing: 'ease-in-out' });
   }, 3600);
 }
+
+// ============================================================================
+//  v16 — the life of a window has one owner: it comes in once, it can be repainted without coming in again, it leaves once
+// ============================================================================
+const Win = {
+  key: '', shutAt: -1e9, shutKey: '',
+  shown() { return !$('#modalWrap').classList.contains('hidden'); },
+  name(m) { return (Menus.modalKind || '') + '|' + (((m && m.querySelector('.mh h2')) || {}).firstChild ? m.querySelector('.mh h2').firstChild.textContent.trim() : ''); },
+  tab(m) { const t = m && m.querySelector('.vtabs .gold, .ctabs .on'); return t ? t.textContent.trim() : ''; },
+  ghosts() { document.querySelectorAll('.nf-ghost').forEach(g => g.remove()); },
+  // everything that would play again after a repaint is put to its end at once; endless ones keep going
+  settle(m) { try { for (const a of m.getAnimations({ subtree: true })) if (a.animationName && a.effect && a.effect.getTiming().iterations !== Infinity) a.finish(); } catch (e) { } },
+};
+{
+  const o0 = Menus.open, c0 = Menus.close;
+  Menus.open = function (html, opts) {
+    const m0 = $('#modal'), now = performance.now(), vis = Win.shown();
+    const was = vis ? Win.key : now - Win.shutAt < 90 ? Win.shutKey : '', wasTab = vis || was ? Win.tabKey : '', top = m0.scrollTop;
+    Win.ghosts();
+    const m = o0.apply(this, arguments), key = Win.name(m), tab = Win.tab(m);
+    Win.key = key; Win.tabKey = tab;
+    if (was === key) {
+      if (wasTab === tab) { m.scrollTop = top; Win.settle(m); }        // same window, new numbers
+      return m;
+    }
+    if (NFM.less() || NL.on) return m;
+    // a new window: it waits until its content is painted, then it comes in (a slow phone sees all of it)
+    m.classList.add('nf15in', 'v11-new', 'nf-hold');
+    const go = () => m.classList.remove('nf-hold'); clearTimeout(this._hold); this._hold = setTimeout(go, 160);
+    requestAnimationFrame(() => requestAnimationFrame(go));
+    if (!vis && App.mode === 'menu') V9.static(110);
+    return m;
+  };
+  Menus.close = function () {
+    const w = $('#modalWrap'), vis = Win.shown(); let g = null;
+    if (vis) { Win.shutAt = performance.now(); Win.shutKey = Win.key; }
+    if (vis && !NFM.less() && !NL.on && !document.hidden && w.getElementsByTagName('*').length < 1600) {
+      try {
+        g = w.cloneNode(true); const a = w.querySelectorAll('canvas'), b = g.querySelectorAll('canvas');
+        for (let i = 0; i < a.length && i < 40; i++) try { if (a[i].width && a[i].height) b[i].getContext('2d').drawImage(a[i], 0, 0); } catch (e) { }
+        g.classList.add('nf-ghost'); g.setAttribute('aria-hidden', 'true'); g.inert = true; g._st = $('#modal').scrollTop;
+      } catch (e) { g = null; }
+    }
+    const out = c0.apply(this, arguments);
+    if (g && !Win.shown()) {
+      Win.ghosts(); document.body.appendChild(g); const m = g.querySelector('#modal'); if (m) m.scrollTop = g._st;
+      void g.offsetWidth; g.classList.add('go'); setTimeout(() => g.remove(), 300);
+    }
+    return out;
+  };
+}
+// big moments wait for each other instead of lying on top of each other
+{
+  const b0 = Joy.burst, Q = []; let until = 0, T = 0;
+  const run = () => { T = 0; const q = Q.shift(); if (!q) return; const ms = q[3] || 2600; until = performance.now() + ms + 350; b0.apply(Joy, q); if (Q.length) T = setTimeout(run, ms + 350); };
+  Joy.burst = function (title, sub, cls, ms) {
+    if (Q.some(q => q[0] === title && q[1] === sub)) return null;
+    const now = performance.now();
+    if (now >= until && !T) { until = now + (ms || 2600) + 350; return b0.apply(this, arguments); }
+    if (Q.length < 4) Q.push([title, sub, cls, ms]); if (!T) T = setTimeout(run, Math.max(0, until - now)); return null;
+  };
+}
+// one tap, one match: a second start while the first one is loading does nothing
+for (const f of ['startSolo', 'resumeSolo']) {
+  const f0 = App[f]; if (!f0) continue;
+  App[f] = async function () { if (this._starting && performance.now() - this._starting < 25000) return; this._starting = performance.now(); try { return await f0.apply(this, arguments); } finally { this._starting = 0; } };
+}
+
+// rows of tabs that go on to the right show it, and the chosen tab is always in view
+{
+  const mark = (n) => n.classList.toggle('more', n.scrollLeft + n.clientWidth < n.scrollWidth - 6);
+  const o1 = Menus.open; let at = 0;
+  Menus.open = function () {
+    const n0 = document.querySelector('#modal .vtabs'); at = n0 ? n0.scrollLeft : 0;
+    const m = o1.apply(this, arguments), n = m.querySelector('.vtabs');
+    if (n && n.scrollWidth > n.clientWidth + 6) {
+      n.scrollLeft = at; const g = n.querySelector('.gold');
+      if (g) { const l = g.offsetLeft - n.offsetLeft; if (l < n.scrollLeft + 20 || l + g.offsetWidth > n.scrollLeft + n.clientWidth - 40) n.scrollLeft = l - (n.clientWidth - g.offsetWidth) / 2; }
+      mark(n); n.addEventListener('scroll', () => mark(n), { passive: true });
+    }
+    return m;
+  };
+}
+// the map glides on after a swipe and comes to rest, like every good map
+{
+  const P = Input.prototype, d0 = P.down, m0 = P.move, u0 = P.up;
+  P.down = function (e) { this.r.fling = null; this._v = []; return d0.call(this, e); };
+  P.move = function (e) {
+    const out = m0.call(this, e);
+    if (this.ptrs.has(e.pointerId)) { if (this.ptrs.size === 1) { const v = this._v || (this._v = []); v.push([performance.now(), e.clientX, e.clientY]); if (v.length > 12) v.shift(); } else this._v = []; }
+    return out;
+  };
+  P.up = function (e) {
+    const drag = this.drag && this.drag.moved && this.ptrs.size === 1, v = this._v || [], now = performance.now(), out = u0.call(this, e); this._v = [];
+    if (!drag || NFM.less()) return out;
+    const a = v.find(q => now - q[0] < 110), b = v[v.length - 1];
+    if (!a || !b || b[0] - a[0] < 12 || now - b[0] > 60) return out;
+    let vx = (b[1] - a[1]) / (b[0] - a[0]), vy = (b[2] - a[2]) / (b[0] - a[0]); const s = Math.hypot(vx, vy);
+    if (s < 0.22) return out; const k = Math.min(1, 3 / s); this.r.fling = { vx: vx * k, vy: vy * k, t: now }; try { App.wake(); } catch (x) { }
+    return out;
+  };
+  const R = Renderer.prototype, uc = R.updateCam;
+  R.updateCam = function (now) {
+    const f = this.fling;
+    if (f) {
+      if (this.tcam) this.fling = null;
+      else {
+        const dt = Math.min(50, Math.max(0, now - f.t)); f.t = Math.max(f.t, now); const q = Math.exp(-dt / 260), s = 260 * (1 - q), x = this.cam.x, y = this.cam.y;
+        this.pan(f.vx * s, f.vy * s); f.vx *= q; f.vy *= q;
+        if (Math.hypot(f.vx, f.vy) < 0.02 || (dt > 0 && x === this.cam.x && y === this.cam.y)) this.fling = null;
+      }
+    }
+    return uc.call(this, now);
+  };
+}
+// on a phone the country sheet rises over the lower half: the place you touched moves up into view
+{
+  const o2 = UI.openTileInfo;
+  UI.openTileInfo = function (t) { const p0 = document.getElementById('popup'), again = p0 && !p0.classList.contains('hidden') && this._shT === t; this._shT = t;
+    const out = o2.apply(this, arguments);
+    try {
+      const p = document.getElementById('popup'), g = App.game;
+      if (!again && g && p && p.classList.contains('sheet') && !p.classList.contains('side') && !p.classList.contains('hidden') && t >= 0) {
+        const z = UIS.z, top = innerHeight - (p.offsetHeight + 6) * z, r = App.r, y = r.toScreen(t % g.map.w + 0.5, ((t / g.map.w) | 0) + 0.5)[1];
+        if (y > top - 50) { const c = r.cam, ny = c.y + (y - top * 0.68) / c.z; r.fling = null; if (NFM.less()) r.cam.y = ny; else r.setCam(c.x, ny, c.z, true, 320); }
+      }
+    } catch (e) { }
+    return out;
+  };
+}
+
+// two open tabs: the one in the background takes over what the other one saved, it never writes an old state back
+addEventListener('storage', (e) => {
+  if (e.key !== 'sunfront' || !e.newValue || App.mode !== 'menu' || document.hasFocus()) return;
+  try { const q = JSON.parse(e.newValue); if (!q || typeof q !== 'object') return; const nf = V11.noFly; V11.noFly = true; Object.assign(Store.d, q); Menus.refreshCoins(); V11.noFly = nf; } catch (x) { }
+});
 
 // ---------------------------------------------------------------- the device asks for less motion: let the player choose, once
 {
