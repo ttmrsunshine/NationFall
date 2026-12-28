@@ -4815,10 +4815,11 @@ html.v11-hudin #hud .toolbar, html.v11-hudin #mini { animation-duration: .9s; } 
 </style>
 <style id="nf-v16-css">
 /* v16: one window, one entrance */
-#modal.nf-hold, #modal.nf-hold *, #modal.nf-hold *::before, #modal.nf-hold *::after { animation-play-state: paused !important; }
-#modal.nf15in { animation-fill-mode: backwards !important; }
-#modal.v11-new .mh ~ :is(.stag, .spane, .dgrid, .wgrid, .lgrid, .lg-g) > * { animation: tileIn .4s cubic-bezier(.2, 1.1, .4, 1) backwards; animation-delay: calc(var(--i, 0) * 40ms + 90ms); }
-#modal.v11-new .mh ~ .lg-g > .now { animation: tileIn .4s cubic-bezier(.2, 1.1, .4, 1) backwards, lgnow 1.4s .9s ease-in-out infinite; }
+#modalWrap { animation: none !important; } #modalWrap.hidden.nf-out { display: flex !important; pointer-events: none; }
+/* the bars of a match have one entrance, when the curtain lifts */
+#hud .toolbar, #status, #rankChip, #bottom, #mini { animation: none; }
+.joy-hit { animation: none; }
+.nf-ver { display: block; margin-top: 8px; opacity: .75; }
 /* the lower bar is centred with transform: its entrance may only use translate, or it stands half outside the screen */
 @keyframes nf15up { from { translate: 0 260px; } to { translate: 0 0; } }
 @keyframes v11up { from { translate: 0 120px; opacity: 0; } to { translate: 0 0; opacity: 1; } }
@@ -4916,6 +4917,33 @@ html.nf-calm #m9 *, html.nf-calm #m9 *::before, html.nf-calm #m9 *::after { anim
   <div class="loadbar"><i id="loadfill"></i></div>
   <div id="loadtxt">Loading the world map…</div>
 </div>
+<script id="nf-update">
+// browsers keep this page for up to ten minutes (sometimes much longer). A tiny file next to it says which version is the
+// newest: if this one is older, the page is fetched again once, only in the menu or while it loads, never during a match
+window.NFU = {
+  v: '16.1.0', at: 0,
+  check: function () {
+    var me = this, now = Date.now();
+    if (!/^https?:$/.test(location.protocol) || !window.fetch || now - me.at < 60000) return; me.at = now;
+    fetch('version.json?t=' + now, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j || !j.v || j.v === me.v) return;
+      var k = ''; try { k = sessionStorage.getItem('nf-up') || ''; } catch (e) { return; }
+      if (k === j.v) return;
+      if (typeof App !== 'undefined' && App.mode !== 'menu' && App.mode !== 'boot') return;
+      try { if (typeof Menus !== 'undefined' && Menus.session) return; } catch (e) { }
+      return fetch(location.pathname, { cache: 'reload' }).then(function (r) { return r.text(); }).then(function (t) {
+        if (t.indexOf("v: '" + j.v + "', at: 0") < 0) return;            // the server is not ready yet: later
+        if (typeof App !== 'undefined' && App.mode !== 'menu' && App.mode !== 'boot') return;
+        try { sessionStorage.setItem('nf-up', j.v); } catch (e) { return; }
+        location.reload();
+      });
+    }).catch(function () { });
+  },
+};
+NFU.check();
+document.addEventListener('visibilitychange', function () { if (!document.hidden) NFU.check(); });
+setInterval(function () { if (!document.hidden) NFU.check(); }, 300000);
+</script>
 <script id="nf-motion">
 // motion: many phones and tablets have "reduce motion" switched on without their owner knowing it. Every animation of
 // the game hung on that switch. Now the player decides: all animations, or less motion (asked once, also in the settings).
@@ -5128,9 +5156,9 @@ const MAPS=[{"id":"world","name":"World","desc":"The classic. 72 nations fight f
 //  only + - * / Math.sqrt Math.floor Math.imul and integer ops. No Math.random,
 //  no Math.pow/sin/cos/exp/log/hypot inside the simulation.
 // ============================================================================
-const VERSION = 'sf-16.0.0';
+const VERSION = 'sf-16.1.0';
 // saved matches of these versions still replay to the same moment (nothing in their rules changed)
-const SAVE_OK = new Set(['sf-13.0.0', 'sf-14.0.0', 'sf-15.0.0', VERSION]);
+const SAVE_OK = new Set(['sf-13.0.0', 'sf-14.0.0', 'sf-15.0.0', 'sf-16.0.0', VERSION]);
 // pacing: shorter matches run a faster economy so a 10-minute game still feels complete
 const TIME_LIMITS = [300, 600, 900, 1200, 1800, 2700];
 const PACE = (sec) => 1;   // normal speed for every match length (short matches used to run faster: too hectic)
@@ -14474,7 +14502,7 @@ const Menus = {
         ${row('setMotion', 'play', T6('All animations', 'Alle Animationen'), !NFM.less(), T6('Transitions, marching troops, living menus', 'Übergänge, marschierende Truppen, lebendige Menüs'))}${row('setSaver', 'bolt', 'Battery saver', !!d.saver, 'Half the frames: much less battery and heat')}</div>
       <h4>Interface</h4><div class="sgroup"><div class="srow uis"><span class="si">${svgIcon('eye')}</span><span class="st"><b>Interface size</b><small>Auto: bigger on large monitors</small></span><b class="num uiz" id="uiZv">${Math.round(UIS.z * 100)}%</b></div>
         <div class="seg" data-uiseg="1">${[['s', 'Smaller'], ['a', 'Auto'], ['l', 'Larger'], ['xl', 'Largest']].map(([v, l]) => `<button data-ui="${v}" class="${(d.uiSize || 'a') === v ? 'on' : ''}">${l}</button>`).join('')}</div></div>
-      <p class="skeys">1–7 build · 8 9 0 nukes · Q E troop share · Space find yourself · Tab leaderboard · Esc cancel</p></div>`, { kind: 'settings' });
+      <p class="skeys">1–7 build · 8 9 0 nukes · Q E troop share · Space find yourself · Tab leaderboard · Esc cancel</p><p class="skeys notr" style="margin-top:4px">NationFall v16.1.0</p></div>`, { kind: 'settings' });
     this.stagger(m);
     const on = (id, fn) => { const el = m.querySelector(id); el.onchange = el.oninput = () => { fn(el); Store.save(); }; };
     on('#setName', el => { const v = el.value.trim().slice(0, 16); if (v) { d.name = v; $('#welcomeName').textContent = v; } });
@@ -15394,7 +15422,7 @@ const Menus = {
       const dt = Math.min(0.05, Math.max(0, (now - (this._crAt || now)) / 1000)); this._crAt = now;
       if (shakeT0) {
         const k = 1 - (now - shakeT0) / shakeDur;
-        if (k > 0) { const a = shakeAmp * k; st.style.setProperty('--sx', (Math.random() - 0.5) * 2 * a + 'px'); st.style.setProperty('--sy', (Math.random() - 0.5) * 2 * a + 'px'); }
+        if (k > 0 && now - (this._shAt || 0) < 15) { } else if (k > 0) { this._shAt = now; const a = shakeAmp * k; st.style.setProperty('--sx', (Math.random() - 0.5) * 2 * a + 'px'); st.style.setProperty('--sy', (Math.random() - 0.5) * 2 * a + 'px'); }
         else { shakeT0 = 0; st.style.setProperty('--sx', '0px'); st.style.setProperty('--sy', '0px'); }
       }
       rayRot += dt * raySpeed; rays.style.transform = `translate(-50%,-50%) rotate(${rayRot}deg)`;
@@ -17962,6 +17990,7 @@ const FX = {
       if (el._fxShake !== t0 || !el.isConnected) return;
       const k = 1 - (now - t0) / ms;
       if (k <= 0) { el.style.translate = ''; return; }
+      if (now - (el._shAt || 0) < 15) { requestAnimationFrame(f); return; } el._shAt = now;
       const a = amp * k * k;
       el.style.translate = `${((Math.random() - 0.5) * 2 * a).toFixed(1)}px ${((Math.random() - 0.5) * 2 * a).toFixed(1)}px`;
       requestAnimationFrame(f);
@@ -20017,7 +20046,9 @@ const V9 = {
     const x = c.getContext('2d'), W = c.width, H = c.height, img = x.createImageData(W, H);
     const end = performance.now() + ms; c.classList.add('on');
     if (!cv && this.el) { this.el.classList.add('glitch'); clearTimeout(this._gl); this._gl = setTimeout(() => this.el.classList.remove('glitch'), Math.min(ms, 260)); }
+    let dl = -1e9;
     const draw = () => {
+      const nw = performance.now(); if (nw - dl < 30 && nw < end) { requestAnimationFrame(draw); return; } dl = nw;
       const d = img.data;
       for (let y = 0; y < H; y++) { const band = Math.random() < 0.08 ? 60 : 0; for (let i = y * W * 4, e = i + W * 4; i < e; i += 4) { const v = Math.min(255, (Math.random() * 255 | 0) + band); d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; } }
       x.putImageData(img, 0, 0);
@@ -20520,7 +20551,7 @@ const Joy = {
         { transform: `translate(${tx}px, ${ty}px) scale(.6)`, opacity: 1 },
       ], { duration: 700 + i * 45, easing: 'cubic-bezier(.5, 0, .3, 1)', fill: 'forwards' }).onfinish = () => {
         c.remove();
-        if (tg) { tg.classList.remove('joy-hit'); void tg.offsetWidth; tg.classList.add('joy-hit'); }
+        if (tg && tg.animate && !NFM.less() && performance.now() - (tg._hit || 0) > 300) { tg._hit = performance.now(); tg.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.14)', offset: 0.35 }, { transform: 'scale(1)' }], { duration: 280, easing: 'ease-out' }); }
         if (i % 3 === 0) try { Audio2.play('tap'); } catch (e) { }
       };
     }
@@ -20784,7 +20815,7 @@ BANNERS.push(
     const out = r0();
     try {
       const f = document.getElementById('m9Foot');
-      const html = `<a href="https://ttmrsunshine.github.io/-/" target="_blank" rel="noopener noreferrer" class="m9-site">made by <b>MrSunshine</b> · <u>ttmrsunshine.github.io/-</u></a> · ${esc(this.T('maps & nations', 'karten & nationen'))}: <a href="https://openfront.io" target="_blank" rel="noopener noreferrer">OpenFront</a> (CC BY-SA 4.0) · v16.0.0 · sounds: Kenney (CC0)`;
+      const html = `<a href="https://ttmrsunshine.github.io/-/" target="_blank" rel="noopener noreferrer" class="m9-site">made by <b>MrSunshine</b> · <u>ttmrsunshine.github.io/-</u></a> · ${esc(this.T('maps & nations', 'karten & nationen'))}: <a href="https://openfront.io" target="_blank" rel="noopener noreferrer">OpenFront</a> (CC BY-SA 4.0) · v16.1.0 · sounds: Kenney (CC0)`;
       if (f && !f.querySelector('.m9-site')) { f._h = html; f.innerHTML = html; }
     } catch (e) { }
     return out;
@@ -20861,7 +20892,7 @@ const LOGIN = {
     const tile = document.querySelector('.lg-d.now');
     if (tile) { tile.classList.remove('now'); tile.classList.add('claim'); }
     Audio2.play('reveal'); try { Cine.flash(0.35); } catch (e) { }
-    if (tile) { const c = document.createElement('canvas'); c.className = 'lg-conf'; document.body.appendChild(c); Joy.confetti(c); setTimeout(() => c.remove(), 3000); }
+    if (tile && !(r.skin && got.length)) { const c = document.createElement('canvas'); c.className = 'lg-conf'; document.body.appendChild(c); Joy.confetti(c); setTimeout(() => c.remove(), 3000); }
     setTimeout(() => { if (coins) Joy.coins(coins, tile || btn); V11.noFly = false; try { Menus.refreshCoins(); Menus.updateDaily(); } catch (e) { } }, 450);
     if (r.skin && got.length) setTimeout(() => Joy.burst(T6('NEW SKIN', 'NEUER SKIN'), tr((SKINS.find(s => s.key === r.skin) || {}).name || ''), 'lvl', 2600), 900);
     setTimeout(() => { this.busy = false; if (Menus.modalKind === 'login' && !$('#modalWrap').classList.contains('hidden')) this.open(); }, r.skin && got.length ? 3600 : 1300);
@@ -21415,49 +21446,54 @@ document.addEventListener('click', (e) => {
 //  v16 — the life of a window has one owner: it comes in once, it can be repainted without coming in again, it leaves once
 // ============================================================================
 const Win = {
-  key: '', shutAt: -1e9, shutKey: '',
+  key: '', tabKey: '', shutAt: -1e9, shutKey: '', an: [], out: null,
   shown() { return !$('#modalWrap').classList.contains('hidden'); },
-  name(m) { return (Menus.modalKind || '') + '|' + (((m && m.querySelector('.mh h2')) || {}).firstChild ? m.querySelector('.mh h2').firstChild.textContent.trim() : ''); },
-  tab(m) { const t = m && m.querySelector('.vtabs .gold, .ctabs .on'); return t ? t.textContent.trim() : ''; },
-  ghosts() { document.querySelectorAll('.nf-ghost').forEach(g => g.remove()); },
-  // everything that would play again after a repaint is put to its end at once; endless ones keep going
+  name(m) { const h = m && m.querySelector('.mh h2'); return (Menus.modalKind || '') + '|' + (h && h.firstChild ? h.firstChild.textContent.trim() : ''); },
+  tab(m) { const t = m && m.querySelector('.vtabs .gold, .ltabs .gold'); return t ? t.textContent.trim().replace(/[\d·]+.*$/, '') : ''; },
+  stop() { for (const a of this.an) try { a.cancel(); } catch (e) { } this.an = []; },
+  // the style sheets hold many old entrances: inside a window every one of them is over before it is seen. Endless ones keep going
   settle(m) { try { for (const a of m.getAnimations({ subtree: true })) if (a.animationName && a.effect && a.effect.getTiming().iterations !== Infinity) a.finish(); } catch (e) { } },
+  rows(m) {
+    let L = [...m.children].filter(c => !c.classList.contains('mh'));
+    for (let d = 0; d < 3 && L.length < 4; d++) { const n = L.flatMap(c => c.children.length > 1 && !c.matches('button, table, .btn, .panel') ? [...c.children] : [c]); if (n.length === L.length) break; L = n; }
+    return L.slice(0, 12);
+  },
+  // the one and only entrance: started by hand, once. It waits until the content is painted, so a slow device shows all of it
+  enter(m, whole, fresh) {
+    this.stop(); if (!m.animate) return;
+    const ease = 'cubic-bezier(.16, 1.08, .3, 1)', add = (e, k, o) => { const a = e.animate(k, Object.assign({ easing: ease, fill: 'backwards' }, o)); a.pause(); this.an.push(a); };
+    if (fresh) add($('#modalWrap'), [{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: 'linear' });
+    if (whole) add(m, [{ opacity: 0, transform: 'translate(64px, 24px) scale(.9)' }, { opacity: 1, offset: 0.45 }, { opacity: 1, transform: 'none' }], { duration: 380 });
+    this.rows(m).forEach((e, i) => add(e, [{ opacity: 0, transform: 'translateY(20px)' }, { opacity: 1, transform: 'none' }], { duration: 340, delay: (whole ? 90 : 0) + i * 26 }));
+    const L = this.an; let on = false; const go = () => { if (on) return; on = true; if (L === this.an) for (const a of L) try { a.play(); } catch (e) { } };
+    requestAnimationFrame(() => requestAnimationFrame(go)); setTimeout(go, 160);
+  },
+  endOut() { const o = this.out; if (!o) return; this.out = null; clearTimeout(o.t); $('#modalWrap').classList.remove('nf-out'); for (const a of o.a) try { a.cancel(); } catch (e) { } },
 };
 {
   const o0 = Menus.open, c0 = Menus.close;
   Menus.open = function (html, opts) {
-    const m0 = $('#modal'), now = performance.now(), vis = Win.shown();
-    const was = vis ? Win.key : now - Win.shutAt < 90 ? Win.shutKey : '', wasTab = vis || was ? Win.tabKey : '', top = m0.scrollTop;
-    Win.ghosts();
-    const m = o0.apply(this, arguments), key = Win.name(m), tab = Win.tab(m);
-    Win.key = key; Win.tabKey = tab;
-    if (was === key) {
-      if (wasTab === tab) { m.scrollTop = top; Win.settle(m); }        // same window, new numbers
-      return m;
-    }
-    if (NFM.less() || NL.on) return m;
-    // a new window: it waits until its content is painted, then it comes in (a slow phone sees all of it)
-    m.classList.add('nf15in', 'v11-new', 'nf-hold');
-    const go = () => m.classList.remove('nf-hold'); clearTimeout(this._hold); this._hold = setTimeout(go, 160);
-    requestAnimationFrame(() => requestAnimationFrame(go));
-    if (!vis && App.mode === 'menu') V9.static(110);
+    const m0 = $('#modal'), now = performance.now(), vis = Win.shown(), back = !vis && now - Win.shutAt < 90;
+    const was = vis ? Win.key : back ? Win.shutKey : '', wasTab = Win.tabKey, top = m0.scrollTop;
+    Win.endOut();
+    const m = o0.apply(this, arguments), key = Win.name(m), tab = Win.tab(m); Win.key = key; Win.tabKey = tab;
+    Win.settle(m);
+    if (NFM.less() || NL.on) { Win.stop(); return m; }
+    if (was === key) { if (wasTab === tab) m.scrollTop = top; else Win.enter(m, false, false); return m; }     // same window with new numbers: nothing moves
+    Win.enter(m, true, !vis && !back);
     return m;
   };
+  // the window itself leaves (it used to be a copy lying on top)
   Menus.close = function () {
-    const w = $('#modalWrap'), vis = Win.shown(); let g = null;
+    const w = $('#modalWrap'), m = $('#modal'), vis = Win.shown(), move = vis && !NFM.less() && !NL.on && !document.hidden && !!m.animate, st = m.scrollTop;
     if (vis) { Win.shutAt = performance.now(); Win.shutKey = Win.key; }
-    if (vis && !NFM.less() && !NL.on && !document.hidden && w.getElementsByTagName('*').length < 1600) {
-      try {
-        g = w.cloneNode(true); const a = w.querySelectorAll('canvas'), b = g.querySelectorAll('canvas');
-        for (let i = 0; i < a.length && i < 40; i++) try { if (a[i].width && a[i].height) b[i].getContext('2d').drawImage(a[i], 0, 0); } catch (e) { }
-        g.classList.add('nf-ghost'); g.setAttribute('aria-hidden', 'true'); g.inert = true; g._st = $('#modal').scrollTop;
-      } catch (e) { g = null; }
-    }
+    if (move) { Win.endOut(); w.classList.add('nf-out'); }
     const out = c0.apply(this, arguments);
-    if (g && !Win.shown()) {
-      Win.ghosts(); document.body.appendChild(g); const m = g.querySelector('#modal'); if (m) m.scrollTop = g._st;
-      void g.offsetWidth; g.classList.add('go'); setTimeout(() => g.remove(), 300);
-    }
+    if (!move) return out;
+    if (Win.shown() || NL.on) { w.classList.remove('nf-out'); return out; }
+    Win.stop(); m.scrollTop = st;
+    const o = { a: [m.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translate(70px, 18px) scale(.92)' }], { duration: 190, easing: 'cubic-bezier(.5, 0, .8, .5)', fill: 'forwards' }), w.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'ease-in', fill: 'forwards' })], t: 0 };
+    o.t = setTimeout(() => { if (Win.out === o) Win.endOut(); }, 215); Win.out = o;
     return out;
   };
 }
@@ -21499,16 +21535,16 @@ for (const f of ['startSolo', 'resumeSolo']) {
   P.down = function (e) { this.r.fling = null; this._v = []; return d0.call(this, e); };
   P.move = function (e) {
     const out = m0.call(this, e);
-    if (this.ptrs.has(e.pointerId)) { if (this.ptrs.size === 1) { const v = this._v || (this._v = []); v.push([performance.now(), e.clientX, e.clientY]); if (v.length > 12) v.shift(); } else this._v = []; }
+    if (this.ptrs.has(e.pointerId)) { if (this.ptrs.size === 1) { const v = this._v || (this._v = []); v.push([e.timeStamp, e.clientX, e.clientY]); if (v.length > 12) v.shift(); } else this._v = []; }
     return out;
   };
   P.up = function (e) {
-    const drag = this.drag && this.drag.moved && this.ptrs.size === 1, v = this._v || [], now = performance.now(), out = u0.call(this, e); this._v = [];
+    const drag = this.drag && this.drag.moved && this.ptrs.size === 1, v = this._v || [], now = e.timeStamp, out = u0.call(this, e); this._v = [];
     if (!drag || NFM.less()) return out;
-    const a = v.find(q => now - q[0] < 110), b = v[v.length - 1];
-    if (!a || !b || b[0] - a[0] < 12 || now - b[0] > 60) return out;
+    const a = v.find(q => now - q[0] < 160), b = v[v.length - 1];
+    if (!a || !b || b[0] - a[0] < 12 || now - b[0] > 80) return out;
     let vx = (b[1] - a[1]) / (b[0] - a[0]), vy = (b[2] - a[2]) / (b[0] - a[0]); const s = Math.hypot(vx, vy);
-    if (s < 0.22) return out; const k = Math.min(1, 3 / s); this.r.fling = { vx: vx * k, vy: vy * k, t: now }; try { App.wake(); } catch (x) { }
+    if (s < 0.22) return out; const k = Math.min(1, 3 / s); this.r.fling = { vx: vx * k, vy: vy * k, t: performance.now() }; try { App.wake(); } catch (x) { }
     return out;
   };
   const R = Renderer.prototype, uc = R.updateCam;
